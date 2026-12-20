@@ -1,13 +1,18 @@
 // Optional DOM integration checks. No network or third-party content is loaded.
-const { test } = require('node:test');
+const { test, afterEach } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const { JSDOM } = require('jsdom');
+const { JSDOM, VirtualConsole } = require('jsdom');
 const source = fs.readFileSync('index.html','utf8');
+const errors=[];
+afterEach(()=>assert.deepEqual(errors.splice(0),[],'jsdom reported unexpected page errors'));
 function demo(){
-  const dom = new JSDOM(source, {url:'https://example.invalid/',runScripts:'outside-only'});
+  const virtualConsole=new VirtualConsole();
+  virtualConsole.on('jsdomError',error=>errors.push(error.message));
+  const dom = new JSDOM(source, {virtualConsole,url:'https://example.invalid/',runScripts:'outside-only'});
   const document=dom.window.document;
-  // jsdom does not yet implement the modal dialog methods.
+  // jsdom lacks layout, scrolling and native modal behavior.
+  dom.window.HTMLElement.prototype.scrollIntoView=function(options){this.scrollRequest=options};
   const proto=dom.window.HTMLDialogElement.prototype;
   proto.showModal=function(){this.open=true};
   proto.close=function(){this.open=false};
@@ -22,6 +27,7 @@ test('edit, skip and approve. Reset and exercise a call with no supporting evide
   q('#fields .field:last-child .skip').click();
   q('#actions .primary').click();
   assert.match(q('#saved').textContent,/33% unchanged/);
+  assert.equal(q('#saved .reviewed').scrollRequest.block,'nearest');
   assert.match(q('#saved pre').textContent,/49200/);
   assert.match(q('#saved pre').textContent,/Confirm the business case/);
   q('#reset').click();
@@ -121,4 +127,14 @@ test('menu and overview links retain the selected risk threshold', ()=>{
   q('#taskPolicy').click();
   assert.equal(q('#play').hidden,false);
   assert.match(q('#answer').textContent,/P03/);
+});
+
+test('call evidence brings the right buyer statement into view in a narrow window', ()=>{
+  const q=demo();
+  q('#taskCall button').click();
+  q('#fields .field:nth-child(2) .evidence').click();
+  assert.match(q('#lines .active').textContent,/CFO still has to sign/);
+  assert.equal(q('#lines .active').scrollRequest.block,'center');
+  q('.jump').click();
+  assert.equal(q('#call').hidden,false);
 });
