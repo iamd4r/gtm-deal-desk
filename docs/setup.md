@@ -86,3 +86,7 @@ node --test tests/ui.test.cjs
 ```
 
 Node and jsdom are for development tests only. The CI workflow checks that the committed page matches the sources. If you deliberately revise the playbook, run the offline evaluation, inspect the per-case output in `.local/rules.json`, update the saved local report with that reviewed synthetic run, and then rebuild. Never commit private logs.
+
+### GitHub Pages
+
+The [public demo](https://iamd4r.github.io/gtm-deal-desk/) serves the root of the `gh-pages` branch. Only `index.html` and the empty `.nojekyll` marker are published there. After a browser change, rebuild on `main`, run the checks above and commit the new bundle. Update `index.html` on `gh-pages` with that tested copy. Check the Pages deployment in Actions, then open the public link in a fresh browser window.
