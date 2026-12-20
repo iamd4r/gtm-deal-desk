@@ -22,3 +22,5 @@ __pycache__/
 *transcript*
 !data/sample_call.txt
 !data/uncertain_call.txt
+
+node_modules/

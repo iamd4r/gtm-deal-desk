@@ -1,0 +1,24 @@
+name: Deal Desk tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the Python workflows and MCP protocol
+        run: |
+          python -m pip install -r requirements-mcp.txt
+          python -m unittest discover -v
+      - name: Verify the self-contained demo
+        run: |
+          node --check web/app.js
+          npm install --ignore-scripts --no-save --package-lock=false jsdom@26.1.0
+          node --test tests/ui.test.cjs

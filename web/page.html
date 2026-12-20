@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Desk · Dar Leslie</title>
+<meta name="description" content="Review a discovery call, check the playbook and inspect a synthetic pipeline. A GTM engineering project by Dar Leslie.">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#bdec7c"/><path d="M7 21L16 6h6l-9 15zM15 26l9-15h3v5l-6 10z" fill="#162823"/></svg>Deal Desk</div>
+<div class="by">Dar Leslie</div>
+<div class="navlinks"><a href="https://claude.ai/artifact/9MxbKnYLRvtK2HRPufJMSM" rel="noreferrer" target="_blank">Prospecting demo ↗</a><a href="https://github.com/iamd4r/gtm-deal-desk" rel="noreferrer" target="_blank">GitHub ↗</a></div>
+</div>
+<div class="wrap tabs" aria-label="Workspace">
+<button data-page="call" aria-pressed="true">Call review</button><button data-page="play">Playbook</button><button data-page="pipe">Pipeline</button><button data-page="mcp">MCP tools</button>
+</div></header>
+<main class="wrap">
+<div class="sub"><span class="indicator"></span>Offline demo &nbsp; / &nbsp; Synthetic records<span class="grow"></span><button id="reset">Reset demo ↻</button></div>
+<section id="call">
+<h1>Bayline Marine Fabrication</h1>
+<p class="lede">A discovery call just ended. Check each proposed change against the buyer’s words.</p>
+<div class="layout">
+<article><div class="bar"><h2>Call transcript</h2><select id="scenario" aria-label="Choose a call"><option value="0">Confirmed details</option><option value="1">Unclear terms</option></select></div>
+<div class="transcript" id="lines"></div>
+<div class="note" id="note"></div></article>
+<article><div class="bar"><h2>Opportunity review</h2><span class="tag">D-101 &nbsp; / &nbsp; Discovery</span></div>
+<div id="fields"></div><div id="actions" class="actions"></div>
+<div id="saved" aria-live="polite"></div>
+</article>
+</div>
+<details><summary>How the review works</summary><p>The browser replays two Python extraction results. Nothing goes to Salesforce. In the CLI, you can process your own sample call with rules or Claude, edit the proposed values, then approve a sandbox-only write. The log records decisions without storing customer text.</p>
+<p>Agreement is the share of all reviewed proposals accepted unchanged. A rep can edit for tone or skip a correct field, so use it as a workflow measure. This page resets on reload.</p></details>
+</section>
+<section id="play" hidden>
+<h1>Check before you quote.</h1>
+<p class="lede">Ask about fictional Harbor HR terms. Every answer quotes one approved passage.</p>
+<div class="layout"><article><div class="bar"><h2>Sales playbook</h2><span class="tag">Local rules</span></div>
+<div class="pad"><form id="ask"><label for="query">What does the buyer want to know?</label><div class="inputrow"><input id="query" maxlength="750" value="Can I offer a 15% discount?" required><button class="primary">Ask</button></div></form>
+<div class="chips" id="prompts"></div><div class="answer" id="answer" aria-live="polite"></div></div>
+</article>
+<article><div class="bar"><h2>100-question evaluation</h2><span class="tag">Development set</span></div><div class="pad" id="metrics"></div></article></div>
+<details><summary>Inspect the questions and answer key</summary><div class="row"><label for="evalFilter">Show</label><select id="evalFilter"><option value="miss">Missed questions</option><option value="all">All 100 questions</option><option value="unknown">Should abstain</option></select></div><div id="cases" class="caseList"></div></details>
+<details><summary>Read the source passages</summary><div id="sources"></div></details>
+</section>
+<section id="pipe" hidden><h1>Which deals need attention?</h1><p class="lede">Review open opportunities as of December 20, 2026. Set the inactivity threshold and inspect the Slack preview.</p>
+<article><div class="bar"><h2>Pipeline review</h2><div class="row"><label for="days">Idle for</label><select id="days"><option value="7">7+ days</option><option value="14" selected>14+ days</option><option value="21">21+ days</option><option value="30">30+ days</option></select></div></div>
+<div id="stats" class="stats"></div>
+<div class="filters"><div class="chips" id="filters"></div><button id="viewSlack" class="outline">Preview Slack digest ↗</button></div>
+<div id="deals"></div><div class="note">These SQL snapshots are independent of the call-review simulation. Closed deals are excluded. Each flagged opportunity contributes its value once.</div></article>
+<dialog id="slack"><div class="bar"><h2>Slack preview</h2><button id="closeSlack" class="outline">Close</button></div><pre id="digest"></pre><div class="actions"><span>Sample data only. Nothing is sent.</span><button id="copy" class="primary">Copy digest</button></div></dialog>
+</section>
+<section id="mcp" hidden><h1>What can Claude read?</h1><p class="lede">Explore sample tool calls from the read-only MCP server. This inspector runs locally in the browser.</p>
+<div class="layout"><article><div class="bar"><h2>Available tools</h2><span class="tag">Read only</span></div><div class="pad" id="tools"></div><div class="note">To run a real session, install the MCP dependency and start the Python server. A Salesforce write always requires a separate CLI review.</div></article><article><div class="bar"><h2>Example exchange</h2><span class="tag">Simulated</span></div><div class="pad"><label>Tool request</label><pre id="request"></pre><label>Tool result</label><pre id="response"></pre></div></article></div>
+<details><summary>Run the Python server</summary><p>In the project folder, install the optional dependency and run the stdio test before connecting your MCP client.</p><pre>python -m pip install -r requirements-mcp.txt
+python -m unittest tests.test_mcp
+python -m desk mcp</pre><p>Only the explicit sandbox setting exposes a remote record. Playbook and risk tools always use local data.</p></details>
+</section>
+<footer><span>Dar Leslie &nbsp; / &nbsp; GTM Strategy &amp; AI Automation</span><span>Local session &nbsp; · &nbsp; No API calls</span></footer>
+</main>
+<script>const DATA=/*PAYLOAD*/;
+/*LOGIC*/</script>
+</body></html>
