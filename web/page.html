@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deal Desk · Dar Leslie</title>
-<meta name="description" content="Review a discovery call, check the playbook and inspect a synthetic pipeline. A GTM engineering project by Dar Leslie.">
+<meta name="author" content="Dar Leslie">
+<meta name="description" content="Follow a payroll software deal from first outreach to pipeline review. Explore a sample sales workspace by Dar Leslie.">
+<meta name="theme-color" content="#006c67">
+<meta property="og:title" content="Deal Desk · Dar Leslie">
+<meta property="og:description" content="Review a sales call, check a discount and spot deals that need attention. Try the sample workspace in your browser.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%222%203%2037%2034%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M6%2031V15a7%207%200%200%201%207-7h9c8%200%2013%205%2013%2012S30%2032%2022%2032H6Z%22%20fill%3D%22%23e95340%22%2F%3E%3Cpath%20d%3D%22m13%2020%205%205%209-10%22%20stroke%3D%22white%22%20stroke-width%3D%223.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <style>/*STYLE*/</style>
 </head>
 <body>
@@ -14,13 +20,13 @@
 <nav id="nav" aria-label="Main">
 <div class="navtitle">Workspace</div>
 <button data-page="home" data-icon="home">Overview</button>
+<button data-page="prospecting" data-icon="flow">Prospecting</button>
 <button data-page="call" data-icon="phone">Call review<span class="count" id="navCall">1</span></button>
 <button data-page="play" data-icon="book">Sales playbook</button>
 <button data-page="pipe" data-icon="chart">Pipeline<span class="count" id="navPipe">7</span></button>
-<div class="navtitle">Developer</div>
+<div class="navtitle">Resources</div>
 <button data-page="mcp" data-icon="plug">MCP tools</button>
-<a href="https://github.com/iamd4r/gtm-deal-desk" target="_blank" rel="noreferrer" data-icon="code">GitHub repo</a>
-<a href="https://claude.ai/artifact/9MxbKnYLRvtK2HRPufJMSM" target="_blank" rel="noreferrer" data-icon="flow">Prospecting demo</a>
+<a href="https://github.com/iamd4r/gtm-deal-desk" target="_blank" rel="noreferrer" data-icon="code">Source code</a>
 </nav>
 <div class="profile"><span class="avatar">DL</span><div><b>Dar Leslie</b><small>Account Executive</small></div></div></aside>
 <button id="shade" aria-label="Dismiss navigation" hidden></button>
@@ -61,6 +67,22 @@
 </div>
 <article class="attention"><div class="bar"><h2>Priority deals</h2><button data-go="pipe" class="link">View pipeline</button></div><div id="priority"></div></article>
 </section>
+<section id="prospecting" hidden>
+<h1>Prospecting</h1>
+<p class="lede">Review the first conversation behind each opportunity. Pick an account to see what prompted the call.</p>
+<div class="layout">
+<article><div class="bar"><h2>Account briefs</h2><span class="tag">Gulf Coast</span></div>
+<div id="accounts"></div></article>
+<article><div class="bar"><h2 id="accountTitle"></h2><span class="tag" id="accountSize"></span></div>
+<div class="pad" id="brief"><h3>Why reach out?</h3><p id="signal"></p>
+<label for="opener">Call opener</label><textarea id="opener" rows="5" maxlength="600"></textarea>
+<div class="briefTools"><button id="restoreOpener" class="link">Restore draft</button><button id="copyOpener" class="outline">Copy opener</button></div>
+<div class="tip"><b>Discovery question</b><p id="discovery"></p></div>
+</div>
+<div class="actions"><button id="openRecord" class="outline">View deal</button><button id="openCall" class="primary" data-go="call">Review call</button></div>
+</article>
+</div>
+</section>
 <section id="call" hidden>
 <h1>Review the sales call</h1>
 <p class="lede">Bayline Marine Fabrication &nbsp; / &nbsp; 240 employees &nbsp; / &nbsp; Discovery</p>
@@ -74,7 +96,7 @@
 </article>
 </div>
 <div class="step" id="afterCall" hidden><span>Next up</span><button class="outline" id="nextPolicy">Check the discount policy</button></div>
-<details><summary>How the review works</summary><p>The browser replays two Python extraction results. Nothing goes to Salesforce. In the CLI, you can process your own sample call with rules or Claude, edit the proposed values, then approve a sandbox-only write. The log records decisions without storing customer text.</p>
+<details><summary>How the review works</summary><p>Select a line number to check the buyer’s words. Skip a field to keep its current value. The two sample transcripts use precomputed suggestions. Approving them here leaves Salesforce unchanged.</p>
 <p>Agreement is the share of all reviewed proposals accepted unchanged. A rep can edit for tone or skip a correct field, so use it as a workflow measure. This page resets on reload.</p></details>
 </section>
 <section id="play" hidden>
@@ -97,13 +119,13 @@
 <div class="step"><span>Finish your review</span><button class="outline" data-go="home">Back to overview</button></div>
 <dialog id="slack" aria-label="Slack preview"><div class="bar"><h2>Slack preview</h2><button id="closeSlack" class="outline">Close</button></div><pre id="digest"></pre><div class="actions"><span>Sample data only. Nothing is sent.</span><button id="copy" class="primary">Copy digest</button></div></dialog>
 </section>
-<section id="mcp" hidden><h1>CRM tools for Claude</h1><p class="lede">Explore sample tool calls from the read-only MCP server. This inspector runs locally in the browser.</p>
+<section id="mcp" hidden><h1>CRM integrations</h1><p class="lede">Inspect the requests and responses for three read-only MCP tools. All examples use sample records.</p>
 <div class="layout"><article><div class="bar"><h2>Available tools</h2><span class="tag">Read only</span></div><div class="pad" id="tools"></div><div class="note">To run a real session, install the MCP dependency and start the Python server. A Salesforce write always requires a separate CLI review.</div></article><article><div class="bar"><h2>Example exchange</h2><span class="tag">Simulated</span></div><div class="pad"><label>Tool request</label><pre id="request"></pre><label>Tool result</label><pre id="response"></pre></div></article></div>
 <details><summary>Run the Python server</summary><p>In the project folder, install the optional dependency and run the stdio test before connecting your MCP client.</p><pre>python -m pip install -r requirements-mcp.txt
 python -m unittest tests.test_mcp
 python -m desk mcp</pre><p>Only the explicit sandbox setting exposes a remote record. Playbook and risk tools always use local data.</p></details>
 </section>
-<footer><span>Sample data only. Changes reset when you reload.</span><span>Dar Leslie &nbsp; / &nbsp; GTM Engineering</span></footer>
+<footer><span>Sample data · Edits reset on reload.</span><span>Deal Desk &nbsp; / &nbsp; Dar Leslie</span></footer>
 <dialog id="detail" aria-labelledby="detailTitle"><div class="bar"><h2 id="detailTitle">Opportunity</h2><button id="closeDeal" class="outline">Close</button></div><div class="pad" id="detailBody"></div></dialog>
 </main></div>
 <script>const DATA=/*PAYLOAD*/;

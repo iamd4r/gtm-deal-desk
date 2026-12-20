@@ -6,7 +6,7 @@
 
 A buyer agrees to $48,000 a year. They give a target signature date, but their CFO still has to sign. The rep can review the price, revise the next step and leave the stage in Discovery. The risk report flags a missing economic buyer. Knowing who signs a contract doesn’t tell you who controls the budget.
 
-[Download the interactive demo](https://github.com/iamd4r/gtm-deal-desk/raw/refs/heads/main/index.html) &nbsp; · &nbsp; [See the original prospecting demo](https://claude.ai/artifact/9MxbKnYLRvtK2HRPufJMSM) &nbsp; · &nbsp; [Inspect the evaluation](docs/evaluation.md)
+[Download the interactive demo](https://github.com/iamd4r/gtm-deal-desk/raw/refs/heads/main/index.html) &nbsp; · &nbsp; [Inspect the evaluation](docs/evaluation.md)
 
 Open the downloaded HTML file in a browser. It runs offline with fictional companies and fictional pricing. All figures below come from the included examples. No customer records or employer systems are involved.
 
@@ -16,10 +16,11 @@ Start in **Overview**. Open **Review call** and follow the next action on each p
 
 | Try this | What to look for |
 | --- | --- |
+| **Prospecting** · Pick an employer and edit the call opener. | Compare a second shift at a shipyard with staffing at a new care facility. Switch accounts to see the draft for each, then open Bayline’s discovery call. |
 | **Call review** · Edit the next step, skip the date and approve locally. | The original amount proposal counts as accepted. The review shows one accepted, one edited and one skipped. Switch to **Unclear terms** to see why a rep mentioning a number is insufficient. |
 | **Sales playbook** · Ask “Can I offer a 15% discount?” Then try a nonprofit discount. | The first question cites section P03. The second gets an explicit “I don’t know” because the fictional policy has no nonprofit terms. |
 | **Pipeline** · Change the idle threshold from 14 to 30 days. | Gulfstream Freight drops off. Arrowhead stays on the list for three reasons. Choose **Preview Slack digest**, close it and go **Back to overview**. Nothing is sent. |
-| **MCP tools** · Under Developer, inspect the requested inputs and returned fields. | The model can read a deal, inspect risk or ask a playbook question. It cannot change an opportunity or send a message. |
+| **MCP tools** · Under Resources, inspect the requested inputs and returned fields. | The model can read a deal, inspect risk or ask a playbook question. It cannot change an opportunity or send a message. |
 
 ## What runs where
 
@@ -77,4 +78,4 @@ With a 14-day cutoff, the SQL query flags **7 of 10** open opportunities, repres
 
 [Data and test design](docs/evaluation.md) &nbsp; · &nbsp; [Sample call](data/sample_call.txt) &nbsp; · &nbsp; [SQL fixtures](sql/seed.sql) &nbsp; · &nbsp; [Test suite](tests/)
 
-GTM portfolio by Dar Leslie. The [earlier interactive portfolio](https://claude.ai/artifact/9MxbKnYLRvtK2HRPufJMSM) follows the same fictional manufacturer through prospecting. This companion project starts at discovery.
+Deal Desk · Dar Leslie

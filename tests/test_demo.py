@@ -19,6 +19,8 @@ class Nodes(HTMLParser):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.append(attrs["id"])
+        if tag == "link" and attrs.get("rel") == "icon" and attrs.get("href", "").startswith("data:image/svg+xml,"):
+            return
         if tag in {"iframe", "link", "img"} or "src" in attrs:
             self.remotes.append(tag)
 
@@ -32,6 +34,14 @@ class Demo(unittest.TestCase):
         self.assertEqual(len(dom.ids), len(set(dom.ids)))
         self.assertFalse(set(re.findall(r"\$\('([a-zA-Z]+)'\)", s)) - set(dom.ids))
         self.assertEqual(dom.remotes, [])
+
+    def test_navigation_is_self_contained(self):
+        page = build()
+        links = re.findall(r'<a [^>]*href="([^"]+)"', page)
+        self.assertEqual([u for u in links if not u.startswith("#")],
+                         ["https://github.com/iamd4r/gtm-deal-desk"])
+        self.assertIn('data-page="prospecting"', page)
+        self.assertNotRegex(page, r"(?i)\b(?:fetch|XMLHttpRequest|WebSocket)\(")
 
     def test_preserve_first_run(self):
         first = json.loads((ROOT / "reports/first-run.json").read_text(encoding="utf8"))

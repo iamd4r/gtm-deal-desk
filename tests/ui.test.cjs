@@ -138,3 +138,29 @@ test('call evidence brings the right buyer statement into view in a narrow windo
   q('.jump').click();
   assert.equal(q('#call').hidden,false);
 });
+
+test('account briefs keep drafts by deal, reopen the right record and reset', ()=>{
+  const q=demo();
+  q('[data-page="prospecting"]').click();
+  assert.equal(q('#prospecting').hidden,false);
+  assert.match(q('#accountTitle').textContent,/Bayline/);
+  const original=q('#opener').value;
+  q('#opener').value='Ask about time tracking for each job.';
+  q('#opener').oninput();
+  q('#accounts button:nth-child(2)').click();
+  assert.equal(q('#openCall').hidden,true);
+  assert.match(q('#opener').value,/aide/);
+  q('#openRecord').click();
+  assert.match(q('#detailTitle').textContent,/Magnolia/);
+  q('#closeDeal').click();
+  q('#accounts button').click();
+  assert.match(q('#opener').value,/time tracking/);
+  q('#restoreOpener').click();
+  assert.equal(q('#opener').value,original);
+  q('#opener').value='Private draft';
+  q('#opener').oninput();
+  q('#openCall').click();
+  assert.equal(q('#call').hidden,false);
+  q('#reset').click();
+  assert.equal(q('#opener').value,original);
+});

@@ -33,7 +33,7 @@ function icon(key){
   path.setAttribute('d',icons[key]);s.append(path);return s;
 }
 all('[data-icon]').forEach(el=>el.prepend(icon(el.dataset.icon)));
-const pages={home:'Overview',call:'Call review',play:'Sales playbook',pipe:'Pipeline',mcp:'MCP tools'};
+const pages={home:'Overview',prospecting:'Prospecting',call:'Call review',play:'Sales playbook',pipe:'Pipeline',mcp:'MCP tools'};
 const finished=new Set();
 function menu(on){
   document.body.classList.toggle('railOpen',on);
@@ -58,7 +58,7 @@ function nav(){
     b.setAttribute('aria-pressed',b.dataset.page===id);
     if(b.dataset.page===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
-  $('pageName').textContent=pages[id];document.title=pages[id]+' · Deal Desk';
+  $('pageName').textContent=pages[id];document.title=id==='home'?'Deal Desk · Dar Leslie':pages[id]+' · Deal Desk';
   $('results').hidden=true;menu(false);
   if(id==='play')checkDiscount();
   document.documentElement.scrollTop=0;
@@ -199,7 +199,7 @@ addMetric('Incorrect answers given',audit.false_answers);
 addMetric('Uncited or invented text',audit.unsupported_text);
 addMetric('Median / p95',audit.median_ms.toFixed(3)+' / '+audit.p95_ms.toFixed(3)+' ms');
 addMetric('API cost per answer','$'+audit.api_usd_per_answer.toFixed(2));
-$('metrics').append(tag('p','muted','Saved Python run, tuned on these same synthetic questions. Times measure local matching. Claude API performance has not been measured.'));
+$('metrics').append(tag('p','muted','These 100 sample questions also guided the tuning. Timing and cost cover local matching only. No live model was tested.'));
 function renderCases(){
   const f=$('evalFilter').value;
   $('cases').replaceChildren();
@@ -252,6 +252,65 @@ $('copy').onclick=async()=>{
 };
 pipeline();
 const base=DATA.snapshots[14];
+// A look back at the first outreach behind three open opportunities.
+const briefs=[
+  {
+    id:'D-101',size:240,role:'Payroll manager',event:'Second shift',
+    signal:'Bayline is adding a second shift at its fabrication yard. Some crews move between jobs midweek, so payroll needs the right hours on each job.',
+    opener:'I saw Bayline is hiring for a second shift. When someone switches jobs halfway through a shift, who checks the hours before payroll runs?',
+    question:'How many hours did your team spend fixing job codes last pay period?'
+  },
+  {
+    id:'D-103',size:185,role:'HR director',event:'New location',
+    signal:'Magnolia Coast is opening a third community. Staff will cover shifts at multiple locations, each with a separate scheduling process.',
+    opener:'I noticed you’re opening another community. When an aide picks up shifts at two locations, how do the managers see that person’s total hours?',
+    question:'Who reviews overtime across all three locations before the schedule goes out?'
+  },
+  {
+    id:'D-110',size:156,role:'Controller',event:'Separate pay cycles',
+    signal:'Copper Oak pays drivers weekly and office staff twice a month. Its new depot will add another supervisor to the approval process.',
+    opener:'With the new depot coming online, how will your team catch a missed driver approval before the weekly payroll cutoff?',
+    question:'Can you walk me through what happened the last time a supervisor missed the cutoff?'
+  }
+];
+const drafts=new Map();
+function selectAccount(i){
+  const b=briefs[i],deal=current().deals.find(d=>d.id===b.id);
+  all('#accounts button').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j));
+  $('accountTitle').textContent=deal.account;
+  $('accountSize').textContent=b.size+' employees';
+  $('signal').textContent=b.signal;
+  $('discovery').textContent=b.question;
+  const field=$('opener'),copy=$('copyOpener');
+  field.value=drafts.get(b.id)??b.opener;
+  const update=()=>{
+    copy.disabled=!field.value.trim();
+    copy.textContent='Copy opener';
+    $('restoreOpener').disabled=field.value===b.opener;
+  };
+  update();
+  field.oninput=()=>{drafts.set(b.id,field.value);update()};
+  $('restoreOpener').onclick=()=>{drafts.delete(b.id);field.value=b.opener;update()};
+  copy.onclick=async()=>{
+    const value=field.value;
+    try{
+      await navigator.clipboard.writeText(value);
+      if(field.value===value)copy.textContent='Copied';
+    }catch{
+      if(field.value===value){field.select();copy.textContent='Press Ctrl/Cmd+C'}
+    }
+  };
+  $('openCall').hidden=b.id!=='D-101';
+  $('openRecord').onclick=()=>showDeal(current().deals.find(d=>d.id===b.id));
+}
+briefs.forEach((b,i)=>{
+  const d=base.deals.find(v=>v.id===b.id);
+  const row=button('','accountOption',()=>selectAccount(i));
+  const name=tag('span');
+  name.append(tag('b','',d.account),tag('small','',b.role+' · '+b.event));
+  row.append(tag('span','initials',d.account.split(' ').slice(0,2).map(a=>a[0]).join('')),name);
+  $('accounts').append(row);
+});
 const exchanges=[
   ['get_opportunity','Fetch the sample discovery record by ID.',{deal_id:'D-101'},{origin:'synthetic',record:DATA.opportunity}],
   ['list_deal_risks','Inspect the SQL results for all flagged deals.',{days:14},{origin:'synthetic',as_of:base.as_of,flagged_value:base.flagged_value,
@@ -283,6 +342,7 @@ function showDeal(d){
 }
 $('closeDeal').onclick=()=>$('detail').close();
 const current=()=>DATA.snapshots[$('days').value];
+selectAccount(0);
 function overview(){
   const s=current();
   $('progress').textContent=finished.size+' of 3 done';
@@ -346,6 +406,7 @@ $('reset').onclick=()=>{
   finished.clear();$('afterCall').hidden=true;$('search').value='';$('results').hidden=true;
   $('scenario').value='0';$('days').value='14';filter='Flagged';$('query').value=$('query').defaultValue;
   $('evalFilter').value='miss';all('details').forEach(d=>d.open=false);
+  drafts.clear();selectAccount(0);
   loadCall();ask();renderCases();pipeline();tool(0);overview();go('home');
 };
 overview();
