@@ -7,6 +7,10 @@ const source = fs.readFileSync('index.html','utf8');
 function demo(){
   const dom = new JSDOM(source, {url:'https://example.invalid/',runScripts:'outside-only'});
   const document=dom.window.document;
+  // jsdom does not yet implement the modal dialog methods.
+  const proto=dom.window.HTMLDialogElement.prototype;
+  proto.showModal=function(){this.open=true};
+  proto.close=function(){this.open=false};
   dom.window.eval(document.querySelector('script').textContent);
   return sel=>document.querySelector(sel);
 }
@@ -57,4 +61,64 @@ test('MCP tool inspector selects simulated responses', ()=>{
   assert.equal(JSON.parse(q('#response').textContent).flagged_value,278000);
   q('#tools button:nth-child(3)').click();
   assert.equal(JSON.parse(q('#response').textContent).source,'P01');
+});
+
+test('overview loads with three tasks and reflects completed reviews', ()=>{
+  const q=demo();
+  assert.equal(q('#home').hidden,false);
+  assert.equal(q('#call').hidden,true);
+  assert.equal(q('#total').textContent,'$407,200');
+  assert.equal(q('#priority').children.length,4);
+  assert.equal(q('#progress').textContent,'0 of 3 done');
+  q('#taskCall button').click();
+  assert.equal(q('#home').hidden,true);
+  assert.equal(q('#pageName').textContent,'Call review');
+  assert.equal(q('#fields label').textContent,'Annual amount');
+  q('#actions .primary').click();
+  assert.equal(q('#navCall').hidden,true);
+  q('#nextPolicy').click();
+  assert.match(q('#answer').textContent,/P03/);
+  q('#play .step button').click();
+  q('#viewSlack').click();
+  assert.equal(q('#slack').open,true);
+  q('#closeSlack').click();
+  q('#pipe .step button').click();
+  assert.equal(q('#progress').textContent,'3 of 3 done');
+  q('#reset').click();
+  assert.equal(q('#progress').textContent,'0 of 3 done');
+  assert.equal(q('#navCall').hidden,false);
+});
+test('search opens the right opportunity and takes a rep to the call', ()=>{
+  const q=demo();
+  const input=q('#search');
+  input.value='No such customer';input.oninput();
+  assert.match(q('#results').textContent,/No matching/);
+  input.value='d-101';input.oninput();
+  q('#results button').click();
+  assert.equal(q('#detail').open,true);
+  assert.match(q('#detailTitle').textContent,/Bayline/);
+  assert.match(q('#detailBody').textContent,/Missing/);
+  q('#detailBody .primary').click();
+  assert.equal(q('#detail').open,false);
+  assert.equal(q('#call').hidden,false);
+  assert.equal(q('#results').hidden,true);
+});
+test('menu and overview links retain the selected risk threshold', ()=>{
+  const q=demo();
+  q('#menu').click();
+  assert.equal(q('#menu').getAttribute('aria-expanded'),'true');
+  q('[data-page="pipe"]').click();
+  assert.equal(q('#shade').hidden,true);
+  change(q('#days'),'30');
+  q('[data-page="home"]').click();
+  assert.equal(q('#navPipe').textContent,'6');
+  assert.match(q('#riskText').textContent,/6 deals/);
+  q('#taskRisk').click();
+  assert.equal(q('#slack').open,true);
+  assert.match(q('#digest').textContent,/30d/);
+  q('#closeSlack').click();
+  q('[data-page="home"]').click();
+  q('#taskPolicy').click();
+  assert.equal(q('#play').hidden,false);
+  assert.match(q('#answer').textContent,/P03/);
 });
