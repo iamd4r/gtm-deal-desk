@@ -19,6 +19,7 @@ __pycache__/
 *.docx
 *.csv
 !data/questions.csv
+!data/questions_heldout.csv
 *transcript*
 !data/sample_call.txt
 !data/uncertain_call.txt

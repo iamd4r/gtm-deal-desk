@@ -1,0 +1,295 @@
+{
+  "engine": "Offline rules",
+  "engine_key": "rules",
+  "calls": 12,
+  "gold_values": 22,
+  "proposals": 17,
+  "tp": 16,
+  "fp": 1,
+  "fn": 6,
+  "correct_omissions": 14,
+  "precision": 0.9411764705882353,
+  "recall": 0.7272727272727273,
+  "by_field": {
+    "Amount": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 3,
+      "correct_omissions": 7,
+      "precision": 0.6666666666666666,
+      "recall": 0.4
+    },
+    "CloseDate": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 2,
+      "correct_omissions": 5,
+      "precision": 1.0,
+      "recall": 0.7142857142857143
+    },
+    "NextStep": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 1,
+      "correct_omissions": 2,
+      "precision": 1.0,
+      "recall": 0.9
+    }
+  },
+  "errors": 0,
+  "cases": [
+    {
+      "call": "call01.txt",
+      "case": "clean commitments",
+      "fields": {
+        "Amount": {
+          "expected": "52800",
+          "proposed": "52800",
+          "status": "correct"
+        },
+        "CloseDate": {
+          "expected": "2027-01-29",
+          "proposed": "2027-01-29",
+          "status": "correct"
+        },
+        "NextStep": {
+          "expected": "Send the order form to procurement on Monday.",
+          "proposed": "Send the order form to procurement on Monday.",
+          "status": "correct"
+        }
+      }
+    },
+    {
+      "call": "call02.txt",
+      "case": "clean, different wording, written-out date",
+      "fields": {
+        "Amount": {
+          "expected": "36500",
+          "proposed": null,
+          "status": "missed"
+        },
+        "CloseDate": {
+          "expected": "2027-03-03",
+          "proposed": null,
+          "status": "missed"
+        },
+        "NextStep": {
+          "expected": "Share the implementation plan with our HR lead.",
+          "proposed": "Share the implementation plan with our HR lead.",
+          "status": "correct"
+        }
+      }
+    },
+    {
+      "call": "call03.txt",
+      "case": "hedged amount and vague timing",
+      "fields": {
+        "Amount": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "CloseDate": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "NextStep": {
+          "expected": "Schedule a demo for the payroll team.",
+          "proposed": "Schedule a demo for the payroll team.",
+          "status": "correct"
+        }
+      }
+    },
+    {
+      "call": "call04.txt",
+      "case": "rep-proposed numbers, buyer only affirms",
+      "fields": {
+        "Amount": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "CloseDate": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "NextStep": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        }
+      }
+    },
+    {
+      "call": "call05.txt",
+      "case": "conflicting amounts with a correction",
+      "fields": {
+        "Amount": {
+          "expected": "57000",
+          "proposed": "60000",
+          "status": "wrong value"
+        },
+        "CloseDate": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "NextStep": {
+          "expected": "Send a revised quote with the lower headcount.",
+          "proposed": "Send a revised quote with the lower headcount.",
+          "status": "correct"
+        }
+      }
+    },
+    {
+      "call": "call06.txt",
+      "case": "relative date",
+      "fields": {
+        "Amount": {
+          "expected": "44000",
+          "proposed": "44000",
+          "status": "correct"
+        },
+        "CloseDate": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "NextStep": {
+          "expected": "Book the security review with our IT manager.",
+          "proposed": "Book the security review with our IT manager.",
+          "status": "correct"
+        }
+      }
+    },
+    {
+      "call": "call07.txt",
+      "case": "negated amount",
+      "fields": {
+        "Amount": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "CloseDate": {
+          "expected": "2027-02-20",
+          "proposed": "2027-02-20",
+          "status": "correct"
+        },
+        "NextStep": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        }
+      }
+    },
+    {
+      "call": "call08.txt",
+      "case": "next step only",
+      "fields": {
+        "Amount": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "CloseDate": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "NextStep": {
+          "expected": "Book a demo of scheduling for the site supervisors on Tuesday.",
+          "proposed": "Book a demo of scheduling for the site supervisors on Tuesday.",
+          "status": "correct"
+        }
+      }
+    },
+    {
+      "call": "call09.txt",
+      "case": "monthly price is not an annual amount",
+      "fields": {
+        "Amount": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "CloseDate": {
+          "expected": "2027-03-31",
+          "proposed": "2027-03-31",
+          "status": "correct"
+        },
+        "NextStep": {
+          "expected": "Confirm active headcount with payroll.",
+          "proposed": "Confirm active headcount with payroll.",
+          "status": "correct"
+        }
+      }
+    },
+    {
+      "call": "call10.txt",
+      "case": "written-out date, dash after next step",
+      "fields": {
+        "Amount": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "CloseDate": {
+          "expected": "2027-02-26",
+          "proposed": null,
+          "status": "missed"
+        },
+        "NextStep": {
+          "expected": "send the MSA to our counsel.",
+          "proposed": null,
+          "status": "missed"
+        }
+      }
+    },
+    {
+      "call": "call11.txt",
+      "case": "budget is not an agreed price; rep next step",
+      "fields": {
+        "Amount": {
+          "expected": null,
+          "proposed": null,
+          "status": "correct omission"
+        },
+        "CloseDate": {
+          "expected": "2027-04-01",
+          "proposed": "2027-04-01",
+          "status": "correct"
+        },
+        "NextStep": {
+          "expected": "Introduce us to your implementation lead.",
+          "proposed": "Introduce us to your implementation lead.",
+          "status": "correct"
+        }
+      }
+    },
+    {
+      "call": "call12.txt",
+      "case": "buyer confirms in own words",
+      "fields": {
+        "Amount": {
+          "expected": "44400",
+          "proposed": null,
+          "status": "missed"
+        },
+        "CloseDate": {
+          "expected": "2027-02-05",
+          "proposed": "2027-02-05",
+          "status": "correct"
+        },
+        "NextStep": {
+          "expected": "Send the final contract to the CFO.",
+          "proposed": "Send the final contract to the CFO.",
+          "status": "correct"
+        }
+      }
+    }
+  ],
+  "note": "Run before the conflict-check fix in desk/review.py. Kept for the before/after comparison."
+}

@@ -1,0 +1,3959 @@
+{
+  "split": "dev",
+  "configured": {
+    "min_score": 2.5,
+    "min_margin": 0.22
+  },
+  "best": [
+    {
+      "min_score": 2.4,
+      "min_margin": 0.22,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.24,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.22,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.24,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.22,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.24,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.22,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.24,
+      "correct": 92,
+      "false_answers": 3
+    }
+  ],
+  "grid": [
+    {
+      "min_score": 1.0,
+      "min_margin": 0.0,
+      "correct": 88,
+      "false_answers": 12
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.0,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.0,
+      "correct": 88,
+      "false_answers": 12
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.1,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.0,
+      "correct": 88,
+      "false_answers": 12
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.2,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.0,
+      "correct": 88,
+      "false_answers": 12
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.3,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.0,
+      "correct": 88,
+      "false_answers": 12
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.4,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.0,
+      "correct": 88,
+      "false_answers": 12
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.5,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.0,
+      "correct": 89,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.6,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.0,
+      "correct": 89,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.7,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.0,
+      "correct": 89,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.8,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.0,
+      "correct": 89,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 1.9,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.0,
+      "correct": 89,
+      "false_answers": 11
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 11
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 8
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.0,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.0,
+      "correct": 90,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.02,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.04,
+      "correct": 91,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.06,
+      "correct": 91,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.08,
+      "correct": 91,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.1,
+      "correct": 91,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.12,
+      "correct": 91,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.14,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.16,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.18,
+      "correct": 91,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.2,
+      "correct": 91,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.22,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.24,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.26,
+      "correct": 89,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.28,
+      "correct": 89,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.3,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.32,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.34,
+      "correct": 87,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.36,
+      "correct": 87,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.38,
+      "correct": 87,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.4,
+      "correct": 83,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.42,
+      "correct": 81,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.44,
+      "correct": 81,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.46,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.1,
+      "min_margin": 0.48,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.0,
+      "correct": 89,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 9
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 7
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.22,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.24,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.2,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.0,
+      "correct": 91,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.02,
+      "correct": 90,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 6
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.22,
+      "correct": 91,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.24,
+      "correct": 91,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.3,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.0,
+      "correct": 92,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.02,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.04,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.06,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.08,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.1,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.12,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.14,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.16,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.18,
+      "correct": 91,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.2,
+      "correct": 91,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.22,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.24,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.26,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.28,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.4,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.0,
+      "correct": 92,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.02,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.04,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.06,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.08,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.1,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.12,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.14,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.16,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.18,
+      "correct": 91,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.2,
+      "correct": 91,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.22,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.24,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.26,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.28,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.5,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.0,
+      "correct": 92,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.02,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.04,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.06,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.08,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.1,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.12,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.14,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.16,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.18,
+      "correct": 91,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.2,
+      "correct": 91,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.22,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.24,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.26,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.28,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.6,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.0,
+      "correct": 92,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.02,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.04,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.06,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.08,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.1,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.12,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.14,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.16,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.18,
+      "correct": 91,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.2,
+      "correct": 91,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.22,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.24,
+      "correct": 92,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.26,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.28,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.3,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.32,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.34,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.36,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.38,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.4,
+      "correct": 82,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.7,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.0,
+      "correct": 91,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.02,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.04,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.06,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.08,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.1,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.12,
+      "correct": 90,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.14,
+      "correct": 89,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.16,
+      "correct": 89,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.18,
+      "correct": 90,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.2,
+      "correct": 90,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.22,
+      "correct": 91,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.24,
+      "correct": 91,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.26,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.28,
+      "correct": 88,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.3,
+      "correct": 87,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.32,
+      "correct": 87,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.34,
+      "correct": 85,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.36,
+      "correct": 85,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.38,
+      "correct": 85,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.4,
+      "correct": 81,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.8,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.0,
+      "correct": 89,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.02,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.04,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.06,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.08,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.1,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.12,
+      "correct": 88,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.14,
+      "correct": 87,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.16,
+      "correct": 87,
+      "false_answers": 5
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.18,
+      "correct": 88,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.2,
+      "correct": 88,
+      "false_answers": 4
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.22,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.24,
+      "correct": 89,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.26,
+      "correct": 87,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.28,
+      "correct": 87,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.3,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.32,
+      "correct": 86,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.34,
+      "correct": 84,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.36,
+      "correct": 84,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.38,
+      "correct": 84,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.4,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.42,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.44,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.46,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 2.9,
+      "min_margin": 0.48,
+      "correct": 79,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.0,
+      "correct": 85,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.02,
+      "correct": 84,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.04,
+      "correct": 84,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.06,
+      "correct": 84,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.08,
+      "correct": 84,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.1,
+      "correct": 84,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.12,
+      "correct": 84,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.14,
+      "correct": 83,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.16,
+      "correct": 83,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.18,
+      "correct": 84,
+      "false_answers": 4
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.2,
+      "correct": 84,
+      "false_answers": 4
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.22,
+      "correct": 85,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.24,
+      "correct": 85,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.26,
+      "correct": 83,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.28,
+      "correct": 83,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.3,
+      "correct": 82,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.32,
+      "correct": 82,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.34,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.36,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.38,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.4,
+      "correct": 76,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.42,
+      "correct": 76,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.44,
+      "correct": 76,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.46,
+      "correct": 75,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.0,
+      "min_margin": 0.48,
+      "correct": 75,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.0,
+      "correct": 83,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.02,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.04,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.06,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.08,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.1,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.12,
+      "correct": 82,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.14,
+      "correct": 81,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.16,
+      "correct": 81,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.18,
+      "correct": 82,
+      "false_answers": 4
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.2,
+      "correct": 82,
+      "false_answers": 4
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.22,
+      "correct": 83,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.24,
+      "correct": 83,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.26,
+      "correct": 81,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.28,
+      "correct": 81,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.3,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.32,
+      "correct": 80,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.34,
+      "correct": 78,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.36,
+      "correct": 78,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.38,
+      "correct": 78,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.4,
+      "correct": 74,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.42,
+      "correct": 74,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.44,
+      "correct": 74,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.46,
+      "correct": 73,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.1,
+      "min_margin": 0.48,
+      "correct": 73,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.0,
+      "correct": 77,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.02,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.04,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.06,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.08,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.1,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.12,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.14,
+      "correct": 75,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.16,
+      "correct": 75,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.18,
+      "correct": 76,
+      "false_answers": 4
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.2,
+      "correct": 76,
+      "false_answers": 4
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.22,
+      "correct": 77,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.24,
+      "correct": 77,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.26,
+      "correct": 75,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.28,
+      "correct": 75,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.3,
+      "correct": 75,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.32,
+      "correct": 75,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.34,
+      "correct": 73,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.36,
+      "correct": 73,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.38,
+      "correct": 73,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.4,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.42,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.44,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.46,
+      "correct": 68,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.2,
+      "min_margin": 0.48,
+      "correct": 68,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.0,
+      "correct": 77,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.02,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.04,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.06,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.08,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.1,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.12,
+      "correct": 76,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.14,
+      "correct": 75,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.16,
+      "correct": 75,
+      "false_answers": 5
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.18,
+      "correct": 76,
+      "false_answers": 4
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.2,
+      "correct": 76,
+      "false_answers": 4
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.22,
+      "correct": 77,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.24,
+      "correct": 77,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.26,
+      "correct": 75,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.28,
+      "correct": 75,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.3,
+      "correct": 75,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.32,
+      "correct": 75,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.34,
+      "correct": 73,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.36,
+      "correct": 73,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.38,
+      "correct": 73,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.4,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.42,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.44,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.46,
+      "correct": 68,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.3,
+      "min_margin": 0.48,
+      "correct": 68,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.0,
+      "correct": 70,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.02,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.04,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.06,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.08,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.1,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.12,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.14,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.16,
+      "correct": 69,
+      "false_answers": 3
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.18,
+      "correct": 70,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.2,
+      "correct": 70,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.22,
+      "correct": 71,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.24,
+      "correct": 71,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.26,
+      "correct": 69,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.28,
+      "correct": 69,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.3,
+      "correct": 69,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.32,
+      "correct": 69,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.34,
+      "correct": 68,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.36,
+      "correct": 68,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.38,
+      "correct": 68,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.4,
+      "correct": 64,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.42,
+      "correct": 64,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.44,
+      "correct": 64,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.46,
+      "correct": 63,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.4,
+      "min_margin": 0.48,
+      "correct": 63,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.0,
+      "correct": 69,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.02,
+      "correct": 69,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.04,
+      "correct": 69,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.06,
+      "correct": 69,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.08,
+      "correct": 69,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.1,
+      "correct": 69,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.12,
+      "correct": 69,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.14,
+      "correct": 69,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.16,
+      "correct": 69,
+      "false_answers": 2
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.18,
+      "correct": 70,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.2,
+      "correct": 70,
+      "false_answers": 1
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.22,
+      "correct": 71,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.24,
+      "correct": 71,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.26,
+      "correct": 69,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.28,
+      "correct": 69,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.3,
+      "correct": 69,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.32,
+      "correct": 69,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.34,
+      "correct": 68,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.36,
+      "correct": 68,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.38,
+      "correct": 68,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.4,
+      "correct": 64,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.42,
+      "correct": 64,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.44,
+      "correct": 64,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.46,
+      "correct": 63,
+      "false_answers": 0
+    },
+    {
+      "min_score": 3.5,
+      "min_margin": 0.48,
+      "correct": 63,
+      "false_answers": 0
+    }
+  ]
+}

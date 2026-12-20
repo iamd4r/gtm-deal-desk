@@ -1,0 +1,4 @@
+Rep: Just to confirm the number from your side.
+Buyer: Confirmed, the agreed annual price is $44,400.
+Buyer: We will sign on 2027-02-05. The CFO still has to sign.
+Buyer: Next step: Send the final contract to the CFO.

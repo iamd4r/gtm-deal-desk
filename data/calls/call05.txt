@@ -1,0 +1,4 @@
+Buyer: We agreed on $60,000 per year.
+Rep: Is that with the second site included?
+Buyer: Sorry, correction. We agreed on $57,000 per year after the headcount change.
+Buyer: Next step: Send a revised quote with the lower headcount.

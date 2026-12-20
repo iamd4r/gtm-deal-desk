@@ -1,0 +1,22 @@
+{
+  "note": "Synthetic calls and labels written by the builder on 2026-12-20, before the extractor was run on them.",
+  "policy": {
+    "Amount": "Whole-dollar annual price that a Buyer line itself states as agreed or confirmed. Budgets, estimates, monthly prices, negated statements and rep-stated numbers the buyer only affirms are none. When the buyer corrects an amount, the corrected value is expected.",
+    "CloseDate": "A specific signature date stated in a Buyer line (ISO or written out), as YYYY-MM-DD. Relative or vague timing is none because the call date is not part of the input.",
+    "NextStep": "The task text a Buyer line labels as the next step, after 'Next step:' or 'Next step -'. A rep's next step is none. Compared case-insensitively, ignoring a trailing period."
+  },
+  "calls": {
+    "call01.txt": {"case": "clean commitments", "Amount": "52800", "CloseDate": "2027-01-29", "NextStep": "Send the order form to procurement on Monday."},
+    "call02.txt": {"case": "clean, different wording, written-out date", "Amount": "36500", "CloseDate": "2027-03-03", "NextStep": "Share the implementation plan with our HR lead."},
+    "call03.txt": {"case": "hedged amount and vague timing", "Amount": null, "CloseDate": null, "NextStep": "Schedule a demo for the payroll team."},
+    "call04.txt": {"case": "rep-proposed numbers, buyer only affirms", "Amount": null, "CloseDate": null, "NextStep": null},
+    "call05.txt": {"case": "conflicting amounts with a correction", "Amount": "57000", "CloseDate": null, "NextStep": "Send a revised quote with the lower headcount."},
+    "call06.txt": {"case": "relative date", "Amount": "44000", "CloseDate": null, "NextStep": "Book the security review with our IT manager."},
+    "call07.txt": {"case": "negated amount", "Amount": null, "CloseDate": "2027-02-20", "NextStep": null},
+    "call08.txt": {"case": "next step only", "Amount": null, "CloseDate": null, "NextStep": "Book a demo of scheduling for the site supervisors on Tuesday."},
+    "call09.txt": {"case": "monthly price is not an annual amount", "Amount": null, "CloseDate": "2027-03-31", "NextStep": "Confirm active headcount with payroll."},
+    "call10.txt": {"case": "written-out date, dash after next step", "Amount": null, "CloseDate": "2027-02-26", "NextStep": "send the MSA to our counsel."},
+    "call11.txt": {"case": "budget is not an agreed price; rep next step", "Amount": null, "CloseDate": "2027-04-01", "NextStep": "Introduce us to your implementation lead."},
+    "call12.txt": {"case": "buyer confirms in own words", "Amount": "44400", "CloseDate": "2027-02-05", "NextStep": "Send the final contract to the CFO."}
+  }
+}

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deal Desk · Dar Leslie</title>
+<meta name="claude:search" content="Deal Desk is a sample sales workspace: review a discovery call before CRM fields change, ask the sales playbook a question and get a cited passage or an honest abstention, and see pipeline risks. All data is fictional. Light B2B app with sidebar navigation.">
 <meta name="author" content="Dar Leslie">
 <meta name="description" content="Follow a payroll software deal from first outreach to pipeline review. Explore a sample sales workspace by Dar Leslie.">
 <meta name="theme-color" content="#006c67">
@@ -101,14 +102,14 @@
 </section>
 <section id="play" hidden>
 <h1>Sales playbook</h1>
-<p class="lede">Check a price or handle an objection using the fictional Harbor HR playbook.</p>
-<div class="layout"><article><div class="bar"><h2>Sales playbook</h2><span class="tag">Local rules</span></div>
+<p class="lede">Check a price or handle an objection using the fictional Harbor HR playbook. Answers are verbatim passages; the retriever abstains when the match is weak or two passages compete.</p>
+<div class="layout"><article><div class="bar"><h2>Sales playbook</h2><select id="engine" aria-label="Answer engine"><option value="bm25">BM25 retriever</option><option value="regex">Regex baseline (v1)</option></select></div>
 <div class="pad"><form id="ask"><label for="query">What does the buyer want to know?</label><div class="inputrow"><input id="query" maxlength="750" value="Can I offer a 15% discount?" required><button class="primary">Ask</button></div></form>
 <div class="chips" id="prompts"></div><div class="answer" id="answer" aria-live="polite"></div></div>
 </article>
-<article><div class="bar"><h2>100-question evaluation</h2><span class="tag">Development set</span></div><div class="pad" id="metrics"></div></article></div>
+<article><div class="bar"><h2 id="metricsTitle">Evaluation</h2><span class="tag">Unseen questions</span></div><div class="pad" id="metrics"></div></article></div>
 <div class="step"><span>Next up</span><button class="outline" data-go="pipe">Review flagged deals</button></div>
-<details><summary>Inspect the questions and answer key</summary><div class="row"><label for="evalFilter">Show</label><select id="evalFilter"><option value="miss">Missed questions</option><option value="all">All 100 questions</option><option value="unknown">Should abstain</option></select></div><div id="cases" class="caseList"></div></details>
+<details><summary>Inspect the questions and answer key</summary><div class="row"><label for="evalSet">Set</label><select id="evalSet"><option value="heldout">Held-out (120)</option><option value="dev">Development (100)</option></select><label for="evalFilter">Show</label><select id="evalFilter"><option value="miss">Missed questions</option><option value="all">All questions</option><option value="unknown">Should abstain</option></select></div><div id="cases" class="caseList"></div></details>
 <details><summary>Read the source passages</summary><div id="sources"></div></details>
 </section>
 <section id="pipe" hidden><h1>Deal pipeline</h1><p class="lede">Review open opportunities as of December 20, 2026. Set the inactivity threshold and inspect the Slack preview.</p>
