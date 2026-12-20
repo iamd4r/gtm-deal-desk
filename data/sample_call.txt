@@ -1,0 +1,6 @@
+Rep: Can we confirm the annual figure for the 240 employees in scope?
+Buyer: We agreed on $48,000 per year for the full rollout.
+Rep: Has the review date moved?
+Buyer: Our target signature date is 2027-02-12. The CFO still has to sign.
+Buyer: Next step: Send the revised scope to finance by Friday.
+Rep: I will bring the implementation lead into the next meeting.
