@@ -1,0 +1,5 @@
+Rep: What did you set aside for this?
+Buyer: The budget is $50,000 per year.
+Buyer: Our signature date is 2027-04-01.
+Buyer: Next step: Introduce us to your implementation lead.
+Rep: Next step: I will draft the proposal.

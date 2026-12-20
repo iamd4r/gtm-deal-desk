@@ -1,0 +1,3 @@
+Rep: Can you confirm the dates?
+Buyer: We will sign on February 26, 2027.
+Buyer: Next step - send the MSA to our counsel.

@@ -64,6 +64,11 @@ class Review(unittest.TestCase):
         model.return_value = ({"updates": [{"field": "Amount", "value": "39000", "evidence": q}]}, {})
         self.assertEqual(propose(q, True)[0]["value"], "39000")
 
+    def test_reworded_correction_blocks_the_superseded_amount(self):
+        call = ("Buyer: We agreed on $60,000 per year.\n"
+                "Buyer: Sorry, correction. We agreed on $57,000 per year after the headcount change.")
+        self.assertEqual(propose(call), [])
+
     def test_invalid_currency_and_negated_assertion(self):
         self.assertEqual(propose("Buyer: We agreed on $48,00 per year."), [])
         self.assertEqual(propose("Buyer: We have not agreed on $48,000 per year."), [])
@@ -84,13 +89,21 @@ class Playbook(unittest.TestCase):
         self.assertEqual(ask("Core cost?", True)["source"], UNKNOWN)
 
     def test_evaluation_replays_saved_decisions(self):
-        saved = json.loads((ROOT / "reports/local.json").read_text(encoding="utf8"))
-        current = evaluate()
-        self.assertEqual(len(current["cases"]), 100)
-        self.assertEqual([(c["question"], c["actual"]) for c in saved["cases"]],
+        v1 = json.loads((ROOT / "reports/local.json").read_text(encoding="utf8"))
+        current = evaluate("regex", "dev")
+        self.assertEqual([(c["question"], c["actual"]) for c in v1["cases"]],
                          [(c["question"], c["actual"]) for c in current["cases"]])
-        self.assertEqual(current["unsupported_text"], 0)
-        self.assertGreaterEqual(current["accuracy"], 0.9)
+        for engine in ("regex", "bm25"):
+            for split, size in (("dev", 100), ("heldout", 120)):
+                with self.subTest(engine=engine, split=split):
+                    saved = json.loads((ROOT / f"reports/playbook-{engine}-{split}.json").read_text(encoding="utf8"))
+                    run = evaluate(engine, split)
+                    self.assertEqual(len(run["cases"]), size)
+                    self.assertEqual([(c["question"], c["actual"]) for c in saved["cases"]],
+                                     [(c["question"], c["actual"]) for c in run["cases"]])
+                    for key in ("correct", "false_answers", "correct_abstentions", "unnecessary_abstentions"):
+                        self.assertEqual(saved[key], run[key])
+                    self.assertEqual(run["unsupported_text"], 0)
 
     @patch.dict(os.environ, {"ANTHROPIC_MODEL": "test", "INPUT_PER_MILLION_USD":"1",
                             "OUTPUT_PER_MILLION_USD":"2"})
@@ -183,4 +196,16 @@ class Salesforce(unittest.TestCase):
         req.return_value = json.dumps({"stop_reason":"tool_use","content":[
             {"type":"tool_use","name":"draft_fields","input":{"updates":propose(CALL)}}],"usage":{}})
         self.assertEqual(propose(CALL, True), propose(CALL))
-        self.assertEqual(req.call_args.args[3]["tool_choice"]["name"], "draft_fields")
+        body = req.call_args.args[3]
+        self.assertEqual(body["tool_choice"], {"type": "tool", "name": "draft_fields"})
+        self.assertEqual(body["tools"][0]["name"], "draft_fields")
+        self.assertEqual(body["model"], "test")
+
+    @patch.dict(os.environ, {"ANTHROPIC_API_KEY": "mock", "ANTHROPIC_MODEL": "model-under-test"})
+    @patch("desk.integrations.request")
+    def test_text_reply_without_tool_call_is_rejected(self, req):
+        req.return_value = json.dumps({"stop_reason": "end_turn", "usage": {},
+                                       "content": [{"type": "text", "text": "Amount is 48000"}]})
+        with self.assertRaises(ValueError):
+            propose(CALL, True)
+        self.assertEqual(req.call_args.args[3]["model"], "model-under-test")

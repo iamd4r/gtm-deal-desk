@@ -163,54 +163,121 @@ $('scenario').onchange=loadCall;
 loadCall();
 
 const book=DATA.book;
+// BM25 retriever. Mirrors desk/retriever.py step for step and reads the same data/retriever.json.
+const R=DATA.retriever;
+const synonyms=new Map(Object.entries(R.synonyms)),stopwords=new Set(R.stopwords);
+function stem(w){
+  if(w.length>4&&w.endsWith('ies'))return w.slice(0,-3)+'y';
+  if(w.length>5&&w.endsWith('ing'))return w.slice(0,-3);
+  if(w.length>4&&w.endsWith('ed'))return w.slice(0,-2);
+  if(w.length>3&&w.endsWith('s')&&!/(ss|us|is)$/.test(w))return w.slice(0,-1);
+  return w;
+}
+function terms(text){
+  let t=' '+(text.toLowerCase().match(/[a-z0-9]+/g)||[]).join(' ')+' ';
+  for(const [phrase,replacement] of R.phrases)t=t.split(' '+phrase+' ').join(' '+replacement+' ');
+  const out=[];
+  for(const word of t.split(' ').filter(Boolean)){
+    let mapped=synonyms.get(word);
+    if(mapped===undefined){const root=stem(word);mapped=synonyms.has(root)?synonyms.get(root):root}
+    for(const x of mapped.split(' '))if(!stopwords.has(x))out.push(x);
+  }
+  return out;
+}
+const index=(()=>{
+  const ids=book.topics.map(t=>t.id);
+  const docs=book.topics.map(t=>{const title=terms(t.title),d=[];for(let i=0;i<R.title_weight;i++)d.push(...title);return d.concat(terms(t.answer))});
+  const avg=docs.reduce((n,d)=>n+d.length,0)/docs.length,df=new Map();
+  for(const d of docs)for(const x of new Set(d))df.set(x,(df.get(x)||0)+1);
+  const idf=new Map([...df].map(([x,k])=>[x,Math.log(1+(docs.length-k+0.5)/(k+0.5))]));
+  const tf=docs.map(d=>{const c=new Map();for(const x of d)c.set(x,(c.get(x)||0)+1);return c});
+  return {ids,docs,avg,idf,tf};
+})();
+const guard=new RegExp(R.guard,'i');
+const round4=x=>Math.round(x*1e4)/1e4,pctText=x=>Math.round(x*100)+'%';
+function bm25(q){
+  if(guard.test(q))return {source:'UNKNOWN',score:0,margin:0,runner_up:null,reason:'guard',
+    explain:'Asks for an action, a document or private data, not a policy answer.'};
+  const query=[...new Set(terms(q))];
+  const scores=index.docs.map((d,i)=>{
+    const norm=R.k1*(1-R.b+R.b*d.length/index.avg);let s=0;
+    for(const x of query){const f=index.tf[i].get(x)||0;if(f)s+=index.idf.get(x)*f*(R.k1+1)/(f+norm)}
+    return s;
+  });
+  const order=scores.map((_,i)=>i).sort((a,b)=>scores[b]-scores[a]||a-b);
+  const top=scores[order[0]],second=scores[order[1]],margin=top>0?(top-second)/top:0;
+  const [first,next]=[index.ids[order[0]],index.ids[order[1]]];
+  const info={score:round4(top),margin:round4(margin),runner_up:next};
+  if(top<R.min_score)return {source:'UNKNOWN',...info,reason:'low_score',explain:'Best match scores '+top.toFixed(2)+', below the '+R.min_score+' threshold.'};
+  if(margin<R.min_margin)return {source:'UNKNOWN',...info,reason:'ambiguous',explain:first+' and '+next+' score within '+pctText(margin)+' of each other (minimum gap '+pctText(R.min_margin)+').'};
+  return {source:first,...info,reason:'answered',explain:first+' scores '+top.toFixed(2)+', '+pctText(margin)+' ahead of '+next+'.'};
+}
+// The v1 regex baseline, kept for comparison.
 const block=new RegExp(book.block,'i');
-function answerFor(q){
-  const matches=block.test(q)?[]:book.topics.filter(t=>new RegExp(t.pattern,'i').test(q));
-  const item=matches.length===1?matches[0]:null;
+function regex(q){
+  if(block.test(q))return {source:'UNKNOWN',reason:'guard',explain:'Matched the v1 block list.'};
+  const m=book.topics.filter(t=>new RegExp(t.pattern,'i').test(q));
+  if(m.length===1)return {source:m[0].id,reason:'answered',explain:'Only '+m[0].id+' matched.'};
+  return {source:'UNKNOWN',reason:m.length?'ambiguous':'low_score',explain:m.length+' patterns matched.'};
+}
+function answerFor(q,engine='bm25'){
+  const d=engine==='regex'?regex(q):bm25(q);
+  const item=book.topics.find(t=>t.id===d.source);
   return {source:item?item.id:'UNKNOWN',answer:item?item.answer:DATA.unknown,
-    citation:item?item.id+' · '+item.title+' · '+book.edition:null,usage:{}};
+    citation:item?item.id+' · '+item.title+' · '+book.edition:null,engine,
+    score:d.score??null,margin:d.margin??null,reason:d.reason,explain:d.explain,usage:{}};
 }
 function checkDiscount(){
   if($('query').value===$('query').defaultValue&&!finished.has('Play')){
     finished.add('Play');overview();
   }
 }
+const reasons={guard:'Not a policy question',low_score:'Weak match',ambiguous:'Two passages compete',answered:'Approved passage'};
 function ask(){
   if(!$('play').hidden)checkDiscount();
-  const a=answerFor($('query').value);
+  const a=answerFor($('query').value,$('engine').value);
   $('answer').className='answer'+(a.citation?'':' unknown');
-  $('answer').replaceChildren(tag('div','eyebrow',a.citation?'Approved passage':'Outside the playbook'),
-    tag('p','',a.answer),tag('div','muted',a.citation||'No single supporting passage found.'));
+  $('answer').replaceChildren(tag('div','eyebrow',a.citation?'Approved passage':'Outside the playbook · '+reasons[a.reason]),
+    tag('p','',a.answer),tag('div','muted',a.citation||'No single supporting passage found.'),
+    tag('div','why',a.explain));
 }
 $('ask').onsubmit=e=>{e.preventDefault();ask()};
-for(const [label,q] of [['Pricing','What is the Core price?'],['Discounts','Can I offer a 15% discount?'],['Objection','They say it is too expensive.'],['Unknown','Do we have a nonprofit discount?']]){
+for(const [label,q] of [['Pricing','What is the Core price?'],['Discounts','Can I offer a 15% discount?'],['Objection','They say it is too expensive.'],['Two topics','How much is Core and what is the implementation fee?'],['Unknown','Who is our biggest customer?']]){
   $('prompts').append(button(label,'chip',()=>{$('query').value=q;ask()}));
 }
 ask();
-function addMetric(title,n){
-  const row=tag('div','row');
-  row.append(tag('span','muted',title),tag('strong','',n));$('metrics').append(row);
+const reports=DATA.reports;
+function metrics(){
+  const engine=$('engine').value,h=reports[engine].heldout;
+  $('metricsTitle').textContent=h.engine;
+  const track=tag('div','track'),fill=tag('span');fill.style.width=100*h.accuracy+'%';track.append(fill);
+  $('metrics').replaceChildren(tag('span','eyebrow','Held-out set · correct source or abstention'),
+    tag('strong','big',h.correct+' / '+h.questions),track);
+  const add=(title,n)=>{const row=tag('div','row');row.append(tag('span','muted',title),tag('strong','',n));$('metrics').append(row)};
+  add('Incorrect answers given',h.false_answers);
+  add('Correct abstentions',h.correct_abstentions+' / '+h.unknown_count);
+  add('Unnecessary abstentions',h.unnecessary_abstentions);
+  add('Uncited or invented text',h.unsupported_text);
+  add('Median / p95 lookup',h.median_ms.toFixed(3)+' / '+h.p95_ms.toFixed(3)+' ms');
+  const table=tag('div','compare');
+  for(const cells of [['','Dev (100)','Held-out (120)'],...['bm25','regex'].map(e=>[e==='bm25'?'BM25 (v2)':'Regex (v1)',
+    ...['dev','heldout'].map(s=>{const r=reports[e][s];return Math.round(1000*r.accuracy)/10+'% · '+r.false_answers+' wrong'})])]){
+    const row=tag('div','compareRow');for(const c of cells)row.append(tag('span','',c));table.append(row);
+  }
+  $('metrics').append(table,tag('p','muted','Snapshot of the saved Python runs. Questions and labels were written by the builder. Thresholds were tuned on the dev set only; the held-out set was frozen before tuning. No live model was tested.'));
 }
-const audit=DATA.audit;
-const track=tag('div','track');const fill=tag('span');fill.style.width=100*audit.accuracy+'%';track.append(fill);
-$('metrics').append(tag('span','eyebrow','Correct source or abstention'),tag('strong','big',audit.correct+' / '+audit.questions),track);
-addMetric('Correct refusals',audit.correct_abstentions+' / '+audit.unknown_count);
-addMetric('Incorrect answers given',audit.false_answers);
-addMetric('Uncited or invented text',audit.unsupported_text);
-addMetric('Median / p95',audit.median_ms.toFixed(3)+' / '+audit.p95_ms.toFixed(3)+' ms');
-addMetric('API cost per answer','$'+audit.api_usd_per_answer.toFixed(2));
-$('metrics').append(tag('p','muted','These 100 sample questions also guided the tuning. Timing and cost cover local matching only. No live model was tested.'));
 function renderCases(){
-  const f=$('evalFilter').value;
+  const f=$('evalFilter').value,cases=reports[$('engine').value][$('evalSet').value].cases;
   $('cases').replaceChildren();
-  for(const [q,expected,pred] of [['Question','Expected','Returned'],...audit.cases.filter(r=>f==='all'||(f==='miss'?!r.correct:r.expected==='UNKNOWN')).map(r=>[r.question,r.expected,r.actual])]){
+  for(const [q,expected,pred] of [['Question','Expected','Returned'],...cases.filter(r=>f==='all'||(f==='miss'?r.e!==r.a:r.e==='UNKNOWN')).map(r=>[r.q,r.e,r.a])]){
     const line=tag('div','case');
     line.append(tag('span','',q),tag('span','',expected),tag('span',expected===pred?'pass':q==='Question'?'':'miss',pred));
     $('cases').append(line);
   }
 }
-$('evalFilter').onchange=renderCases;
-renderCases();
+$('engine').onchange=()=>{ask();metrics();renderCases()};
+$('evalFilter').onchange=$('evalSet').onchange=renderCases;
+metrics();renderCases();
 for(const t of book.topics) $('sources').append(tag('p','',t.id+' · '+t.title+' — '+t.answer));
 
 let filter='Flagged';
@@ -405,9 +472,9 @@ for(const event of ['click','focusin']){
 $('reset').onclick=()=>{
   finished.clear();$('afterCall').hidden=true;$('search').value='';$('results').hidden=true;
   $('scenario').value='0';$('days').value='14';filter='Flagged';$('query').value=$('query').defaultValue;
-  $('evalFilter').value='miss';all('details').forEach(d=>d.open=false);
+  $('evalFilter').value='miss';$('evalSet').value='heldout';$('engine').value='bm25';all('details').forEach(d=>d.open=false);
   drafts.clear();selectAccount(0);
-  loadCall();ask();renderCases();pipeline();tool(0);overview();go('home');
+  loadCall();ask();metrics();renderCases();pipeline();tool(0);overview();go('home');
 };
 overview();
 nav();

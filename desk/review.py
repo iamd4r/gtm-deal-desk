@@ -87,6 +87,23 @@ def grounded(row, lines):
     return q.removeprefix("Buyer: ").lower().startswith("next step: ") and q.split(": ", 2)[-1] == v
 
 
+def stated(lines):
+    """Every amount or date a buyer line states in a form the evidence check accepts.
+
+    Used only to detect conflicts. Without it, a correction worded differently from the offline
+    pattern ("Sorry, correction. We agreed on $57,000 per year") was ignored and the superseded
+    value was proposed.
+    """
+    rows = []
+    for line in lines:
+        for price in re.findall(r"\$([0-9][0-9,]*)(?![\d,]|\.\d)", line):
+            if re.fullmatch(r"\d+|\d{1,3}(?:,\d{3})+", price):
+                rows.append({"field": "Amount", "value": price.replace(",", ""), "evidence": line})
+        for day in re.findall(r"\b\d{4}-\d{2}-\d{2}\b", line):
+            rows.append({"field": "CloseDate", "value": day, "evidence": line})
+    return [r for r in rows if grounded(r, lines)]
+
+
 def propose(text, use_claude=False):
     lines = buyer_lines(text)
     explicit = [r for line in lines if (r := literal(line))]
@@ -98,9 +115,10 @@ def propose(text, use_claude=False):
     else:
         rows = explicit
     accepted = [r for r in rows if grounded(r, lines)]
+    mentions = stated(lines)
     result = []
     for f in FIELDS:
-        values = {r["value"] for r in accepted + explicit if r["field"] == f}
+        values = {r["value"] for r in accepted + explicit + mentions if r["field"] == f}
         matches = [r for r in accepted if r["field"] == f]
         if len(values) == 1 and len(matches) == 1:
             result.append(matches[0])

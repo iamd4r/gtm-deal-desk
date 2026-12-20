@@ -20,7 +20,7 @@ Set secrets in the terminal environment or a secret manager. This program does n
 
 | Service | Variables | Behavior |
 | --- | --- | --- |
-| Claude | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Use a model ID available to your account that supports forced tool selection. Only the explicit Claude flag invokes the [Messages API](https://platform.claude.com/docs/en/api/messages/create). |
+| Claude | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, and for evaluation `INPUT_PER_MILLION_USD` and `OUTPUT_PER_MILLION_USD` | Only an explicit Claude flag or `--engine claude` invokes the [Messages API](https://platform.claude.com/docs/en/api/messages/create). The request offers one tool and forces it; a reply without exactly one tool call is rejected. Without a key and a model, every Claude command prints “not run”. |
 | Salesforce | `SF_INSTANCE_URL`, `SF_ACCESS_TOKEN`, `SF_OPPORTUNITY_ID` | Use a short-lived token limited to the test record, an [enhanced sandbox domain](https://help.salesforce.com/s/articleView?id=sf.domain_name_partitioned_domains_sandbox.htm&language=en_US&type=5), and a 15- or 18-character opportunity ID starting with 006. |
 | Slack | `SLACK_WEBHOOK_URL` | Use an [incoming webhook](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/) bound to a test channel. The message is a synthetic SQL digest. |
 
@@ -36,14 +36,17 @@ The Claude path asks for `SEND` before sharing the transcript. It sends the tran
 
 The adapter uses REST v62.0, compares a fresh snapshot and sets [If-Unmodified-Since](https://developer.salesforce.com/docs/platform/api-rest/guide/resources-sobject-retrieve-patch.html) on PATCH. This reduces accidental overwrites. It does not provide a transaction across services. If a connection drops, inspect the record before trying again. A conflict requires a new review. This prototype has no OAuth renewal or background retry.
 
-### Playbook and cost
+### Playbook, extraction and cost
 
 ```sh
-python -m desk ask "Can I offer a discount?" --claude
-python -m desk eval --claude
+python -m desk ask "Can I offer a discount?" --engine claude
+python -m desk eval --engine claude --set heldout
+python -m desk extract-eval --engine claude
 ```
 
-The first command makes one paid request. The second asks for confirmation before 100 requests. Supply `INPUT_PER_MILLION_USD` and `OUTPUT_PER_MILLION_USD` from the [current rate sheet](https://platform.claude.com/docs/en/about-claude/pricing) for your model. The estimator uses standard uncached input and output tokens. It rejects cache-priced usage. It excludes discounts, infrastructure and taxes. The CLI stops on an API error, and already completed requests may still cost money. Check usage before restarting.
+The first command makes one paid request. The evaluations ask for confirmation before 100, 120 or 220 playbook requests, or 12 extraction requests. Cost uses `INPUT_PER_MILLION_USD` and `OUTPUT_PER_MILLION_USD` from the [current rate sheet](https://platform.claude.com/docs/en/about-claude/pricing); for the default model they fall back to $4 and $20 if unset. The estimator uses standard uncached input and output tokens, rejects cache-priced usage and excludes discounts, infrastructure and taxes. During an evaluation a failed request counts as an abstention and is listed under `errors`; requests already completed may still cost money. Reports go to `.local/` unless you pass `--save`.
+
+The local engines need no key: `python -m desk eval --engine bm25 --set heldout`, or `--engine regex` for the v1 baseline. `python -m desk tune` prints the development-set grid behind the two BM25 thresholds.
 
 ### Slack
 
@@ -85,7 +88,7 @@ npm install --ignore-scripts --no-save --package-lock=false jsdom@26.1.0
 node --test tests/ui.test.cjs
 ```
 
-Node and jsdom are for development tests only. The CI workflow checks that the committed page matches the sources. If you deliberately revise the playbook, run the offline evaluation, inspect the per-case output in `.local/rules.json`, update the saved local report with that reviewed synthetic run, and then rebuild. Never commit private logs.
+Node and jsdom are for development tests only. The CI workflow checks that the committed page matches the sources. If you deliberately revise the playbook or `data/retriever.json`, tune on the development set only, run `python -m desk eval`, inspect the per-case output in `.local/`, save the reviewed run with `python -m desk eval --save` and then rebuild. The held-out set has already been used once; a change made after reading its results needs a new blind set before any held-out number is quoted again. Never commit private logs.
 
 ### GitHub Pages
 
