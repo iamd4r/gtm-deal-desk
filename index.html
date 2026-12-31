@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B1xPwtnVw0Nfey8/F+BdF8I9KOQH/PICBT6eeuT+o3I='; style-src 'sha256-3e7OMkHQnx9Zai70FvgNoyPguyXU8SYRiBt7N6AtZPU='; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q90ygia9lm2etCcM9mweX5Zty3+52/XIJjUf43of2GI='; style-src 'sha256-2pCEy91LMkZe85tRYJTYM0WB1GPwY9itIAz/LRXsSfI='; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Deal Desk by Dar Leslie</title>
 <meta name="author" content="Dar Leslie">
 <meta name="description" content="Paste a sales call and get CRM updates you can prove, with the buyer's own words behind every one. Import a Salesforce or HubSpot export and see which deals need work. Runs entirely in your browser.">
@@ -96,7 +96,7 @@ main{outline:none;display:block}
 .chip:hover{border-color:var(--dim)}
 .chip small{font-weight:500;font-size:.84rem;color:var(--dim);margin-left:6px}
 .chip.ours{background:var(--raise)}
-.board{position:relative;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(400px,1fr);column-gap:clamp(48px,6.4vw,112px);flex:1;min-height:0}
+.board{position:relative;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(380px,1fr);column-gap:clamp(40px,6.4vw,112px);flex:1;min-height:0}
 #threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
 #threads path{fill:none;stroke-width:2.5;stroke-linecap:round}
 #threads circle{stroke:none}
@@ -118,15 +118,15 @@ mark.y{--c:var(--yl)}mark.p{--c:var(--pl)}mark.b{--c:var(--bl)}mark.o{--c:var(--
 mark.y .tok{background:var(--y)}mark.p .tok{background:var(--p)}
 mark .tok{font-weight:600;border-radius:2px;box-shadow:0 0 0 2px var(--t,transparent)}
 mark.on{outline:2px solid var(--ink);outline-offset:2px}
-.fresh mark{animation:sweep .55s cubic-bezier(.3,.1,.2,1) backwards;animation-delay:calc(.15s + var(--i,0)*95ms)}
+.fresh mark{animation:sweep .4s cubic-bezier(.3,.1,.2,1) backwards;animation-delay:calc(.1s + var(--i,0)*50ms)}
 @keyframes sweep{from{background-size:0% 88%}}
-.fresh .tok{animation:tint .3s ease-out backwards;animation-delay:calc(.45s + var(--i,0)*95ms)}
+.fresh .tok{animation:tint .25s ease-out backwards;animation-delay:calc(.3s + var(--i,0)*50ms)}
 @keyframes tint{from{background:transparent;box-shadow:none}}
-.fresh #threads path{stroke-dasharray:1;animation:draw .6s ease-out backwards;animation-delay:calc(.75s + var(--i,0)*.2s)}
-.fresh #threads circle{animation:pop .2s backwards;animation-delay:calc(.75s + var(--i,0)*.2s)}
+.fresh #threads path{stroke-dasharray:1;animation:draw .45s ease-out backwards;animation-delay:calc(.45s + var(--i,0)*.13s)}
+.fresh #threads circle{animation:pop .2s backwards;animation-delay:calc(.45s + var(--i,0)*.13s)}
 @keyframes draw{from{stroke-dashoffset:1}}
 @keyframes pop{from{opacity:0}}
-.fresh .new{animation:arrive .35s ease-out backwards;animation-delay:calc(1.15s + var(--i,0)*.2s)}
+.fresh .new{animation:arrive .3s ease-out backwards;animation-delay:calc(.6s + var(--i,0)*.13s)}
 @keyframes arrive{from{opacity:0;transform:translateX(-10px)}}
 
 .panel{display:flex;flex-direction:column;min-width:0}
@@ -284,7 +284,7 @@ dialog::backdrop{background:#031612c9}
 #toast.up{opacity:1;transform:translate(-50%,0)}
 
 /* A tall enough desktop window works like an app: the call and its results scroll on their own. */
-@media(min-width:1081px) and (min-height:620px){
+@media(min-width:961px) and (min-height:620px){
   .callPage{height:calc(100dvh - var(--top))}
   .board{grid-template-rows:minmax(0,1fr)}
   .sheet,.panel{height:100%;min-height:0}
@@ -292,7 +292,9 @@ dialog::backdrop{background:#031612c9}
 }
 @media(max-width:1380px){.mark small{display:none}}
 @media(max-width:1280px){#lock{font-size:0;gap:0;padding:8px}#lock:before{width:12px;height:12px}}
-@media(max-width:1080px){
+@media(max-width:1180px){.finish .btn kbd,.stage,.results>h2:first-child span{display:none}}
+@media(max-width:960px){
+  .fresh .new{animation:none}
   .board{grid-template-columns:minmax(0,1fr);row-gap:26px;padding-bottom:0}
   #threads{display:none}
   .panel{order:-1}.results{overflow:visible;padding:0}
@@ -1414,7 +1416,7 @@ function callPage() {
       h('label', {}, 'Called ', h('input', { type: 'date', value: c.date || '', 'aria-label': 'Call date', onchange: e => redate(e.target.value) })),
       h('label', {}, 'Deal ', h('select', { 'aria-label': 'Deal', value: c.dealId || '', onchange: e => { c.dealId = e.target.value || null; c.done = null; render(); } },
         h('option', { value: '', text: 'Not linked' }), open.map(x => h('option', { value: x.id, text: x.account })))),
-      d && h('span', { text: 'Stage: ' + d.stage })),
+      d && h('span', { cls: 'stage', text: 'Stage: ' + d.stage })),
     h('div', { cls: 'board' + (c.fresh ? ' fresh' : ''), id: 'board' }, transcript(), panel(), h('svg', { id: 'threads', 'aria-hidden': 'true' })));
 }
 
@@ -2025,7 +2027,7 @@ function render() {
   for (const [s, top] of kept) if ($(s) && !S.call.fresh) $(s).scrollTop = top;
   $$('.top nav a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = (id === 'call' ? '' : NAMES[id] + ', ') + 'Deal Desk by Dar Leslie';
-  if (id === 'call') { if (S.call.fresh) openAtProof(); drawThreads(); setTimeout(() => { S.call.fresh = false; $('#board')?.classList.remove('fresh'); }, 3200); }
+  if (id === 'call') { if (S.call.fresh) openAtProof(); drawThreads(); setTimeout(() => { S.call.fresh = false; $('#board')?.classList.remove('fresh'); }, 2200); }
 }
 function go(id) {
   if (location.hash === '#' + id) render(); else { history.pushState(null, '', '#' + id); render(); }
