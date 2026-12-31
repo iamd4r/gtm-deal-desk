@@ -1,0 +1,1775 @@
+{
+ "split": "blind",
+ "calls": 24,
+ "speakers_right": 52,
+ "speakers": 52,
+ "fields": {
+  "Amount": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "skipped": 0,
+   "precision": null,
+   "recall": null
+  },
+  "CloseDate": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 1,
+   "skipped": 0,
+   "precision": 1.0,
+   "recall": 0.5
+  },
+  "NextStep": {
+   "tp": 20,
+   "fp": 0,
+   "fn": 1,
+   "skipped": 0,
+   "precision": 1.0,
+   "recall": 0.9523809523809523
+  }
+ },
+ "signals": {
+  "metrics": {
+   "tp": 5,
+   "fp": 2,
+   "fn": 1,
+   "skipped": 8,
+   "precision": 0.7142857142857143,
+   "recall": 0.8333333333333334
+  },
+  "economic_buyer": {
+   "tp": 8,
+   "fp": 3,
+   "fn": 1,
+   "skipped": 6,
+   "precision": 0.7272727272727273,
+   "recall": 0.8888888888888888
+  },
+  "decision_criteria": {
+   "tp": 5,
+   "fp": 5,
+   "fn": 5,
+   "skipped": 9,
+   "precision": 0.5,
+   "recall": 0.5
+  },
+  "decision_process": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 8,
+   "skipped": 9,
+   "precision": 1.0,
+   "recall": 0.2727272727272727
+  },
+  "paper_process": {
+   "tp": 3,
+   "fp": 3,
+   "fn": 0,
+   "skipped": 3,
+   "precision": 0.5,
+   "recall": 1.0
+  },
+  "pain": {
+   "tp": 10,
+   "fp": 5,
+   "fn": 3,
+   "skipped": 3,
+   "precision": 0.6666666666666666,
+   "recall": 0.7692307692307693
+  },
+  "champion": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 3,
+   "skipped": 10,
+   "precision": 1.0,
+   "recall": 0.4
+  },
+  "competition": {
+   "tp": 6,
+   "fp": 1,
+   "fn": 2,
+   "skipped": 7,
+   "precision": 0.8571428571428571,
+   "recall": 0.75
+  }
+ },
+ "all_signals": {
+  "tp": 42,
+  "fp": 19,
+  "fn": 23,
+  "skipped": 55,
+  "precision": 0.6885245901639344,
+  "recall": 0.6461538461538462
+ },
+ "cases": [
+  {
+   "call": "external/blind/z01.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "missed",
+    null,
+    [
+     12,
+     13
+    ]
+   ],
+   "metrics": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "missed",
+    null,
+    [
+     8
+    ]
+   ],
+   "decision_criteria": [
+    "missed",
+    null,
+    [
+     4,
+     12
+    ]
+   ],
+   "decision_process": [
+    "missed",
+    null,
+    [
+     8
+    ]
+   ],
+   "paper_process": [
+    "should be empty",
+    4,
+    []
+   ],
+   "pain": [
+    "arguable",
+    null,
+    []
+   ],
+   "champion": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "competition": [
+    "missed",
+    null,
+    [
+     2,
+     4,
+     8
+    ]
+   ]
+  },
+  {
+   "call": "external/blind/z02.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    7,
+    [
+     5,
+     6,
+     7
+    ]
+   ],
+   "metrics": [
+    "arguable",
+    2,
+    []
+   ],
+   "economic_buyer": [
+    "arguable",
+    12,
+    []
+   ],
+   "decision_criteria": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "decision_process": [
+    "arguable",
+    null,
+    []
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "correct",
+    2,
+    [
+     2,
+     4
+    ]
+   ],
+   "champion": [
+    "arguable",
+    null,
+    []
+   ],
+   "competition": [
+    "arguable",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z03.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    10,
+    [
+     10
+    ]
+   ],
+   "metrics": [
+    "arguable",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "decision_criteria": [
+    "should be empty",
+    6,
+    []
+   ],
+   "decision_process": [
+    "arguable",
+    null,
+    []
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "arguable",
+    null,
+    []
+   ],
+   "champion": [
+    "arguable",
+    null,
+    []
+   ],
+   "competition": [
+    "arguable",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z04.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    8,
+    [
+     8
+    ]
+   ],
+   "metrics": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "decision_criteria": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "decision_process": [
+    "arguable",
+    null,
+    []
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "should be empty",
+    10,
+    []
+   ],
+   "champion": [
+    "arguable",
+    2,
+    []
+   ],
+   "competition": [
+    "correct, nothing to find",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z05.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "metrics": [
+    "arguable",
+    4,
+    []
+   ],
+   "economic_buyer": [
+    "correct",
+    4,
+    [
+     4
+    ]
+   ],
+   "decision_criteria": [
+    "arguable",
+    12,
+    [
+     4,
+     6
+    ]
+   ],
+   "decision_process": [
+    "arguable",
+    null,
+    []
+   ],
+   "paper_process": [
+    "arguable",
+    2,
+    []
+   ],
+   "pain": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "champion": [
+    "arguable",
+    null,
+    []
+   ],
+   "competition": [
+    "correct",
+    4,
+    [
+     2,
+     4,
+     6
+    ]
+   ]
+  },
+  {
+   "call": "external/blind/z06.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    7,
+    [
+     4,
+     7
+    ]
+   ],
+   "metrics": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "arguable",
+    4,
+    []
+   ],
+   "decision_criteria": [
+    "arguable",
+    2,
+    []
+   ],
+   "decision_process": [
+    "arguable",
+    null,
+    []
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "missed",
+    null,
+    [
+     2
+    ]
+   ],
+   "champion": [
+    "correct",
+    4,
+    [
+     4,
+     6
+    ]
+   ],
+   "competition": [
+    "correct, nothing to find",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z07.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "metrics": [
+    "arguable",
+    2,
+    [
+     4
+    ]
+   ],
+   "economic_buyer": [
+    "should be empty",
+    10,
+    []
+   ],
+   "decision_criteria": [
+    "arguable",
+    null,
+    []
+   ],
+   "decision_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "correct",
+    2,
+    [
+     2,
+     4,
+     6,
+     8,
+     10
+    ]
+   ],
+   "champion": [
+    "arguable",
+    null,
+    []
+   ],
+   "competition": [
+    "arguable",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z08.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    11,
+    [
+     11
+    ]
+   ],
+   "metrics": [
+    "arguable",
+    2,
+    []
+   ],
+   "economic_buyer": [
+    "arguable",
+    8,
+    [
+     6
+    ]
+   ],
+   "decision_criteria": [
+    "arguable",
+    null,
+    []
+   ],
+   "decision_process": [
+    "missed",
+    null,
+    [
+     6
+    ]
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "correct",
+    2,
+    [
+     2,
+     4
+    ]
+   ],
+   "champion": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "competition": [
+    "correct, nothing to find",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z09.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    9,
+    [
+     9,
+     15,
+     16
+    ]
+   ],
+   "metrics": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "correct",
+    12,
+    [
+     12
+    ]
+   ],
+   "decision_criteria": [
+    "correct",
+    8,
+    [
+     8
+    ]
+   ],
+   "decision_process": [
+    "missed",
+    null,
+    [
+     12
+    ]
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "should be empty",
+    2,
+    []
+   ],
+   "champion": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "competition": [
+    "correct",
+    6,
+    [
+     6
+    ]
+   ]
+  },
+  {
+   "call": "external/blind/z10.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    15,
+    [
+     8,
+     9,
+     15,
+     16
+    ]
+   ],
+   "metrics": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "arguable",
+    12,
+    [
+     10
+    ]
+   ],
+   "decision_criteria": [
+    "should be empty",
+    10,
+    []
+   ],
+   "decision_process": [
+    "missed",
+    null,
+    [
+     10
+    ]
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "should be empty",
+    4,
+    []
+   ],
+   "champion": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "competition": [
+    "arguable",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z11.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    13,
+    [
+     6,
+     7,
+     12,
+     13,
+     15
+    ]
+   ],
+   "metrics": [
+    "arguable",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "correct",
+    4,
+    [
+     4
+    ]
+   ],
+   "decision_criteria": [
+    "arguable",
+    9,
+    [
+     2,
+     4
+    ]
+   ],
+   "decision_process": [
+    "arguable",
+    11,
+    []
+   ],
+   "paper_process": [
+    "correct",
+    11,
+    [
+     11
+    ]
+   ],
+   "pain": [
+    "arguable",
+    2,
+    []
+   ],
+   "champion": [
+    "arguable",
+    null,
+    []
+   ],
+   "competition": [
+    "correct, nothing to find",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z12.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    9,
+    [
+     9
+    ]
+   ],
+   "metrics": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "decision_criteria": [
+    "correct",
+    8,
+    [
+     6,
+     8
+    ]
+   ],
+   "decision_process": [
+    "arguable",
+    null,
+    []
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "missed",
+    null,
+    [
+     4
+    ]
+   ],
+   "champion": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "competition": [
+    "correct, nothing to find",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z13.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    15,
+    [
+     15
+    ]
+   ],
+   "metrics": [
+    "arguable",
+    4,
+    [
+     2,
+     6
+    ]
+   ],
+   "economic_buyer": [
+    "correct",
+    8,
+    [
+     8
+    ]
+   ],
+   "decision_criteria": [
+    "arguable",
+    8,
+    []
+   ],
+   "decision_process": [
+    "arguable",
+    14,
+    [
+     8
+    ]
+   ],
+   "paper_process": [
+    "should be empty",
+    2,
+    []
+   ],
+   "pain": [
+    "correct",
+    4,
+    [
+     2,
+     4
+    ]
+   ],
+   "champion": [
+    "arguable",
+    null,
+    []
+   ],
+   "competition": [
+    "arguable",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z14.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "missed",
+    null,
+    "2026-10-31"
+   ],
+   "NextStep": [
+    "correct",
+    14,
+    [
+     13,
+     14
+    ]
+   ],
+   "metrics": [
+    "wrong quote",
+    2,
+    [
+     4
+    ]
+   ],
+   "economic_buyer": [
+    "correct",
+    6,
+    [
+     6
+    ]
+   ],
+   "decision_criteria": [
+    "correct",
+    10,
+    [
+     10
+    ]
+   ],
+   "decision_process": [
+    "correct",
+    6,
+    [
+     6
+    ]
+   ],
+   "paper_process": [
+    "arguable",
+    null,
+    []
+   ],
+   "pain": [
+    "correct",
+    4,
+    [
+     2,
+     4,
+     12
+    ]
+   ],
+   "champion": [
+    "missed",
+    null,
+    [
+     14
+    ]
+   ],
+   "competition": [
+    "correct",
+    10,
+    [
+     10
+    ]
+   ]
+  },
+  {
+   "call": "external/blind/z15.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    10,
+    [
+     10,
+     13
+    ]
+   ],
+   "metrics": [
+    "correct",
+    2,
+    [
+     2
+    ]
+   ],
+   "economic_buyer": [
+    "arguable",
+    8,
+    []
+   ],
+   "decision_criteria": [
+    "missed",
+    null,
+    [
+     2
+    ]
+   ],
+   "decision_process": [
+    "missed",
+    null,
+    [
+     8
+    ]
+   ],
+   "paper_process": [
+    "should be empty",
+    10,
+    []
+   ],
+   "pain": [
+    "should be empty",
+    2,
+    []
+   ],
+   "champion": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "competition": [
+    "correct, nothing to find",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z16.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    7,
+    [
+     7,
+     12
+    ]
+   ],
+   "metrics": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "decision_criteria": [
+    "correct",
+    4,
+    [
+     4,
+     6,
+     11
+    ]
+   ],
+   "decision_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "should be empty",
+    4,
+    []
+   ],
+   "champion": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "competition": [
+    "correct",
+    11,
+    [
+     11
+    ]
+   ]
+  },
+  {
+   "call": "external/blind/z17.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct",
+    "2026-09-30",
+    "2026-09-30"
+   ],
+   "NextStep": [
+    "correct",
+    17,
+    [
+     14,
+     15,
+     16,
+     17,
+     18,
+     20
+    ]
+   ],
+   "metrics": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "arguable",
+    12,
+    [
+     4
+    ]
+   ],
+   "decision_criteria": [
+    "wrong quote",
+    2,
+    [
+     6
+    ]
+   ],
+   "decision_process": [
+    "correct",
+    4,
+    [
+     4,
+     8,
+     10
+    ]
+   ],
+   "paper_process": [
+    "correct",
+    6,
+    [
+     4,
+     6,
+     14
+    ]
+   ],
+   "pain": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "champion": [
+    "correct",
+    17,
+    [
+     17,
+     19
+    ]
+   ],
+   "competition": [
+    "missed",
+    null,
+    [
+     8
+    ]
+   ]
+  },
+  {
+   "call": "external/blind/z18.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    11,
+    [
+     11,
+     12
+    ]
+   ],
+   "metrics": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "correct",
+    4,
+    [
+     4
+    ]
+   ],
+   "decision_criteria": [
+    "arguable",
+    10,
+    []
+   ],
+   "decision_process": [
+    "missed",
+    null,
+    [
+     10
+    ]
+   ],
+   "paper_process": [
+    "arguable",
+    null,
+    []
+   ],
+   "pain": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "champion": [
+    "missed",
+    null,
+    [
+     2
+    ]
+   ],
+   "competition": [
+    "correct, nothing to find",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z19.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    13,
+    [
+     13,
+     14
+    ]
+   ],
+   "metrics": [
+    "should be empty",
+    10,
+    []
+   ],
+   "economic_buyer": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "decision_criteria": [
+    "missed",
+    null,
+    [
+     10
+    ]
+   ],
+   "decision_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "correct",
+    12,
+    [
+     12
+    ]
+   ],
+   "champion": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "competition": [
+    "arguable",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z20.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    11,
+    [
+     11,
+     13,
+     14
+    ]
+   ],
+   "metrics": [
+    "correct",
+    10,
+    [
+     10
+    ]
+   ],
+   "economic_buyer": [
+    "should be empty",
+    6,
+    []
+   ],
+   "decision_criteria": [
+    "should be empty",
+    10,
+    []
+   ],
+   "decision_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "missed",
+    null,
+    [
+     10
+    ]
+   ],
+   "champion": [
+    "arguable",
+    null,
+    []
+   ],
+   "competition": [
+    "should be empty",
+    8,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z21.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    9,
+    [
+     5,
+     9
+    ]
+   ],
+   "metrics": [
+    "correct",
+    2,
+    [
+     2,
+     4
+    ]
+   ],
+   "economic_buyer": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "decision_criteria": [
+    "correct",
+    8,
+    [
+     8
+    ]
+   ],
+   "decision_process": [
+    "missed",
+    null,
+    [
+     8
+    ]
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "correct",
+    2,
+    [
+     2,
+     4
+    ]
+   ],
+   "champion": [
+    "arguable",
+    null,
+    []
+   ],
+   "competition": [
+    "arguable",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z22.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "metrics": [
+    "correct",
+    4,
+    [
+     4
+    ]
+   ],
+   "economic_buyer": [
+    "correct",
+    10,
+    [
+     10
+    ]
+   ],
+   "decision_criteria": [
+    "wrong quote",
+    10,
+    [
+     8
+    ]
+   ],
+   "decision_process": [
+    "correct",
+    14,
+    [
+     10,
+     14
+    ]
+   ],
+   "paper_process": [
+    "correct",
+    14,
+    [
+     14
+    ]
+   ],
+   "pain": [
+    "correct",
+    2,
+    [
+     2,
+     4,
+     6
+    ]
+   ],
+   "champion": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "competition": [
+    "correct",
+    12,
+    [
+     12
+    ]
+   ]
+  },
+  {
+   "call": "external/blind/z23.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    8,
+    [
+     8,
+     11
+    ]
+   ],
+   "metrics": [
+    "arguable",
+    null,
+    []
+   ],
+   "economic_buyer": [
+    "should be empty",
+    2,
+    []
+   ],
+   "decision_criteria": [
+    "arguable",
+    8,
+    []
+   ],
+   "decision_process": [
+    "arguable",
+    null,
+    []
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "correct",
+    6,
+    [
+     6
+    ]
+   ],
+   "champion": [
+    "missed",
+    null,
+    [
+     8
+    ]
+   ],
+   "competition": [
+    "correct, nothing to find",
+    null,
+    []
+   ]
+  },
+  {
+   "call": "external/blind/z24.txt",
+   "sides_right": true,
+   "Amount": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "CloseDate": [
+    "correct, nothing to find",
+    null,
+    null
+   ],
+   "NextStep": [
+    "correct",
+    13,
+    [
+     4,
+     11,
+     12,
+     13
+    ]
+   ],
+   "metrics": [
+    "correct",
+    2,
+    [
+     2
+    ]
+   ],
+   "economic_buyer": [
+    "correct",
+    4,
+    [
+     4
+    ]
+   ],
+   "decision_criteria": [
+    "arguable",
+    10,
+    []
+   ],
+   "decision_process": [
+    "missed",
+    null,
+    [
+     10
+    ]
+   ],
+   "paper_process": [
+    "correct, nothing to find",
+    null,
+    []
+   ],
+   "pain": [
+    "correct",
+    2,
+    [
+     2
+    ]
+   ],
+   "champion": [
+    "arguable",
+    null,
+    []
+   ],
+   "competition": [
+    "correct",
+    8,
+    [
+     6,
+     8
+    ]
+   ]
+  }
+ ],
+ "engine_sha256": "e6b2bf8fd2d82cec571a0bc0c861c5dbaf313a8ee5717c160ef82ba3b2440e40"
+}
