@@ -1,6 +1,7 @@
 """Build index.html: one offline page holding the engine, the samples and the saved test results.
 
-Every number the page shows comes from a file in reports/ or from running the engine here.
+Every number the page shows comes from a file in reports/ or from running the engine here. The status
+table in the README is written from the same recorded checks.
 """
 import base64
 import hashlib
@@ -66,5 +67,15 @@ def build():
     return page + "\n"
 
 
+def readme():
+    """The README with its status table filled in from reports/live.json."""
+    start, end = "<!-- live:start -->", "<!-- live:end -->"
+    text = (ROOT / "README.md").read_text(encoding="utf8")
+    before, after = text.split(start)[0], text.split(end)[1]
+    rows = [f"| {c['what']} | {'**Works**' if c['ok'] else 'Not run yet'} | {c['how']} |" for c in read("reports/live.json")["checks"]]
+    return "\n".join([before + start, "| Part | Status | How it was checked |", "| --- | --- | --- |", *rows, end + after])
+
+
 if __name__ == "__main__":
     (ROOT / "index.html").write_text(build(), encoding="utf8", newline="\n")
+    (ROOT / "README.md").write_text(readme(), encoding="utf8", newline="\n")

@@ -1,14 +1,15 @@
 'use strict';
-// Records the README tour from the real page: node tools/record_tour.cjs out-folder
+// Records the README tour from the real page: node tools/record_tour.cjs [docs/tour.gif]
 // Every frame is a screenshot of index.html. The cursor is the only thing drawn on top.
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { execFileSync } = require('node:child_process');
 const { chromium } = require('playwright-core');
 
-const out = path.resolve(process.argv[2] || '.local/tour');
-fs.mkdirSync(out, { recursive: true });
+const target = path.resolve(process.argv[2] || path.join(__dirname, '../docs/tour.gif'));
+const out = fs.mkdtempSync(path.join(os.tmpdir(), 'tour-'));
 
 (async () => {
   const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ['--no-sandbox'] } : { channel: 'chrome' });
@@ -73,5 +74,6 @@ fs.mkdirSync(out, { recursive: true });
   const ffmpeg = args => execFileSync('ffmpeg', ['-v', 'error', '-y', ...args], { cwd: out });
   ffmpeg(['-f', 'concat', '-i', 'frames.txt', '-vf', 'palettegen=max_colors=200:stats_mode=full', '-update', '1', '-frames:v', '1', 'palette.png']);
   ffmpeg(['-f', 'concat', '-i', 'frames.txt', '-i', 'palette.png', '-lavfi', 'paletteuse=dither=none:diff_mode=rectangle', '-fps_mode', 'vfr', 'tour.gif']);
-  console.log(`${frames.length} frames, ${Math.round(fs.statSync(path.join(out, 'tour.gif')).size / 1024)} KB`);
+  fs.copyFileSync(path.join(out, 'tour.gif'), target);
+  console.log(`${target}: ${frames.length} frames, ${Math.round(fs.statSync(target).size / 1024)} KB`);
 })();

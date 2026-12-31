@@ -6,7 +6,7 @@ import json
 import re
 import unittest
 
-from build_demo import build
+from build_demo import build, readme
 from desk import ROOT
 from desk.playbook import BOOK
 from desk.retriever import CONFIG
@@ -75,6 +75,16 @@ class Page(unittest.TestCase):
         self.assertEqual({c["id"] for c in live}, {"page", "import", "mcp", "claude", "salesforce", "slack"})
         for c in live:
             self.assertRegex(c["how"], r"\d{4}-\d{2}-\d{2}" if c["ok"] else r"^(?:Needs|Not) ")
+        self.assertEqual((ROOT / "README.md").read_text(encoding="utf8"), readme(), "Run python build_demo.py.")
+
+    def test_published_numbers_match_the_reports(self):
+        second = json.loads((ROOT / "reports/calls-blind-second-run.json").read_text(encoding="utf8"))["all_signals"]
+        text = (ROOT / "README.md").read_text(encoding="utf8")
+        self.assertIn(f"**{second['precision']:.0%}** of its quotes were right. It found **{second['recall']:.0%}**", text)
+        both = [json.loads((ROOT / f"reports/calls-blind-{n}-run.json").read_text(encoding="utf8"))["fields"] for n in ("first", "second")]
+        for field, name in (("NextStep", "Next steps"), ("CloseDate", "Signing dates")):
+            tp, fp, fn = (sum(b[field][k] for b in both) for k in ("tp", "fp", "fn"))
+            self.assertIn(f"| {name}, both sets | {tp} right, {fp} wrong, {fn} missed", text)
 
     def test_first_playbook_run_is_kept(self):
         first = json.loads((ROOT / "reports/first-run.json").read_text(encoding="utf8"))

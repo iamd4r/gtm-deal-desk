@@ -1,0 +1,31 @@
+# Uses the published site the way a visitor would, after each release or on request.
+name: Live site
+on:
+  page_build:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  use-it:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DEAL_DESK_URL: https://iamd4r.github.io/gtm-deal-desk/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Wait until the site serves this version
+        run: |
+          want=$(sha256sum < index.html)
+          for try in $(seq 1 30); do
+            got=$(curl -fsS -H 'Cache-Control: no-cache' "$DEAL_DESK_URL?check=$GITHUB_RUN_ID-$try" | sha256sum) || got=none
+            if [ "$got" = "$want" ]; then echo "The site serves the page on main."; exit 0; fi
+            sleep 20
+          done
+          echo "::error::The published page is not the one on main."; exit 1
+      - name: Read a call, approve it, import a pipeline and the rest, on the live page
+        run: |
+          npm install --ignore-scripts --no-save --package-lock=false playwright-core@1.63.0 axe-core@4.14.1
+          node --test tests/browser.test.cjs

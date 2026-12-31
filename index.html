@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+bfVirSAZmkE/CQTgAdbj4uFgVRy5f45qzC5k6Vn/qI='; style-src 'sha256-3e7OMkHQnx9Zai70FvgNoyPguyXU8SYRiBt7N6AtZPU='; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B1xPwtnVw0Nfey8/F+BdF8I9KOQH/PICBT6eeuT+o3I='; style-src 'sha256-3e7OMkHQnx9Zai70FvgNoyPguyXU8SYRiBt7N6AtZPU='; font-src data:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Deal Desk by Dar Leslie</title>
 <meta name="author" content="Dar Leslie">
 <meta name="description" content="Paste a sales call and get CRM updates you can prove, with the buyer's own words behind every one. Import a Salesforce or HubSpot export and see which deals need work. Runs entirely in your browser.">
@@ -1936,13 +1936,13 @@ function proofPage() {
     h('p', { cls: 'lede', text: 'Mostly, and here is exactly how often. Every number on this page comes from a script in the repository.' }),
     h('article', { cls: 'paper proof' },
       h('section', {}, h('h2', { text: 'Reading calls it had never seen' }), h('div', {}, bars,
-        h('p', { text: `Tested once on ${two.calls} sales calls written by another company, picked by a hash and left unopened until the engine was frozen. The first version, on ${one.calls} other calls, was right ${pc(one.all_signals.precision)} of the time and found ${pc(one.all_signals.recall)}. I retrained it, froze it again and ran this second set.` }),
-        h('p', { text: 'The calls are realistic but synthetic, and I wrote the answer key. Fifteen of the 21 share a topic with calls from the first run, so real calls may score lower. Treat a missing signal as a question to ask, not a fact.' }))),
+        h('p', { text: `Tested once on ${two.calls} sales calls written by another company, picked by a hash and left unopened until the engine was frozen. The first version, on ${one.calls} other calls, was right ${pc(one.all_signals.precision)} of the time and found ${pc(one.all_signals.recall)}. It was then retrained, frozen again and run on this second set.` }),
+        h('p', { text: 'The calls are realistic but synthetic, and the answer key was written for this project, not by an outside reviewer. Fifteen of the 21 share a topic with calls from the first run. Real calls may score lower, so treat a missing signal as a question to ask, not a fact.' }))),
       h('section', {}, h('h2', { text: 'The parts that go in the CRM' }), h('div', {}, table(['', 'Across both blind sets'], [
         ['Buyers and sellers told apart', `${one.speakers_right + two.speakers_right} of ${one.speakers + two.speakers} people`],
         ['Next steps', `${one.fields.NextStep.tp + two.fields.NextStep.tp} right, ${one.fields.NextStep.fp + two.fields.NextStep.fp} wrong, ${one.fields.NextStep.fn + two.fields.NextStep.fn} missed`],
         ['Signing dates', `${one.fields.CloseDate.tp + two.fields.CloseDate.tp} right, ${one.fields.CloseDate.fp + two.fields.CloseDate.fp} wrong, ${one.fields.CloseDate.fn + two.fields.CloseDate.fn} missed. Too few to trust yet.`],
-        ['Prices', `None invented in ${one.calls + two.calls} calls. None of them held an agreed price, so finding one is only tested on calls I wrote: ${P.dev.Amount.tp} of ${P.dev.Amount.tp + P.dev.Amount.fn}.`]]),
+        ['Prices', `None invented in ${one.calls + two.calls} calls. None of them held an agreed price, so finding one is only tested on calls written for this project: ${P.dev.Amount.tp} of ${P.dev.Amount.tp + P.dev.Amount.fn}.`]]),
         h('p', { text: 'That is why nothing is saved until you approve it, and why every proposal shows the sentence it came from.' }))),
       h('section', {}, h('h2', { text: 'Playbook answers' }), h('div', {}, table(['', 'Questions it was tuned on', 'Questions it had never seen'], [
         ['Current search', score(pb.bm25.dev), score(pb.bm25.heldout)], ['First version', score(pb.regex.dev), score(pb.regex.heldout)]]),

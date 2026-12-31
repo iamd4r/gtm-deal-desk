@@ -1,8 +1,75 @@
-# Measurement notes
+# How it was tested
 
-Every question, label, call and gold value in this repository was written by the builder (Dar Leslie). All of it is synthetic. The numbers below measure the code against those labels, not against real sellers or real calls. Each number comes from a saved report in [reports/](../reports) and the command next to it.
+Unless a source is named, every question, label and call here was written for this project, and all of it is synthetic. The numbers measure the code against those labels, not against real sellers or real calls. Each comes from a saved report in [reports/](../reports) and the command next to it.
 
-## Sales playbook
+- [Reading calls](#reading-calls)
+- [Playbook answers](#playbook-answers)
+- [The first version's extractor](#the-first-versions-extractor)
+- [Deal checks](#deal-checks)
+- [What the tests cover](#what-the-tests-cover)
+
+## Reading calls
+
+`python -m desk calls-eval` runs every labelled set. Add `--misses` to list each mistake.
+
+### Order of work
+
+1. **Lock the test first.** [24 sales calls written by another company](../data/external) were picked by the hash of their file names, before the new engine existed ([3ef5c99](https://github.com/iamd4r/gtm-deal-desk/commit/3ef5c99)).
+2. **Write the rules for labelling** ([guide](labelling-guide.md)) and label 24 development calls: 8 from the same outside source and 16 written for this project.
+3. **Build on the development calls.** Rules alone looked close to perfect there. On the first practice calls they had not seen, they got 81% of quotes right and found 43% of the signals. On the next batch it was 74% and 50%. The rules had memorised phrasing. A small classifier trained on example sentences replaced most of them.
+4. **Freeze, label, run once.** The engine was hashed (`e6b2bf8f`), then the 24 blind calls were opened, labelled and committed, then the engine ran on them once ([first run](../reports/calls-blind-first-run.json)).
+5. **Retrain and do it again.** Word meanings and 185 more training sentences were added after reading the first blind run. The engine was hashed again (`4a280365`), the last 21 outside calls were opened, labelled and committed, and it ran on them once ([second run](../reports/calls-blind-second-run.json)). That is the version in the app.
+
+`tests/test_calls.py` fails if the engine, its data or any outside call changes, and it replays the second run.
+
+### Deal signals
+
+Right is the share of its quotes that prove the signal (precision). Found is the share of signals in the calls that it caught (recall). Counts are right / wrong / missed. Arguable cases, where two fair people could disagree, are left out of both.
+
+| | First run: right | found | counts | arguable | Second run: right | found | counts | arguable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Metrics | 71% | 83% | 5 / 2 / 1 | 8 | 100% | 75% | 6 / 0 / 2 | 8 |
+| Economic buyer | 73% | 89% | 8 / 3 / 1 | 6 | 100% | 100% | 8 / 0 / 0 | 7 |
+| Decision criteria | 50% | 50% | 5 / 5 / 5 | 9 | 83% | 56% | 5 / 1 / 4 | 6 |
+| Decision process | 100% | 27% | 3 / 0 / 8 | 9 | 82% | 90% | 9 / 2 / 1 | 4 |
+| Paper process | 50% | 100% | 3 / 3 / 0 | 3 | 100% | 88% | 7 / 0 / 1 | 2 |
+| Identified pain | 67% | 77% | 10 / 5 / 3 | 3 | 80% | 73% | 8 / 2 / 3 | 6 |
+| Champion | 100% | 40% | 2 / 0 / 3 | 10 | 100% | 17% | 1 / 0 / 5 | 7 |
+| Competition | 86% | 75% | 6 / 1 / 2 | 7 | 60% | 100% | 3 / 2 / 0 | 4 |
+| **All eight** | 69% | 65% | 42 / 19 / 23 | 55 | 87% | 75% | 47 / 7 / 16 | 44 |
+
+### Fields and speakers
+
+| | First run, 24 calls | Second run, 21 calls |
+| --- | --- | --- |
+| Speakers put on the right side | 52 of 52 | 47 of 47 |
+| Next step | 20 right, 0 wrong, 1 missed | 16 right, 2 wrong, 1 missed |
+| Signing date | 1 right, 0 wrong, 1 missed | 1 right, 1 wrong, 0 missed |
+| Annual price | None invented, none there to find | None invented, none there to find |
+
+Two signing dates and no prices in 45 calls is not enough to judge either field. On the development calls it finds all 7 prices and all 8 dates, but it was built on those.
+
+### What it got wrong in the second run
+
+- **Champion, 5 of 6 missed.** People show it through what they did: "I looped in procurement last week", "I also set up a short call with our security team". The engine expects a promise.
+- **Decision criteria, 4 missed.** Questions and wishes: "Do you support SSO with our IdP?", "We've talked about wanting better mobile access".
+- **Pain, 3 missed and 2 wrong.** It missed "Usage has dropped a bit since our main admin left" and quoted "It's fine. No complaints."
+- **Competition, 2 wrong.** It read a renewal worry and a spreadsheet as rival vendors.
+- **Signing date, 1 wrong.** "Signed by end of week" was about a pilot document.
+- **Next step, 2 wrong.** It took "Let me just show you the dashboard" as a follow-up.
+
+### Known since
+
+- "We can't sign before March 1st" is proposed as a March 1 signing date. It was found after the freeze. Fixing it would void the blind results, and there are no locked calls left, so it is recorded as an expected failure in the tests.
+
+### What these numbers can't tell you
+
+- The outside calls are synthetic and in English. Real calls have crosstalk, bad transcription and people who trail off.
+- The answer key was written for this project, not by an outside reviewer.
+- 15 of the 21 calls in the second run share a topic with a call from the first. The training sentences were written with the first run in view, and none is copied from either set. The second result is still likely a little generous.
+- Lines flagged as "Could slow this down" are not scored.
+
+## Playbook answers
 
 ### Why there is a v2
 
@@ -10,13 +77,13 @@ The v1 answerer ([regex patterns in data/playbook.json](../data/playbook.json)) 
 
 ### Order of work
 
-1. **Held-out set first.** On 2026-12-20 I wrote [120 new seller questions](../data/questions_heldout.csv) before any retriever code existed, then froze the file.
+1. **Held-out set first.** On 2026-12-20, [120 new seller questions](../data/questions_heldout.csv) were written before any retriever code existed, and the file was frozen.
    SHA-256: `dc8ba5d409e9da1dc8557a47f6dad3e7e9d8ed861a6767c9c994c0e188e70647`.
    The evaluator refuses to run if the file changes (`desk/playbook.py`, `SETS`).
 2. **Retriever, first configuration.** BM25 with a first synonym map ([reports/bm25-first-config.json](../reports/bm25-first-config.json)) scored 79 / 100 on the development set.
-3. **Synonyms, development set only.** I added phrases, synonyms and stopwords for development-set errors and for vocabulary already in the v1 patterns (which were themselves written from the development set). 90 / 100.
-4. **Thresholds, development set only.** A grid over the score threshold (1.0 to 3.5) and the margin (0 to 0.48) found a plateau at 92 / 100 with 3 false answers for score 2.4 to 2.7 and margin 0.22 to 0.24. I chose 2.5 and 0.22. Reproduce with `python -m desk tune` ([saved grid](../reports/bm25-threshold-grid.json)).
-5. **Held-out run.** I ran both engines on the held-out set once and changed nothing afterwards.
+3. **Synonyms, development set only.** Phrases, synonyms and stopwords were added for development-set errors and for vocabulary already in the v1 patterns (which were themselves written from the development set). 90 / 100.
+4. **Thresholds, development set only.** A grid over the score threshold (1.0 to 3.5) and the margin (0 to 0.48) found a plateau at 92 / 100 with 3 false answers for score 2.4 to 2.7 and margin 0.22 to 0.24. The chosen values are 2.5 and 0.22. Reproduce with `python -m desk tune` ([saved grid](../reports/bm25-threshold-grid.json)).
+5. **Held-out run.** Both engines ran on the held-out set once, and nothing changed afterwards.
 
 One risk remains. The same person wrote the held-out questions and the synonym map, so knowledge of the held-out wording could leak into synonym choices without anyone looking at results. Each synonym is tied to a development error or a v1 pattern, but that is a discipline, not a guarantee. The next step is a set written by someone else, ideally from real rep questions.
 
@@ -39,7 +106,7 @@ Labelling rule: the expected ID is the one passage that fully answers the questi
 | BM25 retriever (v2, default) | [desk/retriever.py](../desk/retriever.py). Okapi BM25 (k1 1.2, b 0.75) over each passage's title (counted twice) and answer. A [configuration file](../data/retriever.json) holds 31 phrase rewrites, 88 synonyms and 92 stopwords. It abstains on a guard match (instructions, document or private-data requests), a top score below 2.5, or a top score less than 22% ahead of the runner-up. | Offline, measured |
 | Claude (optional) | Claude returns one passage ID or UNKNOWN from a closed list through a strict tool schema. | **Not run.** No API key was available, so no Claude number is reported. |
 
-All three engines only choose an ID. The answer text is always the stored passage, copied verbatim, so "uncited or invented text" is 0 by construction for every engine. The browser demo runs the same BM25 code in JavaScript and reads the same configuration file. A jsdom test checks that all 440 browser decisions (220 questions, both engines) match the saved Python runs.
+All three engines only choose an ID. The answer text is always the stored passage, copied verbatim, so "uncited or invented text" is 0 by construction for every engine. The browser demo runs the same BM25 code in JavaScript and reads the same configuration file. [A test](../tests/parity.test.cjs) checks that the browser and Python give the same answer to all 220 questions.
 
 ### Results
 
@@ -106,7 +173,9 @@ Full per-question output: [BM25 held-out](../reports/playbook-bm25-heldout.json)
 
 The v1 record is kept unchanged: [first run](../reports/first-run.json) (95 / 100), [first patterns](../reports/first-rules.json) and [revised run](../reports/local.json) (98 / 100). Both used the same development questions.
 
-## Call review extraction
+## The first version's extractor
+
+The first version read only lines worded like its own samples. It is kept as a baseline. On the same 12 calls the new engine finds all 22 values, where this one found 16, and proposes one extra next step. Those calls were visible while the new engine was built, so that is not an unbiased comparison.
 
 ### Field rules
 
@@ -121,7 +190,7 @@ Only Amount, CloseDate and NextStep are eligible. A proposal must quote an exact
 
 ### Labelled calls
 
-I wrote [12 short discovery calls](../data/calls) and their [gold values](../data/calls_gold.json) on 2026-12-20, before running the extractor on them. They cover clean commitments, hedged language, rep-proposed numbers, a correction between two amounts, relative dates, a negation, a monthly price, a budget, written-out dates and a rep's own next step. The gold file states the labelling policy. In short: a value counts only when a buyer line states it; a rep's number the buyer only affirms is none; relative dates are none because the call date is not an input. 22 of the 36 fields have a gold value.
+[Twelve short discovery calls](../data/calls) and their [gold values](../data/calls_gold.json) were written on 2026-12-20, before the extractor ran on them. They cover clean commitments, hedged language, rep-proposed numbers, a correction between two amounts, relative dates, a negation, a monthly price, a budget, written-out dates and a rep's own next step. The gold file states the labelling policy. In short: a value counts only when a buyer line states it; a rep's number the buyer only affirms is none; relative dates are none because the call date is not an input. 22 of the 36 fields have a gold value.
 
 A proposal is a true positive only when its value equals the gold value (NextStep ignores case and a trailing period). A wrong value counts as one false positive and one false negative.
 
@@ -144,12 +213,22 @@ The six remaining misses are wording the offline patterns do not cover: amounts 
 
 The field-level agreement rate in the review log divides unchanged acceptances by all reviewed proposals, including edits and skips. It is a workflow measure: it cannot reveal omitted fields or show that a rep approved a mistake. The labelled calls above are the accuracy measure.
 
-## Deal risk
+## Deal checks
 
-The [SQL](../sql/risks.sql) runs against [fictional records](../sql/seed.sql) dated December 20, 2026. It aggregates contact roles before the join, excludes two closed opportunities and uses an inclusive inactivity threshold. A missing date is a separate flag. No contacts and a single contact are different cases. Multiple risks do not multiply dollar values.
+The [SQL](../sql/risks.sql) runs on [made-up deals](../sql/seed.sql) dated December 20, 2026, or on your export. It counts contacts before the join, leaves out closed deals and treats the idle limit as inclusive. A missing date is its own flag. No contacts and one contact are different flags. One deal with several flags is counted once.
 
-The results rank deals by flag count, then face value. Arrowhead has one known contact, no recorded economic buyer and 35 idle days. Bayline has recent activity and two contacts but lacks a confirmed economic buyer. The query surfaces a reason to follow up, without inferring a probability of loss.
+`python -m desk risks` flags 7 of 10 open deals, worth $278,000 of $407,200. That is the face value of those deals, not a forecast of what will be lost. The browser does the same checks in JavaScript, and a test compares both.
 
-## Test boundaries
+The two sample exports are laid out like Salesforce and HubSpot files. No export from a live account has been tried.
 
-Python tests cover the retriever (stemming, synonyms, BM25 ordering, each abstention reason, verbatim answers), the frozen-set check, replay of every saved report, the threshold grid, the before/after extraction reports, the "not run" output without a key, extraction, evidence rejection, decisions, approval and stale-write checks, SQL edge cases and Slack payloads. External HTTP tests replace the network adapter. The MCP test connects a real local client and server over stdio, with remote CRM reads disabled. JavaScript tests exercise the offline controls in a DOM and compare all 440 playbook decisions (220 questions, two engines) with the saved Python runs.
+## What the tests cover
+
+| | |
+| --- | --- |
+| [test_calls.py](../tests/test_calls.py) | Transcript layouts, prices, dates, that every quote is copied from the call, and that the blind results still hold |
+| [test_llm_reader.py](../tests/test_llm_reader.py) | That invented quotes, changed numbers and the seller's own claims are dropped. A stand-in plays the API. |
+| [test_workflows.py](../tests/test_workflows.py), [test_evaluation.py](../tests/test_evaluation.py) | Pipeline checks, playbook answers, saved reports, the command line, and the Salesforce and Slack guards against stand-ins |
+| [test_mcp.py](../tests/test_mcp.py) | The official client starts the server and calls every tool |
+| [test_demo.py](../tests/test_demo.py) | The page matches its source, may run only its own code and may send nothing |
+| [parity.test.cjs](../tests/parity.test.cjs) | Python and JavaScript agree on 524 calls, 220 questions and every pipeline |
+| [browser.test.cjs](../tests/browser.test.cjs) | The page in real Chrome: reading, approving, importing, exporting, keyboard, phone, offline, hostile input and WCAG AA checks |
