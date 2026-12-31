@@ -9,9 +9,11 @@ Three rules hold everywhere in this file:
 web/engine.js is a line-for-line port. Both read data/signals.json, and tests/parity.test.cjs fails
 if they disagree on a single character for any call in the repository.
 """
+import base64
 import json
 import math
 import re
+from array import array
 from datetime import date, timedelta
 
 from . import DATA
@@ -287,7 +289,9 @@ def nearest(pattern, text, start, end):
     """Distance from a range to the closest match, preferring one that follows it."""
     best = None
     for m in pattern.finditer(text):
-        gap = m.start() - end if m.start() >= end else start - m.end() + 6 if m.end() <= start else 0
+        if m.start() < end and m.end() > start:  # "end of next month" is not a mention of something ending.
+            continue
+        gap = m.start() - end if m.start() >= end else start - m.end() + 6
         if best is None or gap < best:
             best = gap
     return best
@@ -415,7 +419,7 @@ WHEN = rx(
     rf"|\b(\d{{1,2}})(?:st|nd|rd|th)? (?:of )?({MONTH})\b(?:,? (\d{{4}})\b)?"
     rf"|(?<![\d$/])(\d{{1,2}})/(\d{{1,2}})(?:/(\d{{4}}|\d{{2}}))?(?![\d/])"
     rf"|\bthe (\d{{1,2}})(?:st|nd|rd|th)\b(?! (?:quarter|half|one|time|floor|call|meeting|phase|year))"
-    rf"|\bend of (?:the |this )?(month|quarter|year|week)\b|\b(month|year)[- ]end\b"
+    rf"|\bend of (the |this |next )?(month|quarter|year|week)\b|\b(month|year)[- ]end\b"
     rf"|\bend of ({MONTH}|q[1-4])\b"
     rf"|\b(next |this |on |by )?({DAY})\b"
     rf"|\b(today|tonight|this afternoon|tomorrow)\b")
@@ -471,26 +475,28 @@ def resolve(m, call, context):
         if day >= call.day:
             return real(call.year, call.month, day), True
         return real(call.year + call.month // 12, call.month % 12 + 1, day), True
-    if g[13] or g[14]:
-        unit = (g[13] or g[14]).lower()
+    if g[14] or g[15]:
+        unit = (g[14] or g[15]).lower()
+        ahead = int((g[13] or "").strip().lower() == "next")
         if unit == "month":
-            return month_end(call.year, call.month), True
+            return month_end(call.year + (call.month - 1 + ahead) // 12, (call.month - 1 + ahead) % 12 + 1), True
         if unit == "quarter":
-            return month_end(call.year, (call.month - 1) // 3 * 3 + 3), True
+            last = (call.month - 1) // 3 * 3 + 2 + 3 * ahead
+            return month_end(call.year + last // 12, last % 12 + 1), True
         if unit == "week":
-            return call + timedelta(days=(4 - call.weekday()) % 7), True
-        return date(call.year, 12, 31), True
-    if g[15]:
-        word = g[15].lower()
+            return call + timedelta(days=(4 - call.weekday()) % 7 + 7 * ahead), True
+        return date(call.year + ahead, 12, 31), True
+    if g[16]:
+        word = g[16].lower()
         mon = int(word[1]) * 3 if word[0] == "q" else month_number(word)
         year = call.year + (1 if mon < call.month else 0)
         return month_end(year, mon), True
-    if g[17]:
-        gap = DAYS.index(g[17].lower()) - call.weekday()
-        if (g[16] or "").strip().lower() == "next":
+    if g[18]:
+        gap = DAYS.index(g[18].lower()) - call.weekday()
+        if (g[17] or "").strip().lower() == "next":
             return call + timedelta(days=gap + 7), True
         return call + timedelta(days=gap if gap > 0 else gap + 7), True
-    return call + timedelta(days=1 if g[18].lower() == "tomorrow" else 0), True
+    return call + timedelta(days=1 if g[19].lower() == "tomorrow" else 0), True
 
 
 def find_close(turns, call):
@@ -655,6 +661,33 @@ SWAPS = [(rx(r"\$\s?\d[\d,.]*(?:\s?(?:k|m|million|thousand)\b)?"), " money "), (
          (rx(rf"\b(?:{'|'.join(MONTHS)})\b"), " month "), (rx(rf"\b(?:{DAY})s?\b"), " weekday ")]
 
 
+FILLER = set("the of to and in is it that we you for on our be was were at as with this have has had but so they he she "
+             "his her their them its are do did not an".split())
+TABLE_FILE = DATA / "word_vectors.json"
+
+
+def load_table():
+    """A small table of word meanings: 24 whole numbers per word."""
+    raw = json.loads(TABLE_FILE.read_text(encoding="utf8"))
+    return {"dims": raw["dims"], "row": {w: i for i, w in enumerate(raw["words"].split(" "))},
+            "data": array("b", base64.b64decode(raw["data"]))}
+
+
+TABLE = load_table() if TABLE_FILE.exists() else {"dims": 24, "row": {}, "data": array("b")}
+
+
+def meaning(s):
+    """Add up the meanings of a sentence's words. Returns the total and its length."""
+    dims, row, data = TABLE["dims"], TABLE["row"], TABLE["data"]
+    total = [0] * dims
+    for w in re.findall(r"[a-z]{2,}", PROPER.sub(" ", s).lower().replace("'s", "")):
+        at = row.get(w)
+        if at is not None:
+            for d in range(dims):
+                total[d] += data[at * dims + d]
+    return total, math.sqrt(sum(v * v for v in total))
+
+
 def tokens(s):
     """Words, stemmed, with names, numbers and dates replaced by what kind of thing they are."""
     s = PROPER.sub(" name ", VENDORS.sub(" vendor ", s))
@@ -688,7 +721,13 @@ def features(s, first, question):
 
 def model_scores(s, first, question):
     found = [COLUMN[f] for f in features(s, first, question) if f in COLUMN]
-    return {key: m["bias"] + sum(m["weights"][i] for i in found) for key, m in MODEL["signals"].items()}
+    total, norm = meaning(s)
+    out = {}
+    for key, m in MODEL["signals"].items():
+        out[key] = m["bias"] + sum(m["weights"][i] for i in found)
+        if norm:
+            out[key] += math.floor(sum(a * b for a, b in zip(m["meaning"], total)) / norm)
+    return out
 
 
 def is_price_talk(text, a, b):

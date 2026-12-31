@@ -2,7 +2,7 @@
 // The reading and scoring behind Deal Desk. No page code, no network, no storage.
 // A line-for-line port of desk/calls.py, desk/retriever.py and desk/pipeline.py.
 // tests/parity.test.cjs compares both languages on every call and pipeline in the repository.
-function DealEngine(RULES, MODEL, RETRIEVER) {
+function DealEngine(RULES, MODEL, RETRIEVER, VECTORS) {
   const rx = p => new RegExp(p, 'gi');
   const has = (re, s) => { re.lastIndex = 0; return re.test(s); };
   const find = (re, s) => { re.lastIndex = 0; return re.exec(s); };
@@ -237,7 +237,8 @@ function DealEngine(RULES, MODEL, RETRIEVER) {
     let best = null;
     for (const m of all(pattern, text)) {
       const a = m.index, b = m.index + m[0].length;
-      const gap = a >= end ? a - end : b <= start ? start - b + 6 : 0;
+      if (a < end && b > start) continue; // "end of next month" is not a mention of something ending.
+      const gap = a >= end ? a - end : start - b + 6;
       if (best === null || gap < best) best = gap;
     }
     return best;
@@ -349,7 +350,7 @@ function DealEngine(RULES, MODEL, RETRIEVER) {
     String.raw`\b(\d{1,2})(?:st|nd|rd|th)? (?:of )?(${MONTH})\b(?:,? (\d{4})\b)?`,
     String.raw`(?<![\d$/])(\d{1,2})/(\d{1,2})(?:/(\d{4}|\d{2}))?(?![\d/])`,
     String.raw`\bthe (\d{1,2})(?:st|nd|rd|th)\b(?! (?:quarter|half|one|time|floor|call|meeting|phase|year))`,
-    String.raw`\bend of (?:the |this )?(month|quarter|year|week)\b|\b(month|year)[- ]end\b`,
+    String.raw`\bend of (the |this |next )?(month|quarter|year|week)\b|\b(month|year)[- ]end\b`,
     String.raw`\bend of (${MONTH}|q[1-4])\b`,
     String.raw`\b(next |this |on |by )?(${DAY})\b`,
     String.raw`\b(today|tonight|this afternoon|tomorrow)\b`].join('|'));
@@ -402,23 +403,26 @@ function DealEngine(RULES, MODEL, RETRIEVER) {
       if (day >= cd) return [real(cy, cm, day), true];
       return [real(cy + Math.floor(cm / 12), cm % 12 + 1, day), true];
     }
-    if (g[13] || g[14]) {
-      const unit = (g[13] || g[14]).toLowerCase();
-      if (unit === 'month') return [monthEnd(cy, cm), true];
-      if (unit === 'quarter') return [monthEnd(cy, Math.floor((cm - 1) / 3) * 3 + 3), true];
-      if (unit === 'week') return [call + (4 - weekday(call) + 7) % 7, true];
-      return [real(cy, 12, 31), true];
+    if (g[14] || g[15]) {
+      const unit = (g[14] || g[15]).toLowerCase(), ahead = (g[13] || '').trim().toLowerCase() === 'next' ? 1 : 0;
+      if (unit === 'month') return [monthEnd(cy + Math.floor((cm - 1 + ahead) / 12), (cm - 1 + ahead) % 12 + 1), true];
+      if (unit === 'quarter') {
+        const last = Math.floor((cm - 1) / 3) * 3 + 2 + 3 * ahead;
+        return [monthEnd(cy + Math.floor(last / 12), last % 12 + 1), true];
+      }
+      if (unit === 'week') return [call + (4 - weekday(call) + 7) % 7 + 7 * ahead, true];
+      return [real(cy + ahead, 12, 31), true];
     }
-    if (g[15]) {
-      const word = g[15].toLowerCase(), mon = word[0] === 'q' ? +word[1] * 3 : monthNumber(word);
+    if (g[16]) {
+      const word = g[16].toLowerCase(), mon = word[0] === 'q' ? +word[1] * 3 : monthNumber(word);
       return [monthEnd(cy + (mon < cm ? 1 : 0), mon), true];
     }
-    if (g[17]) {
-      const gap = DAYS.indexOf(g[17].toLowerCase()) - weekday(call);
-      if ((g[16] || '').trim().toLowerCase() === 'next') return [call + gap + 7, true];
+    if (g[18]) {
+      const gap = DAYS.indexOf(g[18].toLowerCase()) - weekday(call);
+      if ((g[17] || '').trim().toLowerCase() === 'next') return [call + gap + 7, true];
       return [call + (gap > 0 ? gap : gap + 7), true];
     }
-    return [call + (g[18].toLowerCase() === 'tomorrow' ? 1 : 0), true];
+    return [call + (g[19].toLowerCase() === 'tomorrow' ? 1 : 0), true];
   }
 
   // The day a buyer says they will sign. Go-live dates, meetings and NDAs do not count.
@@ -557,6 +561,19 @@ function DealEngine(RULES, MODEL, RETRIEVER) {
     return w;
   }
 
+  // A small table of word meanings: 24 whole numbers per word.
+  const ROW = new Map(VECTORS.words.split(' ').map((w, i) => [w, i])), DIMS = VECTORS.dims;
+  const TABLE = Int8Array.from(atob(VECTORS.data), ch => ch.charCodeAt(0));
+
+  function meaning(s) {
+    const total = new Array(DIMS).fill(0);
+    for (const w of swap(PROPER, s, ' ').toLowerCase().replaceAll("'s", '').match(/[a-z]{2,}/g) || []) {
+      const at = ROW.get(w);
+      if (at !== undefined) for (let d = 0; d < DIMS; d++) total[d] += TABLE[at * DIMS + d];
+    }
+    return [total, Math.sqrt(total.reduce((n, v) => n + v * v, 0))];
+  }
+
   function tokens(s) {
     s = swap(PROPER, swap(VENDORS, s, ' vendor '), ' name ');
     for (const [p, to] of SWAPS) s = swap(p, s, to);
@@ -586,7 +603,11 @@ function DealEngine(RULES, MODEL, RETRIEVER) {
 
   function modelScores(s, first, question) {
     const found = [...features(s, first, question)].filter(f => COLUMN.has(f)).map(f => COLUMN.get(f));
-    return SIGNALS.map(({ key }) => [key, found.reduce((n, i) => n + MODEL.signals[key].weights[i], MODEL.signals[key].bias)]);
+    const [total, norm] = meaning(s);
+    return SIGNALS.map(({ key }) => {
+      const m = MODEL.signals[key], words = found.reduce((n, i) => n + m.weights[i], m.bias);
+      return [key, words + (norm ? Math.floor(total.reduce((n, v, d) => n + v * m.meaning[d], 0) / norm) : 0)];
+    });
   }
 
   const isPriceTalk = (text, a, b) => money(text, a, b).some(m => m.period) && !has(THEIR_COST, text.slice(a, b));

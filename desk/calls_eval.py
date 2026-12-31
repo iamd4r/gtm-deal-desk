@@ -8,14 +8,14 @@ import json
 from . import DATA, ROOT
 from .calls import SIGNALS, review_call
 
-SETS = {"dev": "calls_dev.json", "practice": "calls_practice.json", "blind": "calls_blind.json"}
+SETS = {"dev": "calls_dev.json", "practice": "calls_practice.json", "blind": "calls_blind.json", "blind2": "calls_blind2.json"}
 KEYS = [s["key"] for s in SIGNALS]
 
 
 def fingerprint():
     """One hash over everything that decides what the engine reads."""
     h = hashlib.sha256()
-    for path in ("desk/calls.py", "data/signals.json", "data/signal_model.json"):
+    for path in ("desk/calls.py", "data/signals.json", "data/signal_model.json", "data/word_vectors.json"):
         h.update((ROOT / path).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 

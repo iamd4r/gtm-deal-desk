@@ -1,4 +1,5 @@
 {
-  "engine_sha256": "e6b2bf8fd2d82cec571a0bc0c861c5dbaf313a8ee5717c160ef82ba3b2440e40",
-  "note": "Taken before any blind call was opened. tests/test_calls.py fails if the engine changes without a new blind run."
+  "first_blind_run": "e6b2bf8fd2d82cec571a0bc0c861c5dbaf313a8ee5717c160ef82ba3b2440e40",
+  "second_blind_run": "4a2803657f03771aa937359b11f42d81c2e5a3deb9a1134194e0454080bdeb97",
+  "note": "Each hash was taken before that run's calls were opened. tests/test_calls.py fails if the engine changes without a new blind run."
 }

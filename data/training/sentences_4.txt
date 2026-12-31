@@ -1,0 +1,187 @@
+# Second batch, written after the first blind run to cover weak spots: process, champions, criteria,
+# and sentences that sound like a signal but are not one.
+D I'd take it to my manager if we decided to go ahead.
+D Someone over my head has to approve it at some point, I'd need to find out who.
+D My supervisor would want a look before we did anything.
+D IT will need to check it out before we turn it on.
+D Our network people would want to look at how it connects.
+D We'd have to get the regional office involved.
+D She'd want to weigh in on anything that costs real money.
+D It'd be me and one of the partners who pick.
+D We need to have chosen somebody by the end of next month.
+D We have to land on a direction pretty soon.
+D They want proof we compared a few options before they approve it.
+D It has to be settled before the directors get together next week.
+D I'd have to figure out who else gets a vote.
+D We'll look at the results together on the 14th and decide from there.
+D After that I present it to the partners.
+D My guess is legal, then IT, then the owner.
+D We'd start with one branch and go from there.
+D Nobody's going to say yes until they've seen it in person.
+D The managers would each need a chance to kick the tires.
+D That's a group decision here.
+D It gets a technical check, then a budget check.
+D We'd do a paid trial before signing anything long term.
+D We won't pick until we've heard back from two references.
+D I'd bring it up at the Monday leadership huddle and we'd go from there.
+D There's a sign-off from facilities too.
+D Our process is pretty loose, but the owner always meets the vendor first.
+D Q: Who else would be involved? >> Probably our IT person and the office manager.
+D Q: Who else would be involved? >> I'd have to talk to my boss about it first.
+D Q: Would you be the one deciding? >> I'd take it upstairs, it's not only my call.
+D Q: What happens next on your side? >> I write it up and it goes to the partners' meeting.
+D Q: Is there a formal process for this? >> Not really formal, but IT and finance both get a look.
+D Q: When does this need to be decided? >> Before the new fiscal year starts.
+D Q: Who signs off on whether the trial passed? >> Somebody above me, I'd need to check.
+D Q: Do you know when that wraps up? >> By the end of next week, before the directors meet.
+C I told my manager we're nearly there.
+C I mentioned you to our CEO on Friday and he was interested.
+C I'll pitch it to her this week.
+C I'll take it from here and get the partners lined up.
+C Let me get time on my VP's calendar for you.
+C I'm the one driving this on our side.
+C I keep bringing this up in our staff meetings.
+C I've been talking this up with the whole crew.
+C I'll press them for an answer.
+C I'd like to get this in front of our finance person soon.
+C I'll get her on a call with you, even if I have to chase her.
+C She listens to me on this kind of thing.
+C I'll put my name on it.
+C I already told two of the owners this is what we need.
+C He's been asking for this for months and I'm going to show him.
+C I'll walk the partners through it next week.
+C I'll forward your summary to the directors with my recommendation.
+C I'm going to make sure this doesn't stall.
+C I've got the plant managers on my side.
+C I'll sell it to them, that part's on me.
+C Q: Would you be the one presenting this? >> Yeah, I'll bring it to them.
+C Q: Can we get time with your VP? >> Let me put something on her calendar.
+C Q: How do we keep this moving? >> I'll push from my end.
+R Our crew would need it on their phones.
+R What I really want is a warning before it goes wrong.
+R I want a weekly summary I can show the owner.
+R Can it deal with split shifts?
+R Does it work with the badge readers we have?
+R How does it handle refunds?
+R Will it plug into what we already run, or do we need new equipment?
+R Do you have proof it actually works?
+R I'd want to know more about how it connects to our systems before we go further.
+R It should be able to flag duplicates by address too.
+R If you had a native connection to our system, we'd look at you.
+R It didn't connect to our case system, which killed it for us.
+R They already work with our warehouse software, and you'd need custom work.
+R I need to see it pay for itself inside a year.
+R What happens if it goes down in the middle of the night?
+R Success for us is no hand entry and everything matched within an hour.
+R It has to show the right price by region.
+R We'd judge it on whether the night shift actually uses it.
+R They asked about encryption and where the data lives.
+R What counts for me is how it holds up under load.
+R I'd want the setup to take days, not months.
+R Does the price stay the same if the rollout runs long?
+R Anything we buy has to work with the tills we have.
+R Honestly the integration is what tipped it.
+R Q: What do you care about most? >> That it doesn't fall over when we're busy.
+R Q: Anything you'd want to see before moving forward? >> How it would connect to our point of sale.
+R Q: What does good look like in six months? >> I get one alert and it's the right one.
+R Q: What does the review need to cover? >> Where the data is stored and who can see it.
+I My inspectors are working half blind in there.
+I We've lost some customers and can't really say why.
+I That's exactly the case that trips us up today.
+I It took them two weeks to answer a ticket, which drove me nuts.
+I We run out of stock or we're buried in it.
+I One of ours got the policy wrong and it blew up online.
+I We lost track of a client's file for two days.
+I When she's out, nobody knows how to do it.
+I Two of my best people retire next year and none of it is written down.
+I We were fine at five people, but we're at fifteen now.
+I Nobody sees the update until the customer calls.
+I It eats a whole day for every store manager.
+I We showed up to the same job twice because nobody checked.
+I We don't track that well and the insurer is asking.
+I My phone blows up every time it goes down.
+I Support has been slow to get back to us.
+I They're squeezed and it shows.
+I We paid a penalty to our largest account last month.
+I We can't say with a straight face that the numbers are right.
+E Q: Who made the final call? >> Our chief operating officer, Elena.
+E Q: Who is your boss? >> Raj, he runs operations and he signs anything big.
+E I can approve up to fifty thousand, beyond that it's the CFO.
+E Q: Who else would be involved? >> Anything with real spend attached goes to my director.
+E My director holds the tools budget, I don't have any myself.
+E Our new CFO is in the approval loop now.
+E She trusts my judgment, but it's her signature.
+E The CFO wouldn't pay more without a stronger reason.
+P Our security group will ask for your SOC 2 and how you store data.
+P The new CFO wants a security review before he signs.
+P I'd have to check with procurement on the final paper.
+P Anything that touches customer records gets a security review.
+P He mentioned data residency and wants the standard security packet.
+P Legal would want to see the contract, I couldn't tell you who.
+X We signed with somebody else last week.
+X We're going with Eastgate.
+X Leadership asked us to look at Corvus again before we sign.
+X We did glance at one other option.
+X Their quote came in fifteen percent under yours.
+X Mostly spreadsheets and an old system we've had forever.
+X We paid for a different tool last year and didn't renew it.
+X We poked at another product a while back.
+X We saw one other demo last month and it was priced for a bigger company.
+X I recommended the other vendor, to be honest.
+X Theirs is weaker on reporting, but it's cheaper.
+MI We hit eighty-nine percent and the contract says ninety-five.
+MI She told me she loses eight to ten hours a week chasing updates.
+MI Each manager gives up a full day every week to count stock.
+MI It took nearly two weeks to get one ticket closed.
+MI That overlap happens at least twice a month.
+MI Files sit for a day or two before anybody opens them.
+M Under five minutes, with zero errors, by the end of the trial.
+M We need to be at ninety-seven percent across our top accounts.
+- Usage is up across the board.
+- Everybody's on board with the new hours.
+- We had a reorg last month.
+- My old manager left and I picked this up from him.
+- It's split across three people.
+- We haven't really found a specific problem, we're just curious.
+- It's fine, it isn't broken.
+- Nothing's actively broken.
+- No complaints so far.
+- We're not shopping for anything right now.
+- I had ten minutes, so I took the call.
+- I hadn't thought about that.
+- We're still early on this.
+- Two of the three offices are already live.
+- We went through all of that last time.
+- The customer contract says ninety-five percent on time.
+- We'll go over the results on the 21st.
+- Let's start on Monday.
+- That would be me, day to day.
+- Returns are a separate project for us.
+- I run the platform team.
+- Tom leads the dispatch team.
+- We're opening four new stores in the spring.
+- I tried building a report myself yesterday.
+- It's just one of the tools we have.
+- Not that I'm aware of.
+- Mostly Priya logs into it.
+- I inherited it with a few other things.
+- That gives us time to read it before Friday.
+- Someone on our side will handle it, I'm sure.
+- We had one small hiccup and your team fixed it the same day.
+- My team stopped asking me questions I used to get all the time.
+- That's actually interesting, I didn't know you could do that.
+- We've got twenty-two crews now.
+- Mostly coordinating shipments between three buildings.
+- I'm pretty confident about it.
+- Of course, happy to keep talking.
+- We're not understaffed exactly.
+- I'd have to check with her.
+- Things have been hectic here.
+- Yes please.
+- How does that work day to day?
+- That's a solid number.
+- Tuesday at two works for both of us.
+- It came out of a customer mess, not a big vendor search.
+- Just you, for now.
+- Let me think about when.
+- We already do the reporting part.

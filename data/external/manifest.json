@@ -39,99 +39,123 @@
     },
     "blind/z01.txt": {
       "path": "skills/loss-review/assets/sample-transcript.txt",
-      "sha256": "b283cedcdaaf79292c4c0a8b6e310051790864023e1b75b40efcb49102b4896f"
+      "sha256": "b283cedcdaaf79292c4c0a8b6e310051790864023e1b75b40efcb49102b4896f",
+      "trained_on_after_first_run": true
     },
     "blind/z02.txt": {
       "path": "evals/illustrative/transcripts/follow-up-email-drafter-demo.txt",
-      "sha256": "0ec6565c7bafe57ef70aa1758a7837c8ba09fcdfb5e911e30c717556dc3d3c4f"
+      "sha256": "0ec6565c7bafe57ef70aa1758a7837c8ba09fcdfb5e911e30c717556dc3d3c4f",
+      "trained_on_after_first_run": true
     },
     "blind/z03.txt": {
       "path": "skills/onboarding-journey/assets/sample-transcript.txt",
-      "sha256": "4061c96769f891f49f60fa77d36de99a6501198b2f5bc36c7d66c145cda08cf2"
+      "sha256": "4061c96769f891f49f60fa77d36de99a6501198b2f5bc36c7d66c145cda08cf2",
+      "trained_on_after_first_run": true
     },
     "blind/z04.txt": {
       "path": "skills/champion-tracker/assets/sample-call-no-champion.txt",
-      "sha256": "b4be473773e2f9bb0a04884ed84045b0c5b2aa9e26c21d1650905a1d948ada98"
+      "sha256": "b4be473773e2f9bb0a04884ed84045b0c5b2aa9e26c21d1650905a1d948ada98",
+      "trained_on_after_first_run": false
     },
     "blind/z05.txt": {
       "path": "skills/win-loss-brief/assets/sample-transcript.txt",
-      "sha256": "b4aa6f8dc7f13e1df9580036f6b16173dadfe4d789fb6bfd11c6b1fc22f094c4"
+      "sha256": "b4aa6f8dc7f13e1df9580036f6b16173dadfe4d789fb6bfd11c6b1fc22f094c4",
+      "trained_on_after_first_run": false
     },
     "blind/z06.txt": {
       "path": "evals/illustrative/transcripts/champion-tracker-demo-call-1.txt",
-      "sha256": "6e91571a0784443993b9e2936f32cd12efcae89de631adbdbd69ace26219231a"
+      "sha256": "6e91571a0784443993b9e2936f32cd12efcae89de631adbdbd69ace26219231a",
+      "trained_on_after_first_run": false
     },
     "blind/z07.txt": {
       "path": "skills/pain-finder/assets/sample-transcript.txt",
-      "sha256": "c91d4cc651fa99ff71d341947ea737e507c5b1b6fbfbd9fd305490d7f1eaac5e"
+      "sha256": "c91d4cc651fa99ff71d341947ea737e507c5b1b6fbfbd9fd305490d7f1eaac5e",
+      "trained_on_after_first_run": false
     },
     "blind/z08.txt": {
       "path": "skills/bant/assets/sample-transcript.txt",
-      "sha256": "e6f80fd133099783af7475a0c20db966bdaf628b87ede7637586776cb3d1f69e"
+      "sha256": "e6f80fd133099783af7475a0c20db966bdaf628b87ede7637586776cb3d1f69e",
+      "trained_on_after_first_run": false
     },
     "blind/z09.txt": {
       "path": "evals/illustrative/transcripts/faint-demo.txt",
-      "sha256": "c91bb8c6ead7aa8d171aca43b358d4951c677fa5a0e56478cd90fc9ad9215c26"
+      "sha256": "c91bb8c6ead7aa8d171aca43b358d4951c677fa5a0e56478cd90fc9ad9215c26",
+      "trained_on_after_first_run": true
     },
     "blind/z10.txt": {
       "path": "skills/faint/assets/sample-transcript.txt",
-      "sha256": "257f5f55438e6e5069349110c23459c24f1dcbcb14be95787590d3f189f38e42"
+      "sha256": "257f5f55438e6e5069349110c23459c24f1dcbcb14be95787590d3f189f38e42",
+      "trained_on_after_first_run": true
     },
     "blind/z11.txt": {
       "path": "skills/persona-based-discovery/assets/sample-transcript.txt",
-      "sha256": "43352f6605e8802f390a933db8c669e8804404aa6feea1acfeda9e4bf7721c4e"
+      "sha256": "43352f6605e8802f390a933db8c669e8804404aa6feea1acfeda9e4bf7721c4e",
+      "trained_on_after_first_run": false
     },
     "blind/z12.txt": {
       "path": "evals/illustrative/transcripts/sell-the-dream-demo.txt",
-      "sha256": "8cb3f28040f2a8f78904ec57fd9cdb522801f117e84f9ed13f9d1ae3873e1c90"
+      "sha256": "8cb3f28040f2a8f78904ec57fd9cdb522801f117e84f9ed13f9d1ae3873e1c90",
+      "trained_on_after_first_run": false
     },
     "blind/z13.txt": {
       "path": "evals/illustrative/transcripts/meddicc-demo.txt",
-      "sha256": "70651e9ee62833a92fd5ad4bfd73e446433919dfdc30a51cbfec6bf0dddd0320"
+      "sha256": "70651e9ee62833a92fd5ad4bfd73e446433919dfdc30a51cbfec6bf0dddd0320",
+      "trained_on_after_first_run": false
     },
     "blind/z14.txt": {
       "path": "skills/meeting-to-qualify/assets/sample-transcript.txt",
-      "sha256": "b41e4d354fa3c3c69aa5fb0dce832e4b4cee23f545211d2c5f24841f1ea849c8"
+      "sha256": "b41e4d354fa3c3c69aa5fb0dce832e4b4cee23f545211d2c5f24841f1ea849c8",
+      "trained_on_after_first_run": false
     },
     "blind/z15.txt": {
       "path": "evals/illustrative/transcripts/qualify-to-poc-demo.txt",
-      "sha256": "fa6de9819694b42d0023b6aa0215bad5ad9607d50f95a90d036f3469df6802ac"
+      "sha256": "fa6de9819694b42d0023b6aa0215bad5ad9607d50f95a90d036f3469df6802ac",
+      "trained_on_after_first_run": false
     },
     "blind/z16.txt": {
       "path": "skills/improve-demo/assets/sample-transcript.txt",
-      "sha256": "c0b3a289a509f24668e983937205e0a0b65c9ae6da7ea03a64aece67fefa0133"
+      "sha256": "c0b3a289a509f24668e983937205e0a0b65c9ae6da7ea03a64aece67fefa0133",
+      "trained_on_after_first_run": true
     },
     "blind/z17.txt": {
       "path": "skills/executive-briefing/assets/sample-transcript.txt",
-      "sha256": "f57d7371b6db28a499ec7fcf39e89469d9012501c72ce4b2854a9689acc702df"
+      "sha256": "f57d7371b6db28a499ec7fcf39e89469d9012501c72ce4b2854a9689acc702df",
+      "trained_on_after_first_run": false
     },
     "blind/z18.txt": {
       "path": "skills/multi-threading/assets/sample-transcript.txt",
-      "sha256": "58e60d555f349a486851ae1be2de0133b5e0299eb361e557d3eaf36a92fe8cbf"
+      "sha256": "58e60d555f349a486851ae1be2de0133b5e0299eb361e557d3eaf36a92fe8cbf",
+      "trained_on_after_first_run": true
     },
     "blind/z19.txt": {
       "path": "evals/illustrative/transcripts/improve-demo-demo.txt",
-      "sha256": "4f71066602dc47a0fb1158d2d75adcf09e7cc332b0ff2d32fc872386d159e3be"
+      "sha256": "4f71066602dc47a0fb1158d2d75adcf09e7cc332b0ff2d32fc872386d159e3be",
+      "trained_on_after_first_run": true
     },
     "blind/z20.txt": {
       "path": "skills/churn-prevention/assets/sample-transcript.txt",
-      "sha256": "d31411902de78d409007d49e4c195c915337bbac9537ba7743a7e81377e457a3"
+      "sha256": "d31411902de78d409007d49e4c195c915337bbac9537ba7743a7e81377e457a3",
+      "trained_on_after_first_run": false
     },
     "blind/z21.txt": {
       "path": "skills/follow-up-email-drafter/assets/sample-transcript.txt",
-      "sha256": "9c2b363fa441d526cc23c078406b54360df1f45139446b6a159c38fa72d7b3d1"
+      "sha256": "9c2b363fa441d526cc23c078406b54360df1f45139446b6a159c38fa72d7b3d1",
+      "trained_on_after_first_run": true
     },
     "blind/z22.txt": {
       "path": "skills/deep-discovery/assets/sample-transcript.txt",
-      "sha256": "c84eefbda758651438b60c460fc9f66f3a6ac13da11f91b30c12b611307b389d"
+      "sha256": "c84eefbda758651438b60c460fc9f66f3a6ac13da11f91b30c12b611307b389d",
+      "trained_on_after_first_run": false
     },
     "blind/z23.txt": {
       "path": "skills/upsell-expansion/assets/sample-transcript.txt",
-      "sha256": "6be20e05c51a700a5dcc8fc6b18d8d374a1bd783a9b2a59efc8781a633c7e9f6"
+      "sha256": "6be20e05c51a700a5dcc8fc6b18d8d374a1bd783a9b2a59efc8781a633c7e9f6",
+      "trained_on_after_first_run": false
     },
     "blind/z24.txt": {
       "path": "skills/sql-to-qualify/assets/sample-transcript.txt",
-      "sha256": "d8a861bacde1e5833f370be4dbc00759a34c199b7304a9f6694f6cec06051fd0"
+      "sha256": "d8a861bacde1e5833f370be4dbc00759a34c199b7304a9f6694f6cec06051fd0",
+      "trained_on_after_first_run": false
     },
     "practice/p01.txt": {
       "path": "skills/challenger/assets/sample-transcript.txt",
@@ -220,7 +244,92 @@
     "practice/p22.txt": {
       "path": "skills/meddpicc/assets/sample-transcript.txt",
       "sha256": "b666a6488fafaa7f7fff50d7d19a77d97ed944c55ee2b40c22ad98f3313dd1df"
+    },
+    "blind2/y01.txt": {
+      "path": "evals/illustrative/transcripts/churn-prevention-demo.txt",
+      "sha256": "a91b15cb3dd1c0afd325233f09952981cb2b1b9eb8d534210734479cf098f3c1"
+    },
+    "blind2/y02.txt": {
+      "path": "evals/illustrative/transcripts/pain-finder-demo.txt",
+      "sha256": "61172dc2750f7b71e6da0c9f8dfbfad45c8f83b4621be6a75e5014ed9ef9d6dc"
+    },
+    "blind2/y03.txt": {
+      "path": "skills/reference-case-study-drafter/assets/sample-transcript-customer-review.txt",
+      "sha256": "46b98387ff1d2e6d9feb50765b822b41769191288b6d02d1c5f19251b42f2346"
+    },
+    "blind2/y04.txt": {
+      "path": "skills/champion-tracker/assets/sample-call-1.txt",
+      "sha256": "d5b89e4343ea55323a9e9b81de448ea8225e04d1526dbd55eb6dad386a932609"
+    },
+    "blind2/y05.txt": {
+      "path": "skills/meddicc/assets/sample-transcript.txt",
+      "sha256": "898157a5e5058bff41bea9bddc0985b217c020e89450c763158baf7c98320631"
+    },
+    "blind2/y06.txt": {
+      "path": "skills/qualify-to-poc/assets/sample-transcript.txt",
+      "sha256": "381a16aa6c534dd4f943bb19c8666c38b52696bfe165bd81083851bc2d301bca"
+    },
+    "blind2/y07.txt": {
+      "path": "evals/illustrative/transcripts/persona-based-discovery-demo.txt",
+      "sha256": "afd23eef4858ec85b529d68b8b4365d3ebc0be2363bc10f72e9a89eac55c5ad7"
+    },
+    "blind2/y08.txt": {
+      "path": "evals/illustrative/transcripts/sql-to-qualify-demo.txt",
+      "sha256": "178a6298b7e1a6fb0d743e49fdde3845671e4e76a4ed9cb8370f1213cc360a70"
+    },
+    "blind2/y09.txt": {
+      "path": "skills/sell-the-dream/assets/sample-transcript.txt",
+      "sha256": "63d705a6c4732bdba45cd0a20ce716a8a33a2462ba1265b0e5c4b7e08a78895e"
+    },
+    "blind2/y10.txt": {
+      "path": "skills/first-call-rampup/assets/sample-transcript.txt",
+      "sha256": "1bca4232d050557d10c9a6d33f1c86107b6688a27de97d5fcbecc9196c6c9a2e"
+    },
+    "blind2/y11.txt": {
+      "path": "evals/illustrative/transcripts/bant-demo.txt",
+      "sha256": "73701988a1c58dc54e9f4f7f891536885cac53cb63bef026f1955b155ed16448"
+    },
+    "blind2/y12.txt": {
+      "path": "evals/illustrative/transcripts/deep-discovery-demo.txt",
+      "sha256": "364139dc65f602e5f16e8c780be07953af2fedb6e1784c5c907950bf82aef95c"
+    },
+    "blind2/y13.txt": {
+      "path": "skills/customer-success/assets/sample-transcript.txt",
+      "sha256": "7b416b17b7b5702f681f82f3b13ab5320188d6d0bd22be7ea3efb724ab70b11f"
+    },
+    "blind2/y14.txt": {
+      "path": "evals/illustrative/transcripts/win-loss-brief-demo.txt",
+      "sha256": "27ee481f2522eb3647410f48bea100e30ed74990231ae86b3bbee356091ce289"
+    },
+    "blind2/y15.txt": {
+      "path": "skills/account-plan-generator/assets/sample-transcripts-account.txt",
+      "sha256": "dfccd22fbf03e7195c0b291919f1732b01695daa64630d14b462d592ecc105a2"
+    },
+    "blind2/y16.txt": {
+      "path": "skills/champion-tracker/assets/sample-call-2.txt",
+      "sha256": "44dafce8f90956c7dcaca8eff33729fb6f1c9f1b95623bc2f1760fc495cfd88a"
+    },
+    "blind2/y17.txt": {
+      "path": "evals/illustrative/transcripts/upsell-expansion-demo.txt",
+      "sha256": "f31c02802d648e96dffff839243788af9b9aa19a5c932d01abfccbf5fba50317"
+    },
+    "blind2/y18.txt": {
+      "path": "skills/client-testimonial-finder/assets/sample-transcript-renewal.txt",
+      "sha256": "9b2674dde1385ce3dbcf206e78afe9a59460e3f42e151e2270f5016b3aeb25e7"
+    },
+    "blind2/y19.txt": {
+      "path": "evals/illustrative/transcripts/executive-briefing-demo.txt",
+      "sha256": "97c9e59909abf2647ce9c96d6d2302401c9a1d5695477c74a24269aed5af64ee"
+    },
+    "blind2/y20.txt": {
+      "path": "evals/illustrative/transcripts/champion-tracker-demo-call-2.txt",
+      "sha256": "698c85f2a31444dc37aa82799981eafe87ff58123fc545c0db6d2d5a178decbf"
+    },
+    "blind2/y21.txt": {
+      "path": "evals/illustrative/transcripts/meeting-to-qualify-demo.txt",
+      "sha256": "d5750270a1e5e59af680f82b6986cbb0705d010af75b80749b2c6faf995cc034"
     }
   },
-  "practice_rule": "22 more calls read while tuning, in two batches. None shares a topic with a blind call."
+  "practice_rule": "22 more calls read while tuning, in two batches. None shares a topic with a blind call.",
+  "second_blind_rule": "Every remaining call in the pool. No call on the same topic was used to train the engine it grades."
 }
