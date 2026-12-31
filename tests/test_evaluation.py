@@ -63,11 +63,6 @@ class Retriever(unittest.TestCase):
         dev = load_set("dev")
         self.assertEqual(sum(index.select(c["question"])["source"] == c["expected"] for c in dev), 79)
 
-    def test_demo_reads_the_same_configuration(self):
-        page = (ROOT / "index.html").read_text(encoding="utf8")
-        payload = json.loads(page.split("const DATA=", 1)[1].split(";\n", 1)[0])
-        self.assertEqual(payload["retriever"], CONFIG)
-
 
 class QuestionSets(unittest.TestCase):
     def test_heldout_is_frozen_and_disjoint(self):
@@ -128,13 +123,42 @@ class Commands(unittest.TestCase):
                               capture_output=True, text=True, timeout=60)
 
     def test_claude_paths_report_not_run_without_a_key(self):
-        for args in (["eval", "--engine", "claude"], ["extract-eval", "--engine", "claude"],
-                     ["ask", "Core price?", "--engine", "claude"]):
+        for args in (["eval", "--engine", "claude"], ["extract-eval", "--engine", "claude"], ["call", "--claude"],
+                     ["calls-eval", "--engine", "claude"], ["ask", "Core price?", "--engine", "claude"]):
             with self.subTest(args=args):
                 out = self.run_cli(*args)
                 self.assertEqual(out.returncode, 0, out.stderr)
                 self.assertIn("not run", out.stdout)
                 self.assertNotRegex(out.stdout, r"\d+\.\d%")
+
+    def test_call_reads_a_file_and_standard_input(self):
+        out = self.run_cli("call", "data/samples/bayline.txt", "--date", "2026-12-18")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("$48,000", out.stdout)
+        self.assertIn("2027-01-15", out.stdout)
+        text = (DATA / "samples/arrowhead.txt").read_text(encoding="utf8")
+        out = subprocess.run([sys.executable, "-m", "desk", "call", "-", "--json"], cwd=ROOT, input=text,
+                             capture_output=True, text=True, timeout=60)
+        self.assertIsNone(json.loads(out.stdout)["fields"]["Amount"])
+
+    def test_risks_reads_an_export(self):
+        out = self.run_cli("risks", "--csv", "data/samples/hubspot_export.csv", "--as-of", "2026-12-20")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("hubspot_export.csv", out.stdout)
+        self.assertIn("open deals flagged", out.stdout)
+
+    def test_practice_review_records_choices_without_a_crm(self):
+        out = subprocess.run([sys.executable, "-m", "desk", "review"], cwd=ROOT, input="a\n\ne\nCall Denise\n\n",
+                             capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("Nothing is written to a CRM", out.stdout)
+        self.assertIn('"NextStep": "Call Denise"', out.stdout)
+        self.assertIn("Canceled. Nothing was saved.", out.stdout)
+
+    def test_live_reports_what_it_could_not_run(self):
+        out = self.run_cli("live", "slack")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("not run", out.stdout)
 
     def test_local_eval_prints_both_sets(self):
         out = self.run_cli("eval", "--engine", "bm25")

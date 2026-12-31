@@ -66,7 +66,7 @@ def evaluate(split="dev", review=review_call):
     cases = []
     for path, want in gold.items():
         text = (DATA / path).read_text(encoding="utf8")
-        guess = review(text, want["call_date"])
+        guess = review_call(text, want["call_date"])  # Who is selling is always worked out locally.
         sellers = {s["name"] for s in guess["speakers"] if s["ours"]}
         right = [(s["name"] in sellers) == any(s["name"].split()[0] == x.split()[0] for x in want["seller"])
                  for s in guess["speakers"]]

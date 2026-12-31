@@ -1,0 +1,11 @@
+{
+  "server": "Deal Desk",
+  "tools": [
+    "review_call",
+    "list_deal_risks",
+    "get_opportunity",
+    "ask_playbook"
+  ],
+  "request": "{\"tool\": \"review_call\", \"transcript\": \"data/samples/bayline.txt\", \"call_date\": \"2026-12-18\"}",
+  "response": "{\n  \"call_date\": \"2026-12-18\",\n  \"updates\": [\n    {\"field\": \"Amount\", \"value\": \"48000\", \"said_by\": \"Frank Dufour\", \"quote\": \"Without them we agreed on $48,000 a year.\"},\n    {\"field\": \"CloseDate\", \"value\": \"2027-01-15\", \"said_by\": \"Frank Dufour\", \"quote\": \"If the attorney is quick, we can sign by January 15th.\"},\n    {\"field\": \"NextStep\", \"value\": \"Set up fifteen minutes with Denise on Tuesday.\", \"said_by\": \"Elena Ruiz\", \"quote\": \"I'll set up fifteen minutes with Denise on Tuesday.\"}\n  ],\n  \"heard\": [\n    {\"signal\": \"Metrics\", \"said_by\": \"Elena Ruiz\", \"quote\": \"Last pay period that was eleven hours of my time.\"},\n    {\"signal\": \"Economic buyer\", \"said_by\": \"Frank Dufour\", \"quote\": \"Then it goes to Denise, our CFO, for final approval.\"},\n    {\"signal\": \"Decision criteria\", \"said_by\": \"Frank Dufour\", \"quote\": \"And it needs to post to our accounting system without anybody touching a file.\"},\n    {\"signal\": \"Decision process\", \"said_by\": \"Frank Dufour\", \"quote\": \"Then it goes to Denise, our CFO, for final approval.\"},\n    {\"signal\": \"Paper process\", \"said_by\": \"Frank Dufour\", \"quote\": \"Our attorney reads anything with an auto-renewal in it, and she takes about a week.\"},\n    {\"signal\": \"Identified pain\", \"said_by\": \"Frank Dufour\", \"quote\": \"And when she misses one, the customer gets billed wrong.\"},\n    {\"signal\": \"Champion\", \"said_by\": \"Elena Ruiz\", \"quote\": \"I already walked her through the demo and she liked it.\"}\n  ],\n  \"ask_next\": [\n    {\"signal\": \"Competition\", \"question\": \"What else are you weighing, including doing nothing?\"}\n  ],\n  \"watch\": [\n    {\"said_by\": \"Frank Dufour\", \"quote\": \"That's the deal breaker for me.\"},\n    {\"said_by\": \"Frank Dufour\", \"quote\": \"I'm worried the holidays will slow her down.\"}\n  ]\n}"
+}

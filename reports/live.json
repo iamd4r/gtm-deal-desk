@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "id": "page",
+      "what": "Reading, approving and exporting a call in the browser",
+      "ok": false,
+      "how": "Not yet tested on the published page."
+    },
+    {
+      "id": "import",
+      "what": "Importing a CRM export",
+      "ok": false,
+      "how": "Not yet tested on the published page."
+    },
+    {
+      "id": "mcp",
+      "what": "The MCP server for AI assistants",
+      "ok": true,
+      "how": "The official MCP client started the server and read the sample call, 2026-12-31."
+    },
+    {
+      "id": "claude",
+      "what": "Claude as a second reader (optional)",
+      "ok": false,
+      "how": "Needs an API key. So far only tested against a stand-in for the API."
+    },
+    {
+      "id": "salesforce",
+      "what": "Writing an approved update to Salesforce (optional)",
+      "ok": false,
+      "how": "Needs a sandbox login. So far only tested against a stand-in for Salesforce."
+    },
+    {
+      "id": "slack",
+      "what": "Posting the pipeline digest to Slack (optional)",
+      "ok": false,
+      "how": "Needs a webhook. So far only tested against a stand-in for Slack."
+    }
+  ]
+}
