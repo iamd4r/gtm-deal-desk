@@ -61,7 +61,7 @@ test('opens on a call, with a thread from the words to every update', async t =>
 });
 
 test('the words, the updates and the approve button share one screen', async t => {
-  for (const [width, height] of [[1366, 768], [1440, 900], [1920, 1080]]) {
+  for (const [width, height] of [[1024, 768], [1366, 768], [1440, 900], [1920, 1080]]) {
     const { page, clean } = await open(t, { width, height });
     for (const id of ['#approve', '#markAmount', '[data-field=NextStep]']) {
       const box = await page.locator(id).boundingBox();

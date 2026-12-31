@@ -56,10 +56,10 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'tour-'));
     await point(x, y);
   };
 
-  for (let t = 0; t <= 2150; t += 70) { await motion(t); await shoot(0.07); }
+  for (let t = 0; t <= 1330; t += 50) { await motion(t); await shoot(0.06); }
   await motion(99999);
   await shoot(2.2);
-  await page.clock.runFor(3300);
+  await page.clock.runFor(2300);
   await click(page.locator('#approve'), () => page.locator('#approve').click());
   await shoot(1.9);
   await click(page.locator('#stage'), () => page.locator('#stage').selectOption('Negotiation'));

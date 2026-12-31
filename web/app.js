@@ -175,7 +175,7 @@ function callPage() {
       h('label', {}, 'Called ', h('input', { type: 'date', value: c.date || '', 'aria-label': 'Call date', onchange: e => redate(e.target.value) })),
       h('label', {}, 'Deal ', h('select', { 'aria-label': 'Deal', value: c.dealId || '', onchange: e => { c.dealId = e.target.value || null; c.done = null; render(); } },
         h('option', { value: '', text: 'Not linked' }), open.map(x => h('option', { value: x.id, text: x.account })))),
-      d && h('span', { text: 'Stage: ' + d.stage })),
+      d && h('span', { cls: 'stage', text: 'Stage: ' + d.stage })),
     h('div', { cls: 'board' + (c.fresh ? ' fresh' : ''), id: 'board' }, transcript(), panel(), h('svg', { id: 'threads', 'aria-hidden': 'true' })));
 }
 
@@ -786,7 +786,7 @@ function render() {
   for (const [s, top] of kept) if ($(s) && !S.call.fresh) $(s).scrollTop = top;
   $$('.top nav a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   document.title = (id === 'call' ? '' : NAMES[id] + ', ') + 'Deal Desk by Dar Leslie';
-  if (id === 'call') { if (S.call.fresh) openAtProof(); drawThreads(); setTimeout(() => { S.call.fresh = false; $('#board')?.classList.remove('fresh'); }, 3200); }
+  if (id === 'call') { if (S.call.fresh) openAtProof(); drawThreads(); setTimeout(() => { S.call.fresh = false; $('#board')?.classList.remove('fresh'); }, 2200); }
 }
 function go(id) {
   if (location.hash === '#' + id) render(); else { history.pushState(null, '', '#' + id); render(); }
