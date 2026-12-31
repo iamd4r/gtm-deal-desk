@@ -12,7 +12,7 @@ jobs:
     env:
       DEAL_DESK_URL: https://iamd4r.github.io/gtm-deal-desk/
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
           persist-credentials: false
