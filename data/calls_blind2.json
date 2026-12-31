@@ -1,0 +1,1337 @@
+{
+ "note": "Second blind set, by Zime (MIT). Labelled by the builder after the engine was frozen again and before it ran on them. Dated 8 September 2026 like the first set.",
+ "guide": "docs/labelling-guide.md",
+ "calls": {
+  "external/blind2/y01.txt": {
+   "seller": [
+    "Robin"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    13,
+    14
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y02.txt": {
+   "seller": [
+    "Jordan"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      4,
+      6
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      2,
+      4,
+      10
+     ],
+     "maybe": [
+      6,
+      8
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y03.txt": {
+   "seller": [
+    "Jamie"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    11
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2,
+      4
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      10
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      2,
+      4
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y04.txt": {
+   "seller": [
+    "Jordan"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    4,
+    7,
+    10
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      2
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      7
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      4,
+      7
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      2
+     ],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [
+      4,
+      7
+     ],
+     "maybe": [
+      6,
+      9
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y05.txt": {
+   "seller": [
+    "Dana"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    15
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [
+      4,
+      10
+     ],
+     "maybe": [
+      2,
+      6
+     ]
+    },
+    "decision_criteria": {
+     "yes": [
+      8
+     ],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      8,
+      10
+     ],
+     "maybe": [
+      4,
+      6
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": [
+      6
+     ]
+    },
+    "pain": {
+     "yes": [
+      2,
+      14
+     ],
+     "maybe": [
+      8
+     ]
+    },
+    "champion": {
+     "yes": [
+      14
+     ],
+     "maybe": [
+      4,
+      6
+     ]
+    },
+    "competition": {
+     "yes": [
+      8,
+      12
+     ],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y06.txt": {
+   "seller": [
+    "Nadia"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    3,
+    4,
+    11,
+    12,
+    13
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [
+      10
+     ],
+     "maybe": [
+      2
+     ]
+    },
+    "decision_criteria": {
+     "yes": [
+      2
+     ],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      10
+     ],
+     "maybe": [
+      2
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      12
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      12
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y07.txt": {
+   "seller": [
+    "Morgan"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    9,
+    11,
+    13
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [
+      2
+     ],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [
+      8
+     ],
+     "maybe": [
+      6,
+      12
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      2
+     ],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [
+      2
+     ],
+     "maybe": [
+      8
+     ]
+    },
+    "pain": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      6
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y08.txt": {
+   "seller": [
+    "Casey"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    11,
+    12,
+    13
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      6
+     ]
+    },
+    "economic_buyer": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      6
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": [
+      8
+     ]
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      8
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      4,
+      12
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": [
+      6,
+      10
+     ]
+    }
+   }
+  },
+  "external/blind2/y09.txt": {
+   "seller": [
+    "REP"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": [
+      8,
+      11
+     ]
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      2
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y10.txt": {
+   "seller": [
+    "Jordan"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [],
+   "signals": {
+    "metrics": {
+     "yes": [
+      6
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_criteria": {
+     "yes": [
+      14,
+      16
+     ],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      4,
+      6,
+      8,
+      10
+     ],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": [
+      8
+     ]
+    }
+   }
+  },
+  "external/blind2/y11.txt": {
+   "seller": [
+    "Sam"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    9
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [
+      6
+     ],
+     "maybe": [
+      4
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": [
+      8
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      6
+     ],
+     "maybe": [
+      8
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      2
+     ],
+     "maybe": [
+      8
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      6
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y12.txt": {
+   "seller": [
+    "Sam"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    17
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2,
+      6
+     ],
+     "maybe": [
+      8,
+      16
+     ]
+    },
+    "economic_buyer": {
+     "yes": [
+      10
+     ],
+     "maybe": [
+      12
+     ]
+    },
+    "decision_criteria": {
+     "yes": [
+      8
+     ],
+     "maybe": [
+      12,
+      14
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      10
+     ],
+     "maybe": [
+      12
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      2,
+      4,
+      6
+     ],
+     "maybe": [
+      16
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [
+      14
+     ],
+     "maybe": [
+      4
+     ]
+    }
+   }
+  },
+  "external/blind2/y13.txt": {
+   "seller": [
+    "Kim"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    9,
+    13
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2
+     ],
+     "maybe": [
+      4,
+      10
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_criteria": {
+     "yes": [
+      12
+     ],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      8
+     ],
+     "maybe": [
+      4
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y14.txt": {
+   "seller": [
+    "Sam"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      2,
+      6
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [
+      2
+     ],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      6
+     ],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [
+      6
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "competition": {
+     "yes": [
+      2
+     ],
+     "maybe": [
+      6
+     ]
+    }
+   }
+  },
+  "external/blind2/y15.txt": {
+   "seller": [
+    "Alex"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    7,
+    12,
+    14
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      2,
+      10
+     ]
+    },
+    "economic_buyer": {
+     "yes": [
+      6
+     ],
+     "maybe": [
+      9,
+      12
+     ]
+    },
+    "decision_criteria": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      13
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      10
+     ],
+     "maybe": [
+      12,
+      13
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      2,
+      4
+     ],
+     "maybe": [
+      13
+     ]
+    },
+    "champion": {
+     "yes": [
+      12
+     ],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": [
+      2,
+      13
+     ]
+    }
+   }
+  },
+  "external/blind2/y16.txt": {
+   "seller": [
+    "Jordan"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    7,
+    10
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      2
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      7
+     ],
+     "maybe": [
+      2
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      2,
+      7
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      4,
+      6
+     ]
+    },
+    "champion": {
+     "yes": [
+      2,
+      7
+     ],
+     "maybe": [
+      4,
+      6
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y17.txt": {
+   "seller": [
+    "Jordan"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    13
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": [
+      4,
+      8
+     ]
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      2,
+      8,
+      12
+     ],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      4,
+      6
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y18.txt": {
+   "seller": [
+    "Jamie"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    12
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_criteria": {
+     "yes": [
+      9
+     ],
+     "maybe": [
+      4
+     ]
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      12
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      2,
+      9,
+      10
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y19.txt": {
+   "seller": [
+    "Alex"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": "2026-09-30",
+   "NextStep": [
+    7,
+    8,
+    9,
+    13
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      2,
+      4,
+      10,
+      12
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      2,
+      6
+     ],
+     "maybe": [
+      4,
+      8,
+      12
+     ]
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      6,
+      10
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    }
+   }
+  },
+  "external/blind2/y20.txt": {
+   "seller": [
+    "Noor"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    4,
+    8
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      2,
+      4
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      2
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      8
+     ]
+    },
+    "pain": {
+     "yes": [],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [
+      2,
+      4
+     ],
+     "maybe": [
+      5,
+      7,
+      8
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/blind2/y21.txt": {
+   "seller": [
+    "Jamie"
+   ],
+   "call_date": "2026-09-08",
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    14,
+    15
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      8
+     ]
+    },
+    "economic_buyer": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      6
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": [
+      8,
+      10
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      8,
+      14
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      4,
+      14
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      2,
+      16
+     ],
+     "maybe": [
+      10
+     ]
+    },
+    "champion": {
+     "yes": [
+      14
+     ],
+     "maybe": [
+      4,
+      10
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": [
+      12
+     ]
+    }
+   }
+  }
+ }
+}
