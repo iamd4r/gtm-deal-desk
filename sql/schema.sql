@@ -6,7 +6,9 @@ CREATE TABLE deals (
     close_date TEXT NOT NULL,
     next_step TEXT NOT NULL,
     last_activity TEXT,
-    owner TEXT NOT NULL
+    owner TEXT NOT NULL,
+    contact_count INTEGER,  -- Filled only by an imported file. The sample uses the contacts table.
+    has_buyer INTEGER
 );
 CREATE TABLE contacts (
     deal_id TEXT NOT NULL REFERENCES deals(id),

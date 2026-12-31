@@ -20,6 +20,7 @@ __pycache__/
 *.csv
 !data/questions.csv
 !data/questions_heldout.csv
+!data/samples/*.csv
 *transcript*
 !data/sample_call.txt
 !data/uncertain_call.txt

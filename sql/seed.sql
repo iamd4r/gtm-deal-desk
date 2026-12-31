@@ -1,5 +1,5 @@
 -- Synthetic continuation of the Gulf Coast portfolio. Dates are ISO 8601.
-INSERT INTO deals VALUES
+INSERT INTO deals (id, account, amount, stage, close_date, next_step, last_activity, owner) VALUES
 ('D-101','Bayline Marine Fabrication',42000,'Discovery','2027-01-30','Confirm the business case','2026-12-20','Dar'),
 ('D-102','Fowl River Seafood',26500,'Proposal','2027-01-09','Book controller review','2026-11-24','Dar'),
 ('D-103','Magnolia Coast Senior Living',36800,'Validation','2027-02-05','Review migration steps','2026-12-18','Ivy'),
