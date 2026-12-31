@@ -1,0 +1,137 @@
+{
+  "source": "https://github.com/zime-ai/zime-gtm-skills",
+  "licence": "MIT, copyright (c) 2026 Zime",
+  "commit": "7a8a9ba72d15392bd167f58e41a83cba55edbaff",
+  "pool": 75,
+  "rule": "sorted by SHA-256 of path; first 8 dev, next 24 blind",
+  "calls": {
+    "dev/d01.txt": {
+      "path": "evals/illustrative/transcripts/deal-highlights-demo.txt",
+      "sha256": "820dafb81e16fae339602ce9e9c6825431dd6e03c36b41fe14dc89a39bf339ba"
+    },
+    "dev/d02.txt": {
+      "path": "skills/competitive-positioning/assets/sample-transcript.txt",
+      "sha256": "bdaaf299136d1c6afa4e44d9d5d55d131b88650561b491b588166a6ce9d6599b"
+    },
+    "dev/d03.txt": {
+      "path": "evals/illustrative/transcripts/onboarding-journey-demo.txt",
+      "sha256": "c1569e40dca10d077a5fdf0ef228458832574e7236484a5a8bd8bf3b0c079b9b"
+    },
+    "dev/d04.txt": {
+      "path": "skills/call-prep/assets/sample-transcript.txt",
+      "sha256": "7e8048da957328537e61805a9074c78502f2722b7e50bb691c55a50b51b0bd47"
+    },
+    "dev/d05.txt": {
+      "path": "skills/poc-success/assets/sample-transcript.txt",
+      "sha256": "cb9beff695aac2e5b65da604579c97103fc98bee92889397ceba435b8d53aab5"
+    },
+    "dev/d06.txt": {
+      "path": "evals/illustrative/transcripts/next-step-commitment-demo.txt",
+      "sha256": "040d28bffc2054ab677723bbc7b07502a25edd5ad8f85b31aebcf6fa65f55266"
+    },
+    "dev/d07.txt": {
+      "path": "evals/illustrative/transcripts/first-call-rampup-demo.txt",
+      "sha256": "b87b749055789578000f53cae8b8e35774ce2d4fa9c46116473ab5e0de4d0502"
+    },
+    "dev/d08.txt": {
+      "path": "evals/illustrative/transcripts/customer-success-demo.txt",
+      "sha256": "689fc65dac4dcc6ada6fdc3915827571e9dbc3283d8968effb646ba2c5480280"
+    },
+    "blind/z01.txt": {
+      "path": "skills/loss-review/assets/sample-transcript.txt",
+      "sha256": "b283cedcdaaf79292c4c0a8b6e310051790864023e1b75b40efcb49102b4896f"
+    },
+    "blind/z02.txt": {
+      "path": "evals/illustrative/transcripts/follow-up-email-drafter-demo.txt",
+      "sha256": "0ec6565c7bafe57ef70aa1758a7837c8ba09fcdfb5e911e30c717556dc3d3c4f"
+    },
+    "blind/z03.txt": {
+      "path": "skills/onboarding-journey/assets/sample-transcript.txt",
+      "sha256": "4061c96769f891f49f60fa77d36de99a6501198b2f5bc36c7d66c145cda08cf2"
+    },
+    "blind/z04.txt": {
+      "path": "skills/champion-tracker/assets/sample-call-no-champion.txt",
+      "sha256": "b4be473773e2f9bb0a04884ed84045b0c5b2aa9e26c21d1650905a1d948ada98"
+    },
+    "blind/z05.txt": {
+      "path": "skills/win-loss-brief/assets/sample-transcript.txt",
+      "sha256": "b4aa6f8dc7f13e1df9580036f6b16173dadfe4d789fb6bfd11c6b1fc22f094c4"
+    },
+    "blind/z06.txt": {
+      "path": "evals/illustrative/transcripts/champion-tracker-demo-call-1.txt",
+      "sha256": "6e91571a0784443993b9e2936f32cd12efcae89de631adbdbd69ace26219231a"
+    },
+    "blind/z07.txt": {
+      "path": "skills/pain-finder/assets/sample-transcript.txt",
+      "sha256": "c91d4cc651fa99ff71d341947ea737e507c5b1b6fbfbd9fd305490d7f1eaac5e"
+    },
+    "blind/z08.txt": {
+      "path": "skills/bant/assets/sample-transcript.txt",
+      "sha256": "e6f80fd133099783af7475a0c20db966bdaf628b87ede7637586776cb3d1f69e"
+    },
+    "blind/z09.txt": {
+      "path": "evals/illustrative/transcripts/faint-demo.txt",
+      "sha256": "c91bb8c6ead7aa8d171aca43b358d4951c677fa5a0e56478cd90fc9ad9215c26"
+    },
+    "blind/z10.txt": {
+      "path": "skills/faint/assets/sample-transcript.txt",
+      "sha256": "257f5f55438e6e5069349110c23459c24f1dcbcb14be95787590d3f189f38e42"
+    },
+    "blind/z11.txt": {
+      "path": "skills/persona-based-discovery/assets/sample-transcript.txt",
+      "sha256": "43352f6605e8802f390a933db8c669e8804404aa6feea1acfeda9e4bf7721c4e"
+    },
+    "blind/z12.txt": {
+      "path": "evals/illustrative/transcripts/sell-the-dream-demo.txt",
+      "sha256": "8cb3f28040f2a8f78904ec57fd9cdb522801f117e84f9ed13f9d1ae3873e1c90"
+    },
+    "blind/z13.txt": {
+      "path": "evals/illustrative/transcripts/meddicc-demo.txt",
+      "sha256": "70651e9ee62833a92fd5ad4bfd73e446433919dfdc30a51cbfec6bf0dddd0320"
+    },
+    "blind/z14.txt": {
+      "path": "skills/meeting-to-qualify/assets/sample-transcript.txt",
+      "sha256": "b41e4d354fa3c3c69aa5fb0dce832e4b4cee23f545211d2c5f24841f1ea849c8"
+    },
+    "blind/z15.txt": {
+      "path": "evals/illustrative/transcripts/qualify-to-poc-demo.txt",
+      "sha256": "fa6de9819694b42d0023b6aa0215bad5ad9607d50f95a90d036f3469df6802ac"
+    },
+    "blind/z16.txt": {
+      "path": "skills/improve-demo/assets/sample-transcript.txt",
+      "sha256": "c0b3a289a509f24668e983937205e0a0b65c9ae6da7ea03a64aece67fefa0133"
+    },
+    "blind/z17.txt": {
+      "path": "skills/executive-briefing/assets/sample-transcript.txt",
+      "sha256": "f57d7371b6db28a499ec7fcf39e89469d9012501c72ce4b2854a9689acc702df"
+    },
+    "blind/z18.txt": {
+      "path": "skills/multi-threading/assets/sample-transcript.txt",
+      "sha256": "58e60d555f349a486851ae1be2de0133b5e0299eb361e557d3eaf36a92fe8cbf"
+    },
+    "blind/z19.txt": {
+      "path": "evals/illustrative/transcripts/improve-demo-demo.txt",
+      "sha256": "4f71066602dc47a0fb1158d2d75adcf09e7cc332b0ff2d32fc872386d159e3be"
+    },
+    "blind/z20.txt": {
+      "path": "skills/churn-prevention/assets/sample-transcript.txt",
+      "sha256": "d31411902de78d409007d49e4c195c915337bbac9537ba7743a7e81377e457a3"
+    },
+    "blind/z21.txt": {
+      "path": "skills/follow-up-email-drafter/assets/sample-transcript.txt",
+      "sha256": "9c2b363fa441d526cc23c078406b54360df1f45139446b6a159c38fa72d7b3d1"
+    },
+    "blind/z22.txt": {
+      "path": "skills/deep-discovery/assets/sample-transcript.txt",
+      "sha256": "c84eefbda758651438b60c460fc9f66f3a6ac13da11f91b30c12b611307b389d"
+    },
+    "blind/z23.txt": {
+      "path": "skills/upsell-expansion/assets/sample-transcript.txt",
+      "sha256": "6be20e05c51a700a5dcc8fc6b18d8d374a1bd783a9b2a59efc8781a633c7e9f6"
+    },
+    "blind/z24.txt": {
+      "path": "skills/sql-to-qualify/assets/sample-transcript.txt",
+      "sha256": "d8a861bacde1e5833f370be4dbc00759a34c199b7304a9f6694f6cec06051fd0"
+    }
+  }
+}
