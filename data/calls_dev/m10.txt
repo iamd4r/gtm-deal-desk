@@ -1,0 +1,14 @@
+Paul: I'll be blunt, I don't see why we'd pay for this when Salesforce says Einstein does the same thing.
+Jordan: Fair question. Fatima, what happened when you tried Einstein in the fall?
+Fatima: The forecast was off by 22 percent two quarters in a row. Paul had to re-forecast with the board both times.
+Paul: That part was painful, I'll give you that.
+Jordan: If we got that under five percent, what's it worth to you?
+Paul: One bad quarter cost us about four hundred thousand in hiring we had to undo.
+Jordan: What would you need to see from us?
+Paul: Show me it works on our own data. Run last year's pipeline and tell me what you would have called.
+Fatima: I can export that, it's about 9,000 opportunities.
+Jordan: If the backtest is good, what's the path to a decision?
+Paul: I make the call on tools under a hundred K. Over that it's the CFO.
+Jordan: We'd be at 72.
+Paul: Then it's me. But I'm not talking price till I see the backtest.
+Fatima: I'll get you the export by end of day Friday.

@@ -1,0 +1,14 @@
+[00:00:05] Leo Park: I've got Dana on, she's our solutions engineer. Marta, you had security questions.
+[00:00:12] Marta Silva: Yes. Do you have a SOC 2 Type 2, and can we get the report before we go further?
+[00:00:20] Dana Wills: We do, the period ended in September. I can share it under NDA.
+[00:00:27] Marta Silva: Send me the NDA today and I'll have it signed by tomorrow.
+[00:00:33] Chris Yoon: My question is garnishments. We process 340 of them a month and our current provider gets about ten wrong.
+[00:00:42] Dana Wills: Ten a month? What does that cost you?
+[00:00:46] Chris Yoon: Each one is a couple hours to fix plus whatever the state charges us. One was a $1,200 penalty.
+[00:00:57] Leo Park: What else has to be true for you to recommend us?
+[00:01:02] Marta Silva: Okta has to work on day one. And I want logs I can pull into Splunk.
+[00:01:10] Leo Park: Both are supported. Once security is done, who decides?
+[00:01:15] Marta Silva: I give a yes or no on security. Then it's Chris and our VP of Finance, Don Abbott.
+[00:01:23] Chris Yoon: Don's the one with the checkbook.
+[00:01:26] Leo Park: Could we get Don on the next call?
+[00:01:29] Chris Yoon: I'll ask. He's usually free Wednesday afternoons.

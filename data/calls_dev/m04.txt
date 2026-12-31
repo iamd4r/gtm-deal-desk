@@ -1,0 +1,12 @@
+Sofia Marin (Northbeam): I saw the redlines came back. Should we go through them?
+Grace Liu (Calder Freight): Yes. We can't accept the auto-renewal language, and liability needs to go to two times fees.
+Sofia Marin (Northbeam): Liability I can take to legal. What about the auto-renewal?
+Grace Liu (Calder Freight): Sixty days' written notice instead of ninety and we're fine.
+Daniel Cho (Calder Freight): While you two do that, my concern is timing. Our Snowflake contract ends March 31 and I'm not paying for both.
+Sofia Marin (Northbeam): Then we'd want signatures before the end of the month. Does March 24th work?
+Grace Liu (Calder Freight): March 24th works, as long as I have clean paper by the 17th.
+Sofia Marin (Northbeam): And the commercials are settled at $142,000 for year one?
+Grace Liu (Calder Freight): Confirmed. 142 for year one, 156 for year two.
+Daniel Cho (Calder Freight): I've told my CTO this is the one we're going with, so let's not slip.
+Sofia Marin (Northbeam): I'll turn the redlines by Friday.
+Grace Liu (Calder Freight): Great. Please send a Word version, not a PDF.
