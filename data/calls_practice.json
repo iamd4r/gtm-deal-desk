@@ -1,0 +1,1357 @@
+{
+ "note": "Practice calls by Zime (MIT), read while tuning. First-contact scores are recorded in docs/evaluation.md.",
+ "guide": "docs/labelling-guide.md",
+ "calls": {
+  "external/practice/p01.txt": {
+   "seller": [
+    "Sam"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    14
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      2
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      14
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      2,
+      4
+     ],
+     "maybe": [
+      6
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p02.txt": {
+   "seller": [
+    "Carlos"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    11,
+    12
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2
+     ],
+     "maybe": [
+      8
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [
+      10
+     ],
+     "maybe": [
+      2
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      12
+     ],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": [
+      6
+     ]
+    },
+    "pain": {
+     "yes": [
+      10
+     ],
+     "maybe": [
+      8
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p03.txt": {
+   "seller": [
+    "Jamie"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    5,
+    11
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "economic_buyer": {
+     "yes": [
+      8
+     ],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": [
+      4,
+      6
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      8,
+      10
+     ],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [
+      2,
+      4,
+      6
+     ],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p04.txt": {
+   "seller": [
+    "Alex"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    1,
+    3,
+    5
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p05.txt": {
+   "seller": [
+    "Alex"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    13,
+    15
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [
+      12
+     ],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      12
+     ],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      6
+     ],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": [
+      6
+     ]
+    }
+   }
+  },
+  "external/practice/p06.txt": {
+   "seller": [
+    "Devon"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    6,
+    15,
+    16
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      12
+     ]
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      6
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      2
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": [
+      2
+     ]
+    }
+   }
+  },
+  "external/practice/p07.txt": {
+   "seller": [
+    "Dana"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    4,
+    5,
+    6,
+    8,
+    13,
+    14,
+    15,
+    17
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      2,
+      8
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      2,
+      14
+     ],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [
+      2,
+      4,
+      14
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      2,
+      6,
+      8,
+      10,
+      14
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p08.txt": {
+   "seller": [
+    "Nadia"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    17
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [
+      4,
+      6
+     ],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": [
+      2,
+      8
+     ]
+    },
+    "decision_process": {
+     "yes": [
+      6
+     ],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [
+      10
+     ],
+     "maybe": [
+      6
+     ]
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      2
+     ]
+    },
+    "champion": {
+     "yes": [
+      12
+     ],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": [
+      16
+     ]
+    }
+   }
+  },
+  "external/practice/p09.txt": {
+   "seller": [
+    "Morgan"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    6,
+    12,
+    13
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [
+      12
+     ],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      12
+     ],
+     "maybe": [
+      4,
+      10
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      4,
+      6,
+      10,
+      12
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p10.txt": {
+   "seller": [
+    "Sam"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    11,
+    12
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [
+      4,
+      8
+     ],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      4,
+      8
+     ],
+     "maybe": [
+      6,
+      10
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      6,
+      8
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p11.txt": {
+   "seller": [
+    "Jordan"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    5,
+    11,
+    13
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      6,
+      10
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [
+      2,
+      12
+     ],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      4,
+      8
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      2,
+      4,
+      6,
+      10
+     ],
+     "maybe": [
+      8
+     ]
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p12.txt": {
+   "seller": [
+    "Robin"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    7
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2
+     ],
+     "maybe": [
+      4
+     ]
+    },
+    "economic_buyer": {
+     "yes": [
+      10
+     ],
+     "maybe": [
+      12
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      12
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      6
+     ],
+     "maybe": [
+      2
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      8
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p13.txt": {
+   "seller": [
+    "Casey"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    9,
+    18
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2,
+      6
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      13
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": [
+      2,
+      6,
+      8
+     ]
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      13,
+      15
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      15
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      10,
+      13
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p14.txt": {
+   "seller": [
+    "Robin"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    14
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2,
+      10
+     ],
+     "maybe": [
+      6,
+      8
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": [
+      2
+     ]
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      10,
+      12
+     ],
+     "maybe": [
+      6,
+      14
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p15.txt": {
+   "seller": [
+    "Taylor"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    12,
+    13
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [
+      2,
+      8
+     ],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": [
+      12
+     ]
+    },
+    "pain": {
+     "yes": [
+      2
+     ],
+     "maybe": [
+      6,
+      10
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p16.txt": {
+   "seller": [
+    "Sam"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    11,
+    12,
+    13
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [
+      12
+     ],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      12
+     ],
+     "maybe": []
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      6
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p17.txt": {
+   "seller": [
+    "Jordan"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    11
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      8
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      8
+     ],
+     "maybe": [
+      4,
+      6
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      4,
+      6
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": []
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p18.txt": {
+   "seller": [
+    "Jordan"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    7,
+    13,
+    15
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      6
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [
+      6,
+      8
+     ],
+     "maybe": [
+      14
+     ]
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      4
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      8
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      14
+     ]
+    },
+    "competition": {
+     "yes": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      14
+     ],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p19.txt": {
+   "seller": [
+    "Jess",
+    "Sam"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    8,
+    13,
+    14
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      10
+     ],
+     "maybe": [
+      4
+     ]
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      8
+     ]
+    },
+    "decision_criteria": {
+     "yes": [
+      4,
+      6,
+      10
+     ],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      8
+     ],
+     "maybe": [
+      10
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      4
+     ],
+     "maybe": [
+      2,
+      6
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      8
+     ]
+    },
+    "competition": {
+     "yes": [],
+     "maybe": [
+      2
+     ]
+    }
+   }
+  },
+  "external/practice/p20.txt": {
+   "seller": [
+    "Sam"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    13,
+    17
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [],
+     "maybe": [
+      6,
+      12
+     ]
+    },
+    "economic_buyer": {
+     "yes": [
+      8
+     ],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [
+      12
+     ],
+     "maybe": [
+      6,
+      8,
+      14
+     ]
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      14
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [],
+     "maybe": [
+      6
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [
+      10,
+      12
+     ],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p21.txt": {
+   "seller": [
+    "Josh"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    15
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2,
+      4
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [],
+     "maybe": [
+      10
+     ]
+    },
+    "decision_criteria": {
+     "yes": [],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [],
+     "maybe": [
+      10,
+      14
+     ]
+    },
+    "paper_process": {
+     "yes": [],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      2,
+      6,
+      8,
+      10
+     ],
+     "maybe": [
+      4
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": []
+    },
+    "competition": {
+     "yes": [],
+     "maybe": []
+    }
+   }
+  },
+  "external/practice/p22.txt": {
+   "seller": [
+    "Talia"
+   ],
+   "call_date": null,
+   "Amount": null,
+   "CloseDate": null,
+   "NextStep": [
+    11,
+    12,
+    15
+   ],
+   "signals": {
+    "metrics": {
+     "yes": [
+      2
+     ],
+     "maybe": []
+    },
+    "economic_buyer": {
+     "yes": [
+      4,
+      8
+     ],
+     "maybe": []
+    },
+    "decision_criteria": {
+     "yes": [
+      6
+     ],
+     "maybe": []
+    },
+    "decision_process": {
+     "yes": [
+      8
+     ],
+     "maybe": [
+      4
+     ]
+    },
+    "paper_process": {
+     "yes": [
+      10
+     ],
+     "maybe": []
+    },
+    "pain": {
+     "yes": [
+      2
+     ],
+     "maybe": [
+      6
+     ]
+    },
+    "champion": {
+     "yes": [],
+     "maybe": [
+      2,
+      8
+     ]
+    },
+    "competition": {
+     "yes": [
+      14
+     ],
+     "maybe": []
+    }
+   }
+  }
+ }
+}

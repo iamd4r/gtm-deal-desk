@@ -1,0 +1,203 @@
+P Our lawyers will want to redline the agreement.
+P Procurement needs a W-9 and three quotes on file.
+P Send me the security questionnaire and I'll get it to our infosec team.
+P Legal usually takes about ten days to turn a contract around.
+P We can't sign without a data processing agreement.
+P It has to be on our paper, not yours.
+P You'll need to be set up in our vendor portal.
+P The contract is with our general counsel right now.
+P We need net 60 terms.
+P They flagged the indemnity clause.
+P There's a vendor risk assessment before anyone signs.
+P Our counsel reviews every agreement, and it's slow.
+P Can you send the MSA in Word so we can mark it up?
+P We'll need a certificate of insurance before you come on site.
+P Purchasing will issue a PO once the order form is signed.
+P The security review closed last week.
+P We're waiting on your SOC 2 report.
+P I have to route it for signature, there are two signers.
+P Our outside attorney wants the auto-renewal taken out.
+P The state makes us post contracts for thirty days.
+P Compliance has to look at anything that stores patient data.
+P She said the redlines should be back by Friday.
+P We need a BAA in place first.
+P Q: What does legal need from us? >> The master agreement and your standard privacy terms.
+P Q: What does the paperwork look like? >> Order form, then procurement does the rest.
+P Q: How long does the security review take? >> Two weeks if you answer everything the first time.
+P Q: Anything in the contract we should talk about? >> The termination language is too one-sided.
+P Payment has to be quarterly, our AP system won't do annual.
+P We do vendor onboarding through Coupa.
+P The liability cap is the only open point.
+P I'll sign as soon as the final version is in DocuSign.
+P We never sign a multi-year deal without an opt-out.
+P Legal is going to look at it, I just don't know how long they take.
+P It needs a purchase requisition number on the invoice.
+P The only thing still open is the infosec review.
+P Our procurement lead has the draft.
+P They'll want your penetration test results.
+P We need the statement of work to list every location.
+P The terms are fine, we just need the signature page.
+P Contracts sit with Anita, and she's out until Monday.
+P We have a standard addendum every vendor signs.
+P Somebody in purchasing has to countersign.
+I We're drowning in manual work.
+I Nobody trusts the numbers in the system.
+I Every site does it differently and it's chaos.
+I I find out about problems after the customer does.
+I Our current tool goes down at the worst times.
+I Half the time the data is wrong.
+I We're stretched, and I can't hire anyone.
+I People are quitting because the schedule changes at the last minute.
+I We keep losing the paper tickets.
+I It's all in spreadsheets and email.
+I The two systems don't talk to each other.
+I By the time we get the report, it's useless.
+I We got burned by a vendor two years ago.
+I I'm spending my weekends fixing payroll.
+I Our customers complain about it constantly.
+I We failed the last audit.
+I There's no visibility into what the field crews are doing.
+I It's a mess, honestly.
+I The process breaks every time someone goes on vacation.
+I We can't tell which location is losing money.
+I They have to type the same thing into three different places.
+I It takes forever to get a simple answer.
+I We're always a day behind.
+I Managers text each other to fill shifts and then nobody updates the board.
+I Things slip through the cracks.
+I We had a compliance scare last year and I don't want another one.
+I Onboarding a new hire is painful.
+I The team is underwater.
+I Our biggest customer just added a penalty for late deliveries.
+I The old system crashes if you pull a big file.
+I We're growing and the way we do this won't hold up.
+I I don't sleep well the week before close.
+I Someone has to call every customer by hand.
+I There's a lot of finger-pointing when something goes wrong.
+I We've been patching this together for years.
+I Dispatch doesn't know what sales promised.
+I We had two people double-booked yesterday.
+I It's embarrassing when a client catches our mistake.
+I Leads just sit there and go cold.
+I The staff hate it.
+I Usage is dropping and we haven't figured out why.
+I It's slow, and it times out on anything over a thousand rows.
+I We've outgrown what we have.
+I Nobody owns it, so nothing gets fixed.
+I There's always something missing from the file.
+I I'm worried we'll miss the filing deadline again.
+I New people never get trained properly.
+I We rely on one person who knows how it all works.
+I It's the same fire drill every month.
+I The export doesn't match what corporate wants.
+I We only find the mistakes at month-end.
+I Our reviews have been getting worse because of the wait times.
+I The front desk is on the phone all morning with angry patients.
+I Q: What's the biggest challenge right now? >> Getting accurate hours from the field.
+I Q: What's driving this? >> We can't keep up with the volume.
+I Q: How does scheduling work today? >> A shared spreadsheet that three managers edit at once.
+I Q: What happens when a shipment is late? >> Everyone scrambles and somebody calls the customer.
+I Q: What's not working? >> The search is so slow people gave up on it.
+I Q: Why look at this now? >> We almost lost our license in the spring.
+I Q: Is that still the main problem? >> Yeah, still the big one.
+I Q: What's the current setup? >> It's an old on-prem system with a nightly export.
+I We had a mis-pick last week because somebody used yesterday's list.
+I My supervisors are doing data entry instead of supervising.
+I I've had it with chasing people for approvals.
+I If that person leaves, we're in trouble.
+I We're flying blind until the end of the month.
+I It's hard to get a straight answer out of the system.
+I The wrong people keep getting the alerts.
+I We've had claims backlog forever.
+I Parts sit on the dock because the paperwork isn't ready.
+I Our accountant keeps sending things back.
+I I get pulled into those arguments a lot.
+I The last implementation dragged on for months.
+C I've already talked to my VP about you and she's on board.
+C I'll get this in front of the leadership team on Thursday.
+C Let me set up a call with our CFO, I want him to hear this.
+C I'm going to push for this in the budget meeting.
+C I've been telling everyone here we need to do this.
+C I'll make the case internally, just give me the numbers.
+C Honestly, you're my first choice.
+C I showed the demo to my whole team yesterday.
+C I'll fight for it.
+C Dana's been talking you up to anyone who will listen.
+C I want to be the one who brings this in.
+C I'm happy to introduce you to our head of IT.
+C I'll present it to the board myself.
+C I sent your deck to our president last night.
+C I told them we'd be crazy not to do this.
+C You've got my vote, now I need to get the others.
+C I'll walk her through it before the meeting.
+C Let me warm up procurement so you're not starting cold.
+C I'd recommend you, and they usually take my recommendation.
+C Our plant manager loves this and he's pushing it upstairs.
+C I'll be your reference if this goes well.
+C I'll loop in our finance lead and get you both on a call.
+C Between us, the other vendor is cheaper but I'm steering them to you.
+C I got you on the agenda for the ops meeting.
+C I've already cleared it with my boss.
+C I'll make sure he reads it before Monday.
+C She's thrilled with it and keeps asking me for updates.
+C I took your numbers to our leadership and it landed.
+C I'm all in on this, I just need help selling it.
+C I'll get the other directors comfortable.
+C Q: Can you help us get to the CFO? >> Yes, I'll set that up this week.
+C Q: Can you help us get to the CFO? >> I had coffee with her yesterday and she wants to meet you.
+C Q: Anything I can send to help you make the case? >> A one-pager, and I'll take it to them.
+C Q: How is the team feeling? >> They're excited, two of them asked me when we start.
+C I'll handle finance, you handle legal.
+C I've been pushing for a change like this for two years.
+C I already moved some budget around to make room for it.
+C I'll tell them we need an answer by Friday.
+C My whole team is behind this.
+C I'll go to bat for you on that one.
+X We're also talking to two other companies.
+X We have a demo with another provider next week.
+X We've been on the same vendor for nine years.
+X Our contract with them runs through August.
+X They came in cheaper than you.
+X We looked at building it ourselves.
+X Honestly, we might just stay with what we have.
+X The other guys offered three months free.
+X Our IT team prefers the Microsoft option.
+X We use an outside bureau for that today.
+X Somebody recommended BrightPath to us.
+X They told us they could be live in two weeks.
+X We trialed TrueNorth last year.
+X Procurement wants at least three bids.
+X What makes you different from Vertex?
+X We already have a tool that does some of this.
+X Your competitor includes training for free.
+X I've used Meridian at my last company.
+X We're comparing you against our current provider.
+X They have a mobile app and you don't.
+X It's down to you and one other vendor.
+X We could just hire another person.
+X Our current system's renewal is coming up in the fall.
+X Their price was lower, but the setup takes longer.
+X We're under contract with them for another year.
+X We've been looking at SwiftLedger too.
+X One of my peers uses Oakline and likes it.
+X The team already knows the old tool, so switching has to be worth it.
+X We're evaluating Harbor as well.
+X They quoted us forty thousand for the same thing.
+X Doing nothing is always an option.
+X Q: Who else are you looking at? >> Just Summit and maybe Pinecrest.
+X Q: What are you using today? >> We're on Paychex for payroll and a homegrown scheduler.
+X Q: What are you using today? >> An old Access database somebody built.
+X Q: Is there anyone else in the mix? >> We saw Clearview last month.
+X Q: Are there other vendors involved? >> Really just you at this point.
+X Q: What did you like about them? >> The interface, and they were quick to respond.
+X Q: Where did the other options land? >> The warehouse team already ran a trial with TrackLine.
+X Their dashboard is nicer, but it doesn't split by route.
+X I heard they don't charge for the API.
+X We had their rep in here on Monday.
+X We left them once already and I don't want to go back.
+X They're the safe choice for a lot of people here.
+X We're moving off our legacy platform this year.
+X I got a quote from your competitor yesterday.
+X We could renew with them for one more year and wait.
+X Another company said they'd match your price.
+X The incumbent is fighting hard to keep us.

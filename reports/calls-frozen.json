@@ -1,0 +1,4 @@
+{
+  "engine_sha256": "e6b2bf8fd2d82cec571a0bc0c861c5dbaf313a8ee5717c160ef82ba3b2440e40",
+  "note": "Taken before any blind call was opened. tests/test_calls.py fails if the engine changes without a new blind run."
+}

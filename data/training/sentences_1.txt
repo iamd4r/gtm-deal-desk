@@ -1,0 +1,196 @@
+# M metrics  E economic buyer  R decision criteria  D decision process  P paper process
+# I pain  C champion  X competition  - none.  "Q: question >> answer" keeps the rep's question.
+MI We burn about fifteen hours a week just fixing timesheets.
+MI It takes my analysts two full days to close the month.
+MI We lost three accounts last year because nobody followed up.
+MI Our error rate on invoices is somewhere around seven percent.
+MI Every late shipment costs us roughly four hundred dollars.
+M We want to get response time under two hours.
+M The goal is to cut onboarding from three weeks to one.
+MI Turnover in the warehouse hit sixty percent last year.
+M If we could shave ten minutes off each call that would be huge.
+MI We're averaging twenty-two no-shows a day across the clinics.
+M Right now our win rate is about eighteen percent.
+MI I counted, and we had 340 duplicate records in one month.
+MI We paid eighty thousand in overtime we never planned for.
+M We process around two thousand claims a week.
+MI Our people spend a third of their day looking for files.
+M Conversion went from four percent to six after the change.
+MI Last quarter we missed forecast by nineteen percent.
+MI It's costing us about a hundred grand a year in rework.
+M We need to double throughput without adding headcount.
+MI Half of our tickets sit for more than three days.
+M We're at 72 percent utilization and the target is 85.
+MI One bad batch set us back almost two weeks.
+M Our average handle time is nine minutes.
+MI We write off something like two percent of revenue to billing mistakes.
+M I'd call it a success if we saved each rep an hour a day.
+MI There were eleven safety incidents in the first six months.
+M We ship about four hundred orders daily.
+MI It takes six people a whole weekend to do inventory.
+M Attrition dropped by a fifth once we fixed scheduling.
+MI We're leaving maybe half a million on the table every quarter.
+M Q: How long does that take today? >> About forty-five minutes per patient.
+M Q: How often does that happen? >> Three or four times a week.
+MI Q: What does that cost you? >> Easily twenty thousand a month.
+M Q: What would success look like? >> Getting fill rate above ninety percent by summer.
+M Q: How's that tracking? >> We're at a 40 percent reduction so far.
+MI Q: How much time does your team spend on it? >> Probably ten hours each, every single week.
+M We cut late deliveries by almost half during the trial.
+M Accuracy went up from 88 to 97 percent.
+M Our cycle time is closer to twenty days, and the industry's at twelve.
+MI Payroll corrections run about sixty a month.
+M Fourteen of the twenty licenses are active.
+MI We had nine people out last week and no coverage for five of them.
+M The number I have to hit is a twelve percent cost reduction.
+MI A single outage last spring cost us thirty hours of downtime.
+MI Our reps only spend about thirty percent of their time actually selling.
+M We measured it, and the pilot group was twice as fast.
+MI Customers wait an average of eleven days for a quote.
+M We'd need to see payback inside twelve months.
+MI Volume is up thirty percent and we have the same four people.
+MI Two of every ten applications come back with something missing.
+E Our CFO signs anything over twenty-five thousand.
+E That's going to be Melissa's call, she owns the budget.
+E I have budget authority up to fifty, past that it's my VP.
+E The money comes out of operations, so it's really Greg's decision.
+E My boss has to approve any new spend.
+E Ultimately the owner decides, and he watches every dollar.
+E I sign the checks around here.
+E It'll need sign-off from our president.
+E Our finance director holds the purse strings.
+E Anything new goes past the COO, and she's tight with money right now.
+E The budget sits with IT, not with me.
+E I don't have the authority to approve that, my director does.
+E She has the final say on software.
+E Our CEO has to bless it.
+E I run the P&L for the region, so I can make that decision.
+E The board has to approve capital spending.
+E Karen's the one who actually controls the money.
+E My VP would have to okay the number.
+E He's the economic buyer, I'm just running the evaluation.
+E Finance caps us at a certain amount each year and that's the end of it.
+E I've got discretionary budget for this.
+E Q: Who signs off on a purchase like this? >> That's our controller, Denise.
+E Q: Who signs off on a purchase like this? >> Me, as long as it's under forty.
+ED Q: Who else needs to approve it? >> I'd have to run it by my director.
+E Q: Who owns the budget? >> It's split between me and the head of facilities.
+ED Q: Who makes the final decision? >> Our managing director, but she'll listen to the team.
+E Q: Is there budget for this? >> There is, it's in Tony's cost center.
+E Our parent company approves anything above a hundred thousand.
+E Leadership isn't approving new tools without a clear return.
+E The superintendent has to sign every contract.
+E I'd need my CFO comfortable with the return before she releases the money.
+E My partner and I split decisions like this, but I handle the finances.
+E She's the budget owner and she reports to the CEO.
+E Our treasurer is going to look at this very closely.
+E The practice manager can recommend, but Dr. Patel pays for it.
+E I can't take that to my CFO without numbers behind it.
+E Our VP of finance is reviewing every software contract this year.
+E The general manager is the only one who can release funds.
+E It's my budget, so if I like it we can move.
+E They gave me a number I can't go over, and that came from finance.
+R It has to integrate with our ERP or it's a non-starter.
+R The biggest thing for us is ease of use, my crew isn't technical.
+R We need something that works offline because half our sites have no signal.
+R What matters most is how fast we can get people trained.
+R I'm looking for one place to see everything.
+R It would need to handle multiple languages.
+R Security is table stakes, you have to have SOC 2.
+R If it can't do approvals on a phone, we're not interested.
+R We'd want to see it run on our own data first.
+R The must-haves are audit logs, role permissions and an API.
+R I need to know it won't break when we add another location.
+R Honestly, support is what I care about, the last vendor vanished on us.
+R We want live updates instead of a report the next morning.
+R Reporting has to match the format our auditors use.
+R For me it comes down to accuracy.
+R We can't touch the core system, so whatever we choose has to sit on top of it.
+R Our standard is that every vendor supports single sign-on.
+R I want to be able to pull the data out whenever I like.
+R Implementation time is probably the deciding factor.
+R It needs to be live before our busy season.
+R A reference from somebody our size would go a long way.
+R We require data to stay in the country.
+R The dashboard has to break out results by region.
+R If the savings hold up on our numbers, we'd go with you.
+R We're comparing on three things: price, integrations and support.
+R I'd rather have fewer features that actually work.
+R It can't add steps for the nurses.
+R My team won't use it if it takes more than two clicks.
+R The mobile app is the thing the drivers will judge you on.
+R We'd need the export fixed before we could roll it out.
+R Q: What matters most to you in the comparison? >> How quickly the front desk can pick it up.
+R Q: What would you need to see to move forward? >> A working connection to our warehouse data.
+R Q: What does success look like for the trial? >> Sync under ten minutes with nothing dropped.
+R Q: What are you hoping to get out of this? >> Fewer handoffs and one source of truth.
+R Q: What would make this an easy yes? >> Prove it works with our oldest location.
+R Q: What's the most important feature for you? >> The eligibility check, no question.
+R Q: What would you want that to look like? >> Real time, so nobody is waiting on a file.
+R Q: How will you decide between vendors? >> Integration effort first, then price.
+R Two things stood out: how often it updates and how clean the map is.
+R That was a big deal for our integration team.
+R We'd have to have a sandbox to test in.
+R Price matters, but reliability matters more.
+R It should feel like something they already know how to use.
+R I want to see how it handles a messy week, not a perfect one.
+R The one requirement I won't bend on is encryption at rest.
+R Does it support multiple currencies, because we'll need that next year.
+R I'd want to know if it can handle two tax jurisdictions.
+R We need certified reports for the state.
+R If your timeline is real, that matters more to us than a few points off.
+R It must work with the scanners we already bought.
+R We're only going to consider something our own people can administer.
+R Our lawyers insist on EU hosting for one of the subsidiaries.
+R I need it to be bulletproof on the first of the month.
+R Whatever we choose has to scale to forty sites.
+R My number one priority is not disrupting the floor.
+R It's got to be cheaper to run than what we have.
+R We'd want the alerts to go to the supervisor, not to everyone.
+R I want that in writing before we commit.
+D First we'd run a pilot, then it goes to the leadership team.
+D The committee meets the second Tuesday of every month.
+D After the demo, three of us score the vendors and make a recommendation.
+D It'll go through security, then finance, then me.
+D We're hoping to make a decision by the end of the quarter.
+D There's a steering group that reviews anything touching patients.
+D Once IT signs off, it's a pretty short path.
+D I'd need to bring in our operations lead before we go any further.
+D We have to put anything over fifty thousand out to bid.
+D We'll narrow it to two vendors next week and do reference calls.
+D The board votes on it in March.
+D It has to go in front of the executive team.
+D We usually trial something for thirty days before we commit.
+D My team recommends, the director approves, and then purchasing takes over.
+D There are four people in the decision, and two of them haven't seen this yet.
+D The next step on our side is an internal review.
+D We'd want to talk to a couple of references before deciding.
+D Two things are left: budget and a final demo for the managers.
+D I need to get the regional leads bought in before we make a call.
+D It goes to committee, but that's mostly a formality.
+D We're planning to pick someone by June.
+D Before anything is final, I have to check with my partner.
+D We do a scorecard, and whoever wins goes to the CIO.
+D Q: How does a decision like this get made? >> I put together a short list and the VP picks.
+D Q: What happens after the pilot? >> We present the results to the ops committee.
+D Q: Who else should be involved? >> Our data lead would have to agree on the approach.
+D Q: Who else needs to be in the room? >> Just me and our CFO at this point.
+D Q: What's left on your end? >> One more review with the plant managers.
+D Q: Where are you in the process? >> We've seen two demos and we have one more.
+D Q: What's the timeline for a decision? >> We'd like to have this wrapped up in the next six weeks.
+D Q: How does this move internally once you're ready? >> It goes to Dana first, then finance.
+D Finance still needs to be looped in at some point.
+D We'll evaluate everyone in January and choose in February.
+D It has to clear the architecture board.
+D I can't say yes on my own, there's a group of us.
+D Once the pilot wraps we'll regroup and decide.
+D We need two sign-offs, one from operations and one from HR.
+D The regional director wants to see it before we go wider.
+D They'll take the top two into a bake-off.
+D If the numbers hold, I think we can move forward.
+D We won't be ready to choose until the audit is finished.
+D That goes on the agenda for the April meeting.
+D We need to get through the budget cycle first.
+D I'd run it past the union rep before we roll it out.
+D The process is demo, trial, references, then a vote.
+D Our review usually takes about three weeks end to end.

@@ -1,0 +1,688 @@
+{
+ "version": "calls-v1",
+ "note": "Shared by desk/calls.py and web/engine.js. Patterns are case-insensitive. Each match adds its weight to the sentence; a signal is heard when one buyer sentence reaches its threshold.",
+ "own_role": "^(?:sales )?(?:rep|seller|ae|csm|se|sdr|bdr|salesperson|sales|account executive|account manager|customer success manager|solutions engineer|sales engineer|vendor|me)\\b|,\\s*vendor\\b|\\brep\\b",
+ "their_role": "^(?:buyer|customer|prospect|client|lead)\\b",
+ "own_talk": [
+  [
+   "\\b(?:thanks|thank you) for (?:making|taking|hopping|joining|picking|walking|having)\\b",
+   2
+  ],
+  [
+   "\\bwalk me through\\b",
+   2
+  ],
+  [
+   "\\bwhat would (?:success|make|you need|it take)\\b",
+   2
+  ],
+  [
+   "\\bwho else\\b",
+   1.5
+  ],
+  [
+   "\\b(?:fair|great|good) (?:question|point|enough)\\b",
+   1
+  ],
+  [
+   "\\btotally (?:fair|get)\\b",
+   1.5
+  ],
+  [
+   "\\bthat's (?:helpful|fair|great)\\b",
+   1
+  ],
+  [
+   "\\bgood to (?:know|flag|check)\\b",
+   1
+  ],
+  [
+   "\\bappreciate you\\b",
+   1
+  ],
+  [
+   "\\bdoes that (?:work|make sense|help)\\b",
+   1
+  ],
+  [
+   "\\b(?:get you|send you|i can send|i'll send)\\b",
+   0.7
+  ],
+  [
+   "\\bwe (?:offer|support|do not have|don't have a)\\b",
+   0.7
+  ],
+  [
+   "\\bon your (?:side|end|radar)\\b",
+   1.5
+  ],
+  [
+   "\\b(?:tell me (?:about|more)|help me understand|what's (?:driving|the)|how are you)\\b",
+   1
+  ],
+  [
+   "\\bour customers\\b|\\bother (?:customers|teams|companies) (?:like|your)\\b",
+   1.5
+  ],
+  [
+   "\\bour (?:solutions engineer|platform|pricing|roadmap)\\b",
+   1.5
+  ]
+ ],
+ "their_talk": [
+  [
+   "\\bour (?:cfo|ceo|coo|cto|board|director|budget|current|contract|team is|ap|insurance|managers)\\b",
+   1.5
+  ],
+  [
+   "\\bmy (?:team|boss|cfo|ceo|cto|managers|concern|question)\\b",
+   1.5
+  ],
+  [
+   "\\bwe(?:'re| are) (?:using|paying|on|looking|still|doing)\\b",
+   1.2
+  ],
+  [
+   "\\byour (?:proposal|quote|price|contract|certificate|product|platform)\\b",
+   1.5
+  ],
+  [
+   "\\bwe(?:'ve| have) (?:got|had)\\b",
+   0.8
+  ],
+  [
+   "\\bi need\\b",
+   0.5
+  ],
+  [
+   "\\bsend (?:me|us)\\b",
+   0.8
+  ]
+ ],
+ "agree": "\\b(?:agreed?|approved?|confirm(?:ed)?|settled|locked in|signed off|sign-off|good with|we can do|we'll do|let's do|go(?:ing)? with|works for (?:me|us)|final (?:number|price)|(?:comfortable|fine|happy) with|(?:that|it|the (?:number|price)) (?:works|is fine|is good)|green ?light(?:ed)?|cleared|we (?:talked about|discussed|landed on)|inside that|paid up front)\\b",
+ "agree_open": "^(?:confirmed|agreed|approved|correct|that's right|done|deal)\\b",
+ "multi_year": "\\b(?:over|for|across) (?:the )?(?:two|three|four|five|[2-5]) years?\\b|\\b(?:two|three|four|five|[2-5])-year\\b",
+ "accept": "\\b(?:we have a deal|you(?:'ve| have) got a deal|it's a deal|let's do it|we're in\\b|i can live with|we can live with|i'm good with (?:it|that)|we're good with (?:it|that)|(?:that|it|this) works for (?:me|us)|approved|go ahead)",
+ "price_no": "\\b(?:(?:one-?time|set-?up|implementation|onboarding|training) (?:fee|cost|charge)|deposit|discount|credit|rebate|(?:we|we're|currently|they) (?:currently )?(?:pay|paying|spend|spending)|budget(?:ed)?|set aside|earmarked|ballpark|estimate[ds]?|guess|guessing|penalt(?:y|ies)|fined?|cost(?:s|ing)? (?:us|me|you)|came back|their (?:price|quote)|need to check|if (?:we|you|it)|would|could|not (?:yet )?(?:agreed|approved|confirmed|settled)|haven't|hasn't|n't (?:agreed|approved|confirmed)|never|too (?:high|much|expensive)|instead of|used to|save[ds]?|saving|revenue|payroll of|wasted?|lost|losing)\\b",
+ "price_not_reason": [
+  [
+   "\\b(?:one-?time|set-?up|implementation|onboarding|training) (?:fee|cost|charge)\\b|\\b(?:deposit|discount|credit|rebate)\\b",
+   "A one-time cost or a discount, not the annual price."
+  ],
+  [
+   "\\b(?:budget(?:ed)?|set aside|earmarked)\\b",
+   "A budget isn't an agreed price."
+  ],
+  [
+   "\\b(?:we|we're|currently|they) (?:currently )?(?:pay|paying|spend|spending)\\b",
+   "What they spend today, not your price."
+  ],
+  [
+   "\\b(?:cost(?:s|ing)? (?:us|me|you)|penalt(?:y|ies)|fined?|wasted?|lost|losing|save[ds]?|saving)\\b",
+   "A cost they described, not your price."
+  ],
+  [
+   "\\b(?:came back|their (?:price|quote))\\b",
+   "Another vendor's price."
+  ],
+  [
+   "\\b(?:not (?:yet )?(?:agreed|approved|confirmed|settled)|haven't|hasn't|n't (?:agreed|approved|confirmed)|never)\\b",
+   "They said it isn't agreed."
+  ]
+ ],
+ "hedge_before": "(?:about|around|roughly|maybe|probably|up to|under|over|between|somewhere(?: around)?|near|like|almost|closer to|at least)\\s*$",
+ "correction": "\\b(?:correction|actually|sorry|instead|without them|now|revised|updated|changed|let's say|make (?:it|that)|scratch that)\\b",
+ "affirm": "^(?:right|yep|yes|yeah|yup|correct|exactly|agreed|sure|ok(?:ay)?|that's (?:right|the plan|correct)|sounds (?:good|right|about right)|that (?:works|sounds)|works for (?:me|us)|perfect|great|good)\\b",
+ "sign": "\\bsign(?!-?\\s?(?:off|up)\\b)(?:ed|ing|s)?\\b|\\bsignatures?\\b|\\bexecuted?\\b|\\bclose (?:this|it|the deal)\\b|\\bget (?:this|it) (?:done|signed|closed)\\b|\\bgetting (?:this|it) (?:done|signed|closed)\\b|\\bpaper(?:work)? (?:signed|done|back)\\b|\\bagreement in place\\b|\\bneed it back\\b|\\bdocusign\\b|\\bwrap (?:this|it) up\\b|\\bover the line\\b|\\bcountersign\\w*\\b|\\bclose (?:by|date)\\b|\\bink\\b",
+ "sign_no": "\\bnda\\b|\\b(?:not|n't|never|cannot|without)\\s+(?:\\w+\\s+){0,3}sign",
+ "sign_if_cheaper": "\\b(?:knock|drop|lower|cut|bring|take)\\b.{0,40}\\b(?:and|then)\\b.{0,20}\\bsign\\b|\\bif you (?:can )?(?:match|drop|knock|lower|cut|beat)\\b",
+ "date_other": "\\b(?:go(?:ing)?[- ]live|live by|launch|start(?:s|ing)?|kick(?:ing)? ?off|begin|running|onboard(?:ing)?|train(?:ing)?|demo|call|meet(?:s|ing)?|board|votes?|review|committee|expires?|ends?|renew(?:al|s)?|deadline|audit|calendar|travel(?:l?ing)?|vacation|trip|follow up|reach|export|send|deliver|clean paper|get me|report|payroll|open enrollment|invoice|minutes)\\b",
+ "next_label": "\\bnext steps?\\b\\s*(?:is|are|would be|:|-|–|—)\\s*(?:to |that )?",
+ "commit": "\\b(?:i'll|i will|we'll|we will|i can|i'm going to|we're going to|let me|let us|you'll have)\\b",
+ "request": "\\b(?:can|could|would|will) you (?:please )?(?:also )?(?:send|share|set|get|email|call|make|put|introduce|show|find|give|bring)\\b|\\bplease (?:send|share|email|call|get|include)\\b|^(?:also )?(?:send|email|call|get|show|give|run|introduce|share|try|shoot|forward|loop|ping|drop) (?:me|us|it|the|that|this|those|these|my|your|over|to|a|an|him|her|them|along|some|something)\\b|^(?:also )?make sure\\b",
+ "meet": "\\bshould i (?:reach|call|follow|check|circle|send|get|set)\\b|\\b(?:should we|let's|can we|could we)\\b.{0,40}\\b(?:time|meet|call|calendar|schedule|connect|talk)\\b|\\b(?:put|get|grab|find) (?:some )?time\\b|\\b(?:next )?(?:qbr|review|meeting|call|demo) on the calendar\\b|\\b(?:does|would|how about) (?:monday|tuesday|wednesday|thursday|friday|next week)\\b",
+ "do_verb": "\\b(?:send|share|get|put|set up|schedule|book|draft|turn|build|introduce|follow up|connect|pull|bring|prepare|loop|email|call|have|find out|check|ask|highlight|flag|own|present|export|include|show|run|grab|figure out|make|walk|take|loop|pencil|circle|knock it out|shoot|forward|ping|drop|circle back|reach out|touch base|reconnect|work up|line up|kick off|sync|test|review|confirm|write|update|try|keep an eye|swing by|draw up|finalize|submit|upload|record|ship|deliver|order)\\b",
+ "not_a_step": "^(?:i'll|i will|we'll|we will) (?:take a look|want|watch for)\\b|^i want\\b|\\blet me ask\\b(?! (?:him|her|them|my|our|the|around))|\\bi'll (?:be (?:blunt|honest|straight)|give you that|take it|say|admit|let you go|tell you|pay)\\b|\\blet me (?:walk you through|share my screen|tell you|explain|show you|start|be)\\b|\\bi can(?:'t| not|not)\\b|\\bi can (?:see|tell|do|live|take|pay|spend|confirm|imagine|understand|appreciate|hear)\\b|\\bwe'll (?:evaluate|see)\\b|\\bnobody\\b|\\bto show\\b",
+ "vendors": [
+  "ADP",
+  "Paychex",
+  "Gusto",
+  "Rippling",
+  "UKG",
+  "Kronos",
+  "Workday",
+  "Paylocity",
+  "Paycom",
+  "Dayforce",
+  "Ceridian",
+  "BambooHR",
+  "TriNet",
+  "Justworks",
+  "Deel",
+  "Salesforce",
+  "Einstein",
+  "HubSpot",
+  "Gong",
+  "Clari",
+  "Outreach",
+  "Salesloft",
+  "ZoomInfo",
+  "Apollo",
+  "Vanta",
+  "Drata",
+  "Snowflake",
+  "Databricks",
+  "Oracle",
+  "SAP",
+  "Microsoft",
+  "ServiceNow",
+  "Zendesk",
+  "Freshworks",
+  "Intercom",
+  "Atlassian",
+  "Asana",
+  "Tableau",
+  "Looker",
+  "Sage",
+  "QuickBooks",
+  "NetSuite",
+  "Concur",
+  "Expensify",
+  "Coupa",
+  "DocuSign",
+  "Zoom",
+  "Slack"
+ ],
+ "integration": "\\b(?:integrat\\w*|talk(?:s)? to|post(?:s)? to|works? with|pull(?:s|ed)? (?:into|from)|sync(?:s|ed)?|connect(?:s|ed)? to|exports? to|import(?:s)? from|plugs? into|has to work|logs)\\b",
+ "watch": [
+  [
+   "\\b(?:not right now|not a priority|not going to|on hold|put a hold|hold off|pause[d]?)\\b",
+   2
+  ],
+  [
+   "\\b(?:hiring freeze|budget freeze|spending freeze|freeze|layoffs?|reorg)\\b",
+   2
+  ],
+  [
+   "\\b(?:no budget|can't afford|budget (?:isn't|is not|got cut)|budget not|over budget|tight budget)\\b",
+   2
+  ],
+  [
+   "\\b(?:too expensive|more than (?:i|we) wanted|tough to justify|hard to justify|sticker shock)\\b",
+   2
+  ],
+  [
+   "\\b(?:until (?:january|february|march|april|may|june|july|august|september|october|november|december|next year|q[1-4]))\\b",
+   1
+  ],
+  [
+   "\\b(?:under contract|another (?:\\w+ )?months)\\b",
+   1
+  ],
+  [
+   "\\b(?:concern(?:ed)?|worr(?:y|ied)|hesitant|skeptical|nervous|don't see why)\\b",
+   1.5
+  ],
+  [
+   "\\b(?:deal ?breaker|won't touch|walk away|non-?starter)\\b",
+   1.5
+  ],
+  [
+   "\\b(?:slow down|slip|push (?:it|this) (?:back|out)|delay)\\b",
+   1.5
+  ]
+ ],
+ "watch_threshold": 1.5,
+ "signals": [
+  {
+   "key": "metrics",
+   "name": "Metrics",
+   "letter": "M",
+   "threshold": 2,
+   "need_number": true,
+   "ask": "What does this cost you today, in hours or dollars?",
+   "asked": "\\bhow (?:much|many|often|long)\\b|\\bwhat (?:does|did|is|would) (?:that|it|this|success) (?:cost|worth|look like|mean)\\b|\\bwhat's it worth\\b|\\btracking\\b|\\bsuccess look\\b|\\bby the numbers\\b|\\berror rate\\b|\\bhow big\\b|\\bvolume\\b",
+   "patterns": [
+    [
+     "(?:\\d%|\\bpercent\\b)",
+     1.2
+    ],
+    [
+     "\\b(?:in half|by half|half the|doubled?|tripled?|twice|two-thirds|a third|a quarter of|\\d+x)\\b",
+     1.2
+    ],
+    [
+     "\\b(?:hours?|minutes?|days?|weeks?|months?)\\b",
+     0.9
+    ],
+    [
+     "\\b(?:people|temps|classes|claims|errors?|tickets?|calls|shifts|orders|invoices|deals|customers|accounts|reports|leads|hires|shipments|patients|appointments|transactions|records|no-shows?|headcount|dollars|corrections|seats|ladies|reps|cases|incidents|stores|jobs|requests|trucks|loads|routes|sites|users|full-time|ftes?)\\b",
+     0.7
+    ],
+    [
+     "\\b(?:a|an|per|every|each) (?:day|week|month|quarter|year|pay period|shift|hour)\\b|\\b(?:daily|weekly|monthly|yearly|annually)\\b",
+     1
+    ],
+    [
+     "\\b(?:last|past|this) (?:\\w+ )?(?:week|month|quarter|year|spring|summer|fall|winter)s?\\b|\\byear over year\\b|\\bin a row\\b",
+     0.8
+    ],
+    [
+     "\\b(?:spends?|spent|spending|takes?|took|wast\\w+|los(?:e|es|t|ing)|paid|process\\w*|handl\\w+|doing|typing|quit|averag\\w+|miss(?:ed|es|ing)?)\\b",
+     0.8
+    ],
+    [
+     "\\bcost(?:s|ing)? (?:us|me)\\b",
+     1.6
+    ],
+    [
+     "\\bwent from\\b",
+     1.2
+    ],
+    [
+     "\\bsince (?:\\w+)\\b",
+     0.6
+    ],
+    [
+     "\\b(?:down (?:to|from|by)|up (?:to|from|by)|off by|above|below|under|at least|reduc\\w+|cuts?|cutting|dropp?(?:ed|ing)?|fell|grew|fewer|increas\\w+|improv\\w+|sav(?:e|es|ed|ing)|rate|out of|of our)\\b",
+     1
+    ],
+    [
+     "\\b(?:churn|turnover|utili[sz]ation|accuracy|margin|win rate|attrition|adoption|retention|uptime|downtime|error rate|response time|cycle time|backlog|rework|late|overtime|quota|conversion|csat|nps|volume)\\b",
+     0.8
+    ],
+    [
+     "\\b(?:goal|target|number we need|we (?:were|are|went|sit)|we're (?:at|around|doing|running|seeing|losing)|sitting at|currently|right now|roughly|about|around)\\b",
+     0.6
+    ],
+    [
+     "\\b(?:wrong|by hand|manual\\w*|without a)\\b",
+     0.6
+    ]
+   ],
+   "block": "\\b(?:i've got about|got \\w+ minutes|is this|years? (?:one|two|term)|net \\d+|for two years|employees across|contract|counsel|legal|redlines?|procurement|signature|meets?|decision|questionnaire|let's just)\\b"
+  },
+  {
+   "key": "economic_buyer",
+   "name": "Economic buyer",
+   "letter": "E",
+   "threshold": 2,
+   "ask": "Who signs off on spending this amount?",
+   "asked": "\\bwho (?:else |actually |ultimately )?(?:would |will |has |needs |need |'d )?(?:need |have )?(?:to )?(?:decides?|signs?|approves?|makes|owns|weighs?|gets? a say|be (?:in|involved))\\b|\\bapproval\\b|\\bpath to a decision\\b|\\bbudget\\b.*\\?|\\bsign off\\b",
+   "patterns": [
+    [
+     "\\b(?:cfo|ceo|coo|cro|cio|cto|ciso|cmo|chief \\w+|president|managing partner|partners?|vp|svp|evp|vice president|director|controller|comptroller|treasurer|board|leadership|corporate|management|execs?|executives?|boss|owner|founder|superintendent|principal|head of \\w+|general manager|finance|dr\\. \\w+)\\b",
+     1
+    ],
+    [
+     "\\b(?:signs?|signature|sign-?off|signed off|signing)\\b",
+     1
+    ],
+    [
+     "\\b(?:has|have|having|holds?|controls?|owns?|runs?) (?:the|that|this|our) (?:budget|checkbook|purse|money|spend|p&l|final)\\b|\\bbudget (?:sits|lives|comes|rolls up|belongs)\\b|\\b(?:comes?|coming) out of (?:my|our|his|her|their) budget\\b",
+     1.6
+    ],
+    [
+     "\\b(?:final (?:say|call|decision|word|approval)|(?:has|have|needs?) to (?:sign|approve|say yes|bless|okay|see)|(?:his|her|their) (?:call|decision|budget)|green ?lights?)\\b",
+     1.2
+    ],
+    [
+     "\\b(?:approv(?:e|es|ed|al|als|ing)|says yes|decides?)\\b",
+     1
+    ],
+    [
+     "\\b(?:check(?:ing)? with|run (?:it|this) (?:by|past)|clear (?:it|this) with|take (?:\\w+ ){0,4}to|bring (?:\\w+ ){0,4}to|convince|justify (?:it|this) to|in front of|sell (?:\\w+ )?on) (?:my|our|the|his|her)?\\b",
+     1.2
+    ],
+    [
+     "\\bi (?:make the (?:call|decision)|own the|sign|decide|approve|hold the|control the)\\b|\\b(?:it's|then it's) (?:me|my (?:signature|call|decision|budget))\\b|\\bi'm the (?:only one|one who)\\b|\\bmy (?:signature|budget)\\b|\\bwith the (?:checkbook|budget)\\b|\\bpurse strings\\b",
+     2
+    ],
+    [
+     "\\bin (?:this|our|my) (?:year's )?(?:\\w+ )?budget\\b",
+     1.2
+    ],
+    [
+     "\\bi've got\\b.*\\bbudget\\b",
+     1
+    ],
+    [
+     "\\b(?:spend|spending|funding|capex|budget)\\b",
+     1
+    ],
+    [
+     "\\banything (?:over|above)\\b|\\bneeds? (?:approval|sign-?off) (?:from|by)\\b|\\bget (?:my|our|the) (?:cfo|ceo|vp|boss|director)\\b",
+     1
+    ]
+   ],
+   "block": "\\b(?:name-?checked|out next week and|nda|security sign-?off|i'll have it signed)\\b"
+  },
+  {
+   "key": "decision_criteria",
+   "name": "Decision criteria",
+   "letter": "D",
+   "threshold": 2,
+   "ask": "What has to be true for you to pick us?",
+   "asked": "\\bwhat (?:would you (?:need|want)|matters most|else has to be true|do you need|does your (?:\\w+ )?team need|are you (?:looking for|hoping)|would (?:make|success|good))\\b|\\bneed to see\\b|\\brecommend us\\b|\\bmost important\\b|\\bcriteria\\b|\\blook like instead\\b|\\bworking well\\b|\\bwhat's not working\\b|\\bnot working\\?",
+   "patterns": [
+    [
+     "\\bdeal ?breaker\\b|\\bmust[- ]haves?\\b|\\bnon-?negotiable\\b|\\bmandatory\\b|\\bwon't touch it\\b|\\bcan't (?:move|go) (?:forward|ahead) without\\b",
+     2.2
+    ],
+    [
+     "\\b(?:it|this|that|they|vendor|whatever we pick|okta|the \\w+|\\w+) (?:has|have|needs?|must|should) (?:to|have|be)\\b",
+     1
+    ],
+    [
+     "\\b(?:have|has|need|needs) to be able\\b",
+     1.4
+    ],
+    [
+     "\\bmatters? (?:a lot|most|to us)\\b|\\b(?:what|all) (?:i|we) (?:care about|want|need)\\b|\\bimportant (?:to|for) (?:us|me)\\b|\\b(?:critical|crucial|essential)\\b|\\bpriority\\b|\\b(?:biggest|main|key|first|number one) (?:thing|question|requirement)\\b|\\btop of (?:the|my|our) list\\b|\\bwe care (?:most )?about\\b",
+     1.8
+    ],
+    [
+     "\\b(?:we|they|i)(?:'d|'ll)? (?:also )?need\\b(?! to (?:check|run|ask|think|talk|get|hit|look))",
+     1.1
+    ],
+    [
+     "\\b(?:we|i)(?:'d)? (?:want|like|love|prefer)\\b(?! to (?:sign|kick|keep|get this|move|have a decision))",
+     0.9
+    ],
+    [
+     "\\brequire(?:s|d|ments?)?\\b|\\bour standard is\\b",
+     1.6
+    ],
+    [
+     "\\b(?:cover|support|integrat\\w*|post to|talk to|work on day one|works? with|handle|swap|pull into|report(?:s|ing)?|exports?|single sign-on|sso|data residency|hosting|on-prem|real-?time|live|mobile app|api|audit trail|permissions|offline|easy to use|learn it|training|accuracy|reference|roi|soc ?2|alerts?|dashboards?|multi-region)\\b",
+     1
+    ],
+    [
+     "\\bwithout seeing\\b|\\bshow me\\b|\\bprove\\b|\\bwant to (?:see|know if)\\b|\\bneed to see\\b|\\bsee it work\\b|\\bour own (?:data|numbers|volume)\\b|\\bmodeled\\b",
+     1.4
+    ],
+    [
+     "\\blooking for\\b|\\btwo things\\b|\\bthree things\\b|\\bwhat i'd want\\b",
+     1.6
+    ],
+    [
+     "\\btough to justify\\b|\\bi can't take\\b|\\bas long as\\b|\\bwould (?:have|need) to\\b|\\bwe won't (?:move|buy|sign)\\b|\\binstead of\\b|\\brather than\\b",
+     1
+    ],
+    [
+     "\\b(?:does it|can it|will it)\\b.*\\b(?:support|integrate|work|connect|handle)\\b|\\bease of use\\b",
+     1.2
+    ],
+    [
+     "\\bi want\\b",
+     0.6
+    ]
+   ],
+   "block": "\\b(?:have to approve|has to (?:sign|approve|say yes|go out)|needs to go to|has to manually|has to go to|send it|does the board|say yes|don't (?:think )?(?:we )?need|need procurement|things? left|once (?:security|legal)|get them live|make sure the contract|got what i need|what i need from)\\b"
+  },
+  {
+   "key": "decision_process",
+   "name": "Decision process",
+   "letter": "D",
+   "threshold": 2,
+   "ask": "Walk me through what happens between today and a yes.",
+   "asked": "\\bwhat happens (?:after|next|between|from)\\b|\\bhow does (?:approval|the process|a decision)\\b|\\bpath to a decision\\b|\\bwho (?:else )?(?:would |will |needs |has |'d )?(?:need |have )?(?:to )?(?:decides?|weighs?|signs?|be in the room)\\b|\\bwhat's left\\b|\\b(?:decision|approval|buying) process\\b|\\bprocess from\\b|\\bbefore a decision\\b|\\bwhere are things\\b|\\bnext steps on your\\b",
+   "patterns": [
+    [
+     "\\b(?:goes?|go|gone|going|take (?:it|this)) (?:back )?(?:to|through|before) (?:our|the|my|a|legal|procurement|dr|finance|it|security)\\b",
+     1.4
+    ],
+    [
+     "\\b(?:committee|steering|board (?:meets|votes|approv\\w+|meeting)|the board|exec(?:utive)? team|leadership (?:team|review)|vote[sd]?|just me and|(?:two|three|four) of us)\\b",
+     1.6
+    ],
+    [
+     "\\b(?:architecture|security|legal|technical|budget|vendor) (?:review|sign-?off|approval)\\b",
+     1
+    ],
+    [
+     "\\b(?:proof of concept|poc|pilot|trial)\\b",
+     0.9
+    ],
+    [
+     "\\b(?:then|after that|from there|before) (?:it|we|the|he|she|they|that|anything|anyone|signing)\\b",
+     0.8
+    ],
+    [
+     "\\bonce (?:it|we|the|he|she|they|that|security|legal|procurement|finance|\\w+'s)\\b|\\bsigns? (?:once|after|when)\\b",
+     1
+    ],
+    [
+     "\\b(?:approv\\w+|sign-?off|signs|yes or no|(?:has|have) to (?:sign|approve)|final say|anything's final)\\b",
+     1
+    ],
+    [
+     "\\b(?:out to bid|rfp|shortlist|short list|finalists?|evaluat\\w+|scorecard|bake-?off)\\b",
+     1.2
+    ],
+    [
+     "\\bwants? to (?:see|read|review)\\b.*\\bfirst\\b|\\bread it first\\b|\\bfirst before\\b",
+     2
+    ],
+    [
+     "\\b(?:run|check|clear) (?:it |this )?(?:past|by|with) (?:my|our|the|him|her)\\b",
+     1.4
+    ],
+    [
+     "\\b(?:decision|decide|deciding)\\b",
+     1.1
+    ],
+    [
+     "\\bthings? left\\b|\\bstill (?:need|have) to\\b|\\blast (?:step|piece|hurdle)\\b|\\bwhat's left\\b",
+     1.6
+    ],
+    [
+     "\\b(?:loop(?:ed|ing)? (?:in|\\w+ in)|weigh(?:s)? in|bring in|get \\w+ on board|bought in before)\\b",
+     1.1
+    ],
+    [
+     "\\bwithin (?:the next )?(?:\\w+ )?(?:weeks?|months?|days?)\\b|\\b(?:meets?|votes?) (?:the|on|every|next)\\b|\\brubber stamp\\b|\\bformality\\b",
+     0.9
+    ],
+    [
+     "\\b(?:make|making|made|final) (?:a |the )?decision\\b|\\bdecision (?:by|made)\\b|\\bpresent (?:it |this )?to the\\b",
+     0.9
+    ]
+   ],
+   "block": "\\b(?:discount|contract dispute|go through them)\\b"
+  },
+  {
+   "key": "paper_process",
+   "name": "Paper process",
+   "letter": "P",
+   "threshold": 2,
+   "ask": "What do legal, security and procurement need, and how long do they take?",
+   "asked": "\\bpaper(?:work)?\\b.*\\?|\\bredlines?\\b|\\bcontract\\b.*\\?|\\blegal\\b.*\\?|\\bwhat's left\\b|\\bsecurity (?:team|review|posture)\\b.*\\?",
+   "patterns": [
+    [
+     "\\b(?:legal|legal's|counsel|lawyers?|attorneys?|redlin\\w+|msa|baa|dpa|sow|nda)\\b",
+     2
+    ],
+    [
+     "\\b(?:procurement|purchasing|purchase order|vendor (?:form|onboarding|packet|setup|portal|review|assessment|risk)|new vendor)\\b",
+     2
+    ],
+    [
+     "\\bsoc ?2\\b|\\bsecurity (?:review|questionnaire|packet|lead|team|sign-?off|assessment|posture)\\b|\\bquestionnaire\\b|\\binfosec\\b|\\bcompliance (?:review|team)\\b|\\bdata processing\\b",
+     2
+    ],
+    [
+     "\\b(?:net (?:15|30|45|60|90)|auto-?renew\\w*|liability|cancellation|termination|indemnif\\w*|written notice|payment terms|terms and conditions|master (?:services|service) agreement)\\b",
+     2
+    ],
+    [
+     "\\b(?:order form|clean paper|word version|certificate|contract(?:'s)? (?:says|language|terms|draft|review|with)|get me paper|state contract|docusign|our paper|w-9|po number)\\b",
+     2
+    ],
+    [
+     "\\b(?:sign(?:ed|ing|s)?|signature)\\b",
+     0.9
+    ],
+    [
+     "\\b(?:by|on|before) (?:january|february|march|april|may|june|july|august|september|october|november|december|the \\d)",
+     0.7
+    ],
+    [
+     "\\bcontracts?\\b|\\bpaper(?:work)?\\b|\\bagreement\\b",
+     0.8
+    ]
+   ],
+   "block": "\\b(?:contract (?:is up|up in|ends|expires|end date)|under contract|contract dispute|contract with the current|quote[sd]? a)\\b"
+  },
+  {
+   "key": "pain",
+   "name": "Identified pain",
+   "letter": "I",
+   "threshold": 1,
+   "ask": "What happens if nothing changes this year?",
+   "asked": "\\bwalk me through what happens\\b|\\bwhat's (?:driving|the problem|slow|broken|not working)\\b|\\b(?:biggest|main) (?:challenge|problem|pain)\\b|\\bpain point\\b|\\bchange one thing\\b|\\bwhere do things stand\\b|\\bchallenges?\\b|\\bhow does .* work today\\b|\\bblocking you\\b|\\bcurrent setup\\b",
+   "patterns": [
+    [
+     "\\b(?:by hand|manual(?:ly)?|spreadsheets?|excel|retyp\\w+|re-?enter\\w*|re-?key\\w*|double entry|copy(?:ing)? and past\\w+|notepad|whiteboard|sticky notes)\\b",
+     1.2
+    ],
+    [
+     "\\b(?:frustrat\\w+|struggl\\w+|nightmare|a mess|scrambl\\w+|painful|pain|limping|hates?|chas(?:e|ing) (?:them|down|people)|complain\\w*|headaches?|tired of|fed up|killing us|dread|a relief|the big one)\\b",
+     1.2
+    ],
+    [
+     "\\b(?:big(?:gest)?|main|real|only) (?:issue|problem|challenge|headache|concern|pain)\\b",
+     1.2
+    ],
+    [
+     "\\bcosts? us\\b|\\bpenalt(?:y|ies)\\b|\\bfail(?:ed|ing|s|ures?)?\\b|\\bquit\\b|\\bovertime\\b|\\btoo late\\b|\\bangry\\b|\\brework\\b",
+     1
+    ],
+    [
+     "\\b(?:forget|forgot|nobody (?:knows|logs?|approved|could|has|flagged|told)|no one (?:knows|has)|don't talk|doesn't (?:talk|know|sync|update|scale|work|(?:quite )?match)|no systems|out of sync|discrepanc\\w+|days later|stale|out of date|yesterday's|times? out|crash\\w*|conflicts?|double-booked|uncovered|duplicates?)\\b",
+     1
+    ],
+    [
+     "\\b(?:bottlenecks?|backlog|fire ?drills?|firefighting|patchwork|duct tape|clunky|outdated|burn(?:ed|t|ing)? out|burnout|workarounds?|broken|siloed|disconnected|falls? through|slips? through|no visibility|(?:flying )?blind|guesswork|bad data|inconsistent|inaccurate|bogged down|bleeding|need(?:s)? (?:that|it|this) fixed)\\b",
+     1.1
+    ],
+    [
+     "\\b(?:errors?|wrong|mistakes?|miss(?:ed|es|ing)|mis-\\w+|late|off by|without a teacher|typing till|dipped|gaps?|problems?|issues?|risk\\w*|turnover|churn|no-shows?)\\b",
+     0.7
+    ],
+    [
+     "\\bnever (?:got|been|had|gets?)\\b|\\bhigh turnover\\b|\\bturnover is\\b",
+     0.6
+    ],
+    [
+     "\\b(?:short checks|can't happen|to fix|don't (?:have|see|know)|can't (?:see|tell|track|get|keep)|until the next (?:day|morning|week)|most of a (?:morning|day)|takes? (?:forever|too long|days|weeks|hours|our|us|my))\\b",
+     0.7
+    ],
+    [
+     "\\b(?:we (?:keep|can't)|we're (?:losing|missing|behind)|too (?:much|slow|many)|hard(?:er)? to|difficult|never know|waiting (?:on|for)|delays?|delayed|slow(?:er|ing|ed)?|breaks?|still)\\b",
+     0.5
+    ],
+    [
+     "\\b(?:took|spends?|spent) (?:us|me|my team|half|up|about)\\b|\\blast (?:week|month|quarter|year)\\b",
+     0.4
+    ]
+   ],
+   "block": "\\b(?:not a (?:problem|issue|blocker)|no (?:problem|issues?|downtime)|isn't (?:the|a) (?:problem|blocker)|that's fixed|fixed now|not really|works? fine|held up|dog|sunburn|wait too long|hard to say|sorry i'm late|any issues|don't know (?:the|how|when|her|his)|hard sell|i do not know)\\b"
+  },
+  {
+   "key": "champion",
+   "name": "Champion",
+   "letter": "C",
+   "threshold": 2,
+   "ask": "Would you be willing to make the case for this inside, and to whom?",
+   "asked": "\\bcould we get\\b|\\bcan you (?:introduce|get)\\b|\\bhelp make (?:that|the) case\\b|\\bfeeling about\\b",
+   "patterns": [
+    [
+     "\\bi(?:'ll| will| can|'m going to|'m gonna) (?:push|fight|present|make the case|champion|advocate|sell|back|vouch|set you up|introduce you|walk (?:him|her|them)|talk to (?:him|her|them|my)|bring it up|own)\\b",
+     2
+    ],
+    [
+     "\\bi'll get (?:you|us)\\b(?=.*\\b(?:with|front of|minutes|meeting|time)\\b)",
+     2
+    ],
+    [
+     "\\bi(?:'ve)? already (?:walked|told|showed|shown|talked|sent|briefed|shared)\\b",
+     2
+    ],
+    [
+     "\\bi(?:'ve| have) (?:told|been (?:telling|pushing)|shown|pitched|talked to) (?:my|our|the|two|both|him|her|everyone)?\\b",
+     2
+    ],
+    [
+     "\\bthis is the one\\b|\\bwe're going with\\b|\\bi'm sold\\b|\\bi want this\\b|\\bbig fan\\b|\\brav(?:es|ing) about\\b|\\bpushing for (?:this|you|it)\\b",
+     1.8
+    ],
+    [
+     "\\b(?:internal sell|sell (?:it|this) internally|recommend(?:ed|ing)? (?:you|this|it)|loves? (?:this|it)|behind this)\\b",
+     1.2
+    ],
+    [
+     "\\bi'll (?:take|bring) (?:it|this|that) to\\b|\\bi'll make sure (?:she|he|they|it|my|our)\\b|\\bi'll get (?:budget|\\w+) sign-?off\\b",
+     1.6
+    ],
+    [
+     "\\b(?:i'll|i can|let me) (?:connect|introduce|loop|set) (?:you|up)\\b.*\\b(?:with|to|in)\\b|\\bgo to bat\\b|\\bcount on me\\b|\\bin front of (?:him|her|them|our|my|the)\\b|\\bi'm (?:bought in|on board|all in)\\b",
+     1.8
+    ]
+   ],
+   "block": "\\bnot (?:sold|sure)\\b"
+  },
+  {
+   "key": "competition",
+   "name": "Competition",
+   "letter": "C",
+   "threshold": 2,
+   "vendors": true,
+   "ask": "What else are you weighing, including doing nothing?",
+   "asked": "\\bwho else (?:are|were|have|is|did|do) (?:you|it|they)\\b|\\bwho is it\\b|\\bwhat else are you\\b|\\banother (?:platform|vendor|option)\\b|\\bcompetitors?\\b|\\bother (?:options|vendors|platforms|approach)\\b|\\bwhat are you using\\b|\\busing today\\b|\\balso looking\\b|\\bhow (?:do|are) you handling\\b|\\bin the mix\\b|\\bcurrent setup\\b|\\bheard about them\\b",
+   "patterns": [
+    [
+     "\\b(?:competitors?|another (?:vendor|platform|provider|option|company|tool)|other (?:vendors?|options?|platforms?|bids?|providers?|quotes?)|second bid|the other (?:quote|option|one)|alternatives?)\\b",
+     2
+    ],
+    [
+     "\\balso (?:been )?(?:looking|taking a look|talking|evaluating|considering|demoing|getting)\\b",
+     2
+    ],
+    [
+     "\\b(?:been |we're |we are )(?:looking at|talking to|evaluating|comparing)\\b",
+     1.6
+    ],
+    [
+     "\\bsaw a demo\\b|\\bcame back at\\b|\\bhad \\w+ in last\\b",
+     2
+    ],
+    [
+     "\\bcurrent (?:\\w+ )?(?:vendor|provider|system|tool|platform|contract)\\b|\\bincumbents?\\b|\\bunder contract with\\b|\\blegacy \\w+\\b",
+     2
+    ],
+    [
+     "\\b(?:build it (?:ourselves|in-house)|in-house|hire a (?:contractor|person)|do nothing|status quo|homegrown|home-grown|internal tool|stay with|stick(?:ing)? with|keep what we have|renew(?:ing)? with)\\b",
+     2
+    ],
+    [
+     "\\b(?:leaving|replacing|switching from|moving off|moving away from)\\b",
+     1.4
+    ],
+    [
+     "\\b(?:we (?:looked at|evaluated|talked to|demoed)|compared to|versus|quote from|other guys)\\b",
+     2
+    ],
+    [
+     "\\btheir (?:\\w+ )?(?:team|rep|pricing|quote|quoted|demo|price|sales)\\b|\\bthey (?:quoted|charge|don't charge|offer|told us|said they|claim)\\b|\\bcheaper\\b|\\brecommended them\\b",
+     1.2
+    ],
+    [
+     "\\bthan (?:the )?(?:old|other)\\b|\\bdifferent from\\b|\\bthat you do not\\b|\\bwe use \\w+ (?:today|now|for)\\b|\\bwe're on (?:a )?\\w+\\b",
+     1
+    ]
+   ],
+   "block": "\\bnone of them\\b"
+  }
+ ]
+}

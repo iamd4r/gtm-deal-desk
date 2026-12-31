@@ -132,6 +132,95 @@
     "blind/z24.txt": {
       "path": "skills/sql-to-qualify/assets/sample-transcript.txt",
       "sha256": "d8a861bacde1e5833f370be4dbc00759a34c199b7304a9f6694f6cec06051fd0"
+    },
+    "practice/p01.txt": {
+      "path": "skills/challenger/assets/sample-transcript.txt",
+      "sha256": "ce6a27c7da6ab570033679d0b5491f44202a412f528e3b96e580f5c226aa06f5"
+    },
+    "practice/p02.txt": {
+      "path": "skills/pilot-to-conversion/assets/sample-transcript.txt",
+      "sha256": "897348602f823e5489fdac5a05fc62170bf9956ba134b2b2281101f555e0c75c"
+    },
+    "practice/p03.txt": {
+      "path": "evals/illustrative/transcripts/competitor-battlecard-demo.txt",
+      "sha256": "8268da06fcbd041eff35c1cfb1e8ae73ffab33a8c2d7cbbf2bd09536f6a6001d"
+    },
+    "practice/p04.txt": {
+      "path": "skills/next-step-commitment/assets/sample-transcript.txt",
+      "sha256": "45a73799593e2a57c2c5626dc2e8a593cabb5f0399f709ac35b9e55b5af9d3cf"
+    },
+    "practice/p05.txt": {
+      "path": "evals/illustrative/transcripts/sandler-demo.txt",
+      "sha256": "eca5a2271f1db409ce45484c72eb916572503daf30eba23f72bff80142185589"
+    },
+    "practice/p06.txt": {
+      "path": "evals/illustrative/transcripts/technical-discovery-demo.txt",
+      "sha256": "1d19280f7534ffcbbe9430836c5b0392a7dc447e3c77ced7d35ea799392ef220"
+    },
+    "practice/p07.txt": {
+      "path": "evals/illustrative/transcripts/mutual-action-plan-demo.txt",
+      "sha256": "a40b2b3526bf8a44904113a00fa0e35d11a47fa0f16dad90c224b40fcf5570d0"
+    },
+    "practice/p08.txt": {
+      "path": "evals/illustrative/transcripts/meddpicc-demo.txt",
+      "sha256": "7c40543a28ba6ba977a5e670e9726dbaf12ca0f6dca0c7b3dd85d02e73510837"
+    },
+    "practice/p09.txt": {
+      "path": "evals/illustrative/transcripts/negotiation-closing-demo.txt",
+      "sha256": "ddb9ccec6159335078a7552cab1a0a91763192ee5ca55a6de7b4c9edd7601ee8"
+    },
+    "practice/p10.txt": {
+      "path": "skills/negotiation-closing/assets/sample-transcript.txt",
+      "sha256": "2db71e09ab23e42a199d1d134e82fcf9975c1efe137c3deaeabd9cd03ac70351"
+    },
+    "practice/p11.txt": {
+      "path": "skills/security-legal-review/assets/sample-transcript.txt",
+      "sha256": "bd8161c67b856c6cfe418c048d2a2e5d3490e8bb1fbaca8557efc428b2a6d94f"
+    },
+    "practice/p12.txt": {
+      "path": "skills/renewal-prep/assets/sample-transcript.txt",
+      "sha256": "64c3a6163b67e5a3714c2c45db8bfe7ae03dbe111e7472c1fad1a0e2c3eb9572"
+    },
+    "practice/p13.txt": {
+      "path": "evals/illustrative/transcripts/poc-success-demo.txt",
+      "sha256": "b33eca0659db564f9246974219d3b1fa57e9123f102f797d8cf980ec7c9aea11"
+    },
+    "practice/p14.txt": {
+      "path": "evals/illustrative/transcripts/pilot-to-conversion-demo.txt",
+      "sha256": "c0868d1f16a9525ce9b62ec092bf56b6abe9a63ddbf023f12742ef94f15fad60"
+    },
+    "practice/p15.txt": {
+      "path": "skills/handover-to-customer-success/assets/sample-transcript.txt",
+      "sha256": "51b3620cafe34e4b99b879ae66deb97bb6367420a103eb5b153a7057aac376c1"
+    },
+    "practice/p16.txt": {
+      "path": "skills/sandler/assets/sample-transcript.txt",
+      "sha256": "85c0907aa62da0f651b170f0f64dbed8df27d581eb3ee9cd558c49cd922bf262"
+    },
+    "practice/p17.txt": {
+      "path": "skills/mutual-action-plan/assets/sample-transcript.txt",
+      "sha256": "bda5119ab155c4a0be01d9ca4005d56de399d10555e56770eecadc2cee745220"
+    },
+    "practice/p18.txt": {
+      "path": "skills/competitor-battlecard/assets/sample-transcript.txt",
+      "sha256": "fcccbf0089588b021962b35862476145f301bcc17f799d9928a3ba41790fe26b"
+    },
+    "practice/p19.txt": {
+      "path": "skills/technical-discovery/assets/sample-transcript.txt",
+      "sha256": "64433ee9cf8bd439d4b45c47468045659ca5480b5b0ec1f00805a058c7a38faf"
+    },
+    "practice/p20.txt": {
+      "path": "skills/deal-highlights/assets/sample-transcript.txt",
+      "sha256": "3bc891df043b8c8735cc9e5a8c40ca02f1ab5a2a6e0e7a1e35b6b654d560d4aa"
+    },
+    "practice/p21.txt": {
+      "path": "evals/illustrative/transcripts/challenger-demo.txt",
+      "sha256": "80ade4d35362a5f5375f09b6d34024115b2e720f50ec8a7723f8707f52aa466f"
+    },
+    "practice/p22.txt": {
+      "path": "skills/meddpicc/assets/sample-transcript.txt",
+      "sha256": "b666a6488fafaa7f7fff50d7d19a77d97ed944c55ee2b40c22ad98f3313dd1df"
     }
-  }
+  },
+  "practice_rule": "22 more calls read while tuning, in two batches. None shares a topic with a blind call."
 }
