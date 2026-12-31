@@ -53,8 +53,8 @@ This table is built from [recorded checks](reports/live.json). A test against a 
 <!-- live:start -->
 | Part | Status | How it was checked |
 | --- | --- | --- |
-| Reading, approving and exporting a call in the browser | Not run yet | Not yet tested on the published page. |
-| Importing a CRM export | Not run yet | Not yet tested on the published page. |
+| Reading, approving and exporting a call in the browser | **Works** | Used on the published page in Chrome, 2026-12-31. The same steps run again after every release. |
+| Importing a CRM export | **Works** | Loaded files laid out like Salesforce and HubSpot exports on the published page, 2026-12-31. No export from a live account has been tried. |
 | The MCP server for AI assistants | **Works** | The official MCP client started the server and read the sample call, 2026-12-31. |
 | Claude as a second reader (optional) | Not run yet | Needs an API key. So far only tested against a stand-in for the API. |
 | Writing an approved update to Salesforce (optional) | Not run yet | Needs a sandbox login. So far only tested against a stand-in for Salesforce. |

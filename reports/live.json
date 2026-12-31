@@ -3,14 +3,14 @@
     {
       "id": "page",
       "what": "Reading, approving and exporting a call in the browser",
-      "ok": false,
-      "how": "Not yet tested on the published page."
+      "ok": true,
+      "how": "Used on the published page in Chrome, 2026-12-31. The same steps run again after every release."
     },
     {
       "id": "import",
       "what": "Importing a CRM export",
-      "ok": false,
-      "how": "Not yet tested on the published page."
+      "ok": true,
+      "how": "Loaded files laid out like Salesforce and HubSpot exports on the published page, 2026-12-31. No export from a live account has been tried."
     },
     {
       "id": "mcp",
