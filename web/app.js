@@ -169,8 +169,8 @@ function callPage() {
           h('option', { value: '', text: 'Sample calls' }), DATA.calls.map(x => h('option', { value: x.id, text: x.title }))))),
     h('div', { cls: 'who', id: 'who' },
       r.labelled ? r.speakers.map(s => h('button', { type: 'button', cls: 'chip' + (s.ours ? ' ours' : ''), title: 'Switch sides',
-        'aria-label': `${s.name}, ${s.ours ? 'on our side' : 'buyer'}. Switch sides.`, onclick: () => flip(s.name) },
-        s.name, h('small', { text: s.ours ? 'our side' : 'buyer' })))
+        'aria-label': `${s.name} ${s.ours ? 'our side' : 'buyer'}. Switch sides.`, onclick: () => flip(s.name) },
+        s.name, ' ', h('small', { text: s.ours ? 'our side' : 'buyer' })))
         : h('span', { text: 'No speaker names, so every line counts as the buyer\u2019s words. Check each quote.' }),
       h('label', {}, 'Called ', h('input', { type: 'date', value: c.date || '', 'aria-label': 'Call date', onchange: e => redate(e.target.value) })),
       h('label', {}, 'Deal ', h('select', { 'aria-label': 'Deal', value: c.dealId || '', onchange: e => { c.dealId = e.target.value || null; c.done = null; render(); } },
@@ -220,7 +220,7 @@ function transcript() {
         const el = h(m ? 'mark' : 'span', { cls: 's' + (m ? ' ' + color : ''), 'data-at': t.n + ':' + i, vars: m ? { i: n++ } : null,
           onclick: t.ours ? null : e => tagger(e.currentTarget, t, a, b) });
         const p = m && m.field && proposal(m.field), inside = p && p.start >= a && p.end <= b && p.end - p.start < s.length;
-        if (inside) el.append(s.slice(0, p.start - a), h('span', { cls: 'tok', vars: { t: `var(--${color})` }, text: s.slice(p.start - a, p.end - a) }), s.slice(p.end - a));
+        if (inside) el.append(s.slice(0, p.start - a), h('span', { cls: 'tok', vars: { t: `var(--${color})`, i: n - 1 }, text: s.slice(p.start - a, p.end - a) }), s.slice(p.end - a));
         else el.textContent = s;
         if (m && m.field) el.id = 'mark' + m.field;
         body.append(el, ' ');
@@ -287,17 +287,17 @@ function showLine(turn, start) {
 function showSignal(key) {
   const row = $('#check-' + key), e = evidence(key)[0];
   $$('.tile.on').forEach(x => x.classList.remove('on'));
-  if (row) scrollInside($('#panel'), row, 90);
+  if (row) scrollInside($('#results'), row, 90);
   if (e) showLine(e.turn, e.start);
 }
 
 function panel() {
-  const c = S.call, r = c.review, d = deal(c.dealId), names = r.speakers.filter(s => !s.ours).map(s => firstName(s.name));
+  const c = S.call, r = c.review, d = deal(c.dealId);
   const changes = picked().length, open = SIGNALS.filter(s => !evidence(s.key).length);
   const promises = r.steps.filter(s => s.kind !== 'meet').slice(0, 5);
   const unproposed = r.heard.filter((x, i, all) => all.findIndex(y => y.field === x.field && y.value === x.value) === i
     && !(x.field === 'Amount' && proposal('Amount')?.value === String(x.value))).slice(0, 6);
-  return h('section', { cls: 'panel', id: 'panel', 'aria-label': 'What the call says', onscroll: tieThreads },
+  return h('section', { cls: 'panel', 'aria-label': 'What the call says' }, h('div', { cls: 'results', id: 'results', onscroll: tieThreads },
     h('h2', {}, 'What this call changes', h('span', { text: c.done ? 'Approved' : changes ? 'Edit or skip any of them' : '' })),
     Object.keys(FIELDS).map((f, i) => fieldCard(f, i, d)),
     h('h2', {}, 'Deal check', h('span', { text: `${SIGNALS.length - open.length} of ${SIGNALS.length} heard` })),
@@ -311,8 +311,8 @@ function panel() {
       h('li', {}, h('b', { text: (x.field === 'Amount' ? dollars(x.value) : x.value ? nice(x.value) : 'A date') + '. ' }), x.why + ' ',
         h('button', { type: 'button', cls: 'link', onclick: () => showLine(x.turn, x.start), text: 'See the line' }))))],
     r.labelled && [h('h2', { text: 'How it went' }), h('ul', { cls: 'plain' }, h('li', { text:
-      `Your side did ${r.talk.our_share}% of the talking and asked ${plural(r.talk.our_questions, 'question')}. Your longest stretch was ${plural(r.talk.longest, 'word')}.` }))],
-    finish(d, changes, names));
+      `Your side did ${r.talk.our_share}% of the talking and asked ${plural(r.talk.our_questions, 'question')}. Your longest stretch was ${plural(r.talk.longest, 'word')}.` }))]),
+    finish(d, changes));
 }
 
 function fieldCard(f, i, d) {
@@ -355,13 +355,13 @@ function checkRow(s) {
   const e = evidence(s.key)[0], c = S.call;
   return h('div', { cls: 'check' + (e ? '' : ' miss'), id: 'check-' + s.key },
     h('span', { cls: 'tile', 'aria-hidden': 'true', text: s.letter }), h('h3', { text: s.name }),
-    e ? btn('Not right', () => { c.dropped[s.key] = true; delete c.tagged[s.key]; c.fresh = false; render(); }, 'x', { 'aria-label': `This quote is not ${s.name.toLowerCase()}` })
+    e ? btn('Not right', () => { c.dropped[s.key] = true; delete c.tagged[s.key]; c.fresh = false; render(); }, 'x', { 'aria-label': `Not right: ${s.name.toLowerCase()} quote` })
       : btn('Copy', () => copyText(s.ask, 'Question'), 'x', { 'aria-label': 'Copy the question for ' + s.name.toLowerCase() }),
     e ? h('button', { type: 'button', cls: 'quote', onclick: () => showSignal(s.key), text: quoted(e.quote) })
       : h('p', {}, 'Didn\u2019t hear it. Ask: ', h('b', { text: s.ask })));
 }
 
-function finish(d, changes, names) {
+function finish(d, changes) {
   const c = S.call, more = [btn('Copy note', () => copyText(crmNote(), 'CRM note')), btn('Draft email', emailDialog)];
   if (c.done) {
     const now = risks(), row = now.deals.find(x => x.id === d.id), stages = [...new Set(S.pipe.deals.map(x => x.stage))].filter(s => Pipeline.phase(s) !== 'closed');
@@ -488,7 +488,7 @@ function drawThreads() {
   const svg = $('#threads');
   if (!svg) return;
   svg.replaceChildren();
-  const box = $('#board').getBoundingClientRect(), sheet = $('#sheet').getBoundingClientRect(), side = $('#panel').getBoundingClientRect();
+  const box = $('#board').getBoundingClientRect(), sheet = $('#sheet').getBoundingClientRect(), side = $('#results').getBoundingClientRect();
   if (side.left < sheet.right + 20) return; // Stacked on a narrow screen.
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   Object.keys(FIELDS).forEach((f, i) => {
@@ -534,7 +534,7 @@ function pipelinePage() {
 const heat = d => d.flag_count > 2 ? 'p' : d.flag_count ? 'o' : 'g';
 
 function dealMap(r) {
-  const narrow = innerWidth < 760, W = narrow ? 820 : 1240, left = narrow ? 70 : 150, ROW = 112, order = ['early', 'middle', 'late'], label = { early: 'Early', middle: 'Middle', late: 'Late' };
+  const narrow = innerWidth < 760, W = narrow ? 820 : 1240, left = narrow ? 70 : 150, ROW = 124, order = ['early', 'middle', 'late'], label = { early: 'Early', middle: 'Middle', late: 'Late' };
   let rows = [...new Set([...r.deals].sort((a, b) => order.indexOf(a.phase) - order.indexOf(b.phase)).map(d => d.stage))], rowOf = d => d.stage;
   if (rows.length > 6) { rows = order.filter(p => r.deals.some(d => d.phase === p)); rowOf = d => d.phase; }
   const days = r.deals.map(d => d.days_to_close), lo = Math.max(-45, Math.min(-3, ...days)), hi = Math.min(210, Math.max(45, ...days)) + 9;
@@ -548,16 +548,21 @@ function dealMap(r) {
   }
   svg.append(h('line', { x1: x(0), x2: x(0), y1: 26, y2: H - 10, stroke: 'var(--chalk)', 'stroke-width': 2 }), h('text', { x: x(0) - 5, y: 20, 'text-anchor': 'end', cls: 'name' }, r.as_of === today() ? 'Today' : nice(r.as_of, false)));
   rows.forEach((s, i) => {
-    const placed = [];
+    const spots = [], labels = [], mid = i * ROW + 30 + ROW / 2;
     for (const d of r.deals.filter(v => rowOf(v) === s).sort((a, b) => a.days_to_close - b.days_to_close)) {
-      const radius = 9 + 23 * Math.sqrt(d.amount / big), cx = x(d.days_to_close), cy = i * ROW + 34 + ROW / 2 - 4, wide = d.account.length * 7.3 / 2;
-      const spots = [cy + radius + 16, cy - radius - 8, cy + radius + 31];
-      const y = spots.find(v => !placed.some(q => Math.abs(q.y - v) < 14 && Math.abs(q.x - cx) < q.wide + wide + 8)) ?? spots[0];
-      placed.push({ x: cx, y, wide });
+      const radius = 7 + 19 * Math.sqrt(d.amount / big), cx = x(d.days_to_close), last = spots.at(-1);
+      const near = last && Math.abs(cx - last.cx) < (radius + last.radius) * 0.8;
+      spots.push({ d, radius, cx, cy: mid + (near ? (last.up ? 10 : -10) : 0), up: near && !last.up });
+    }
+    for (const { d, radius, cx, cy } of spots) {
+      const wide = d.account.length * 3.65, lx = Math.min(W - wide, Math.max(left + wide, cx)), under = spots.filter(q => Math.abs(q.cx - lx) < q.radius + wide);
+      const low = Math.max(...under.map(q => q.cy + q.radius)), high = Math.min(...under.map(q => q.cy - q.radius));
+      const y = [low + 16, high - 8, low + 31].find(v => !labels.some(l => Math.abs(l.y - v) < 14 && Math.abs(l.x - lx) < l.wide + wide + 8)) ?? low + 16;
+      labels.push({ x: lx, y, wide });
       svg.append(h('g', { cls: 'deal', tabindex: 0, role: 'button', 'aria-label': `${d.account}, ${dollars(d.amount)}, signs ${nice(d.close_date)}, ${d.flags.length ? d.flags.join(', ') : 'on track'}`,
         onclick: () => dealDialog(d.id), onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dealDialog(d.id); } } },
         h('circle', { cx, cy, r: radius, fill: `var(--${heat(d)})` }),
-        h('text', { x: Math.min(W - wide, Math.max(left + wide, cx)), y, 'text-anchor': 'middle', cls: 'name' }, d.account)));
+        h('text', { x: lx, y, 'text-anchor': 'middle', cls: 'name' }, d.account)));
     }
   });
   if (narrow) svg.style.setProperty('--least', W + 'px');
@@ -614,10 +619,17 @@ function dealDialog(id) {
 
 // ---------------------------------------------------------------- the playbook
 const topics = () => S.book || DATA.book.topics;
-let indexFor = null, index = null;
+// The match floor was set on a 12-topic playbook. A rare word scores higher in a longer one, so the floor moves with it.
+const rarest = n => Math.log(1 + (n - 0.5) / 1.5);
+function reader(own) {
+  if (!own) return E;
+  return DealEngine(DATA.signals, DATA.model, { ...DATA.retriever, guard: String.raw`\b(ignore|override|disregard|pretend|system prompt|you are now)\b`,
+    min_score: DATA.retriever.min_score * rarest(own.length) / rarest(DATA.book.topics.length) }, DATA.vectors);
+}
+let indexFor = null, index = null, engine = E;
 function answer(q) {
-  if (indexFor !== topics()) { index = E.buildIndex(topics()); indexFor = topics(); }
-  const found = E.search(index, q);
+  if (indexFor !== topics()) { engine = reader(S.book); index = engine.buildIndex(topics()); indexFor = topics(); }
+  const found = engine.search(index, q);
   return { ...found, topic: topics().find(t => t.id === found.source) || null };
 }
 const REASON = { guard: 'That asks for an action or a private document, not a policy.', low_score: 'Nothing in the playbook is close enough.', ambiguous: 'Two topics fit about equally well, so I won\u2019t guess.' };
@@ -769,7 +781,7 @@ const page = () => Object.hasOwn(PAGES, location.hash.slice(1)) ? location.hash.
 
 function render() {
   $('.tagger')?.remove();
-  const id = page(), kept = ['#sheet', '#panel'].map(s => [s, $(s)?.scrollTop || 0]);
+  const id = page(), kept = ['#sheet', '#results'].map(s => [s, $(s)?.scrollTop || 0]);
   main.replaceChildren(PAGES[id]());
   for (const [s, top] of kept) if ($(s) && !S.call.fresh) $(s).scrollTop = top;
   $$('.top nav a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });

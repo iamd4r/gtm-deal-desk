@@ -10,7 +10,7 @@
   --y:#fff04d;--p:#ff8fd0;--b:#7be0ff;--g:#8df5ae;--o:#ffb766;
   --yl:#fff380;--pl:#ffc4e6;--bl:#bdefff;--gl:#d2f9dd;--ol:#ffdcb2;
   --sans:Archivo,"Helvetica Neue",Arial,sans-serif;--said:Newsreader,Georgia,serif;
-  --top:60px;--pad:clamp(16px,2.4vw,36px);
+  --top:60px;--pad:clamp(16px,2.4vw,36px);--wide:1680px;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -48,7 +48,7 @@ dialog .btn.go:hover:not(:disabled),.paper .btn.go:hover:not(:disabled){backgrou
 .link:hover{text-decoration-thickness:2px}
 
 /* Top bar */
-.top{position:sticky;top:0;z-index:12;height:var(--top);display:flex;align-items:center;gap:clamp(10px,2vw,28px);padding:0 var(--pad);background:var(--deep)}
+.top{position:sticky;top:0;z-index:12;height:var(--top);display:flex;align-items:center;gap:clamp(10px,2vw,28px);padding:0 max(var(--pad),calc((100% - var(--wide))/2 + var(--pad)));background:var(--deep)}
 .mark{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:125%;font-size:1.12rem;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .mark small{font-weight:500;font-stretch:100%;font-size:.88rem;letter-spacing:0;color:var(--dim)}
 .top nav{display:flex;gap:4px}
@@ -62,13 +62,13 @@ dialog .btn.go:hover:not(:disabled),.paper .btn.go:hover:not(:disabled){backgrou
 #lock:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--g)}
 #lock:hover{text-decoration:underline;text-underline-offset:3px}
 main{outline:none;display:block}
-.page{padding:clamp(20px,3vh,34px) var(--pad) 60px;max-width:1500px;margin:0 auto}
+.page{padding:clamp(20px,3vh,34px) var(--pad) 60px;max-width:var(--wide);margin:0 auto}
 .lede{color:var(--dim);font-size:1.06rem;margin-top:10px;max-width:68ch}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 32px;flex-wrap:wrap}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
 /* Call */
-.callPage{padding:18px var(--pad) 0;max-width:1640px;margin:0 auto;display:flex;flex-direction:column}
+.callPage{padding:18px var(--pad) 0;max-width:var(--wide);margin:0 auto;display:flex;flex-direction:column}
 .callHead{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;flex-wrap:wrap}
 .callHead h1{font-size:clamp(1.75rem,2.7vw,2.6rem)}
 .callHead .lede{margin-top:5px;font-size:1rem}
@@ -103,6 +103,8 @@ mark .tok{font-weight:600;border-radius:2px;box-shadow:0 0 0 2px var(--t,transpa
 mark.on{outline:2px solid var(--ink);outline-offset:2px}
 .fresh mark{animation:sweep .55s cubic-bezier(.3,.1,.2,1) backwards;animation-delay:calc(.15s + var(--i,0)*95ms)}
 @keyframes sweep{from{background-size:0% 88%}}
+.fresh .tok{animation:tint .3s ease-out backwards;animation-delay:calc(.45s + var(--i,0)*95ms)}
+@keyframes tint{from{background:transparent;box-shadow:none}}
 .fresh #threads path{stroke-dasharray:1;animation:draw .6s ease-out backwards;animation-delay:calc(.75s + var(--i,0)*.2s)}
 .fresh #threads circle{animation:pop .2s backwards;animation-delay:calc(.75s + var(--i,0)*.2s)}
 @keyframes draw{from{stroke-dashoffset:1}}
@@ -110,10 +112,11 @@ mark.on{outline:2px solid var(--ink);outline-offset:2px}
 .fresh .new{animation:arrive .35s ease-out backwards;animation-delay:calc(1.15s + var(--i,0)*.2s)}
 @keyframes arrive{from{opacity:0;transform:translateX(-10px)}}
 
-.panel{overflow:auto;padding:2px 6px 0 2px;scrollbar-color:var(--seam) transparent;display:flex;flex-direction:column}
-.panel>h2{margin:20px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.panel>h2:first-child{margin-top:0}
-.panel>h2 span{font-size:.92rem;font-weight:500;font-stretch:100%;color:var(--dim)}
+.panel{display:flex;flex-direction:column;min-width:0}
+.results{flex:1;min-height:0;overflow:auto;padding:2px 6px 14px 2px;scrollbar-color:var(--seam) transparent}
+.results>h2{margin:20px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.results>h2:first-child{margin-top:0}
+.results>h2 span{font-size:.92rem;font-weight:500;font-stretch:100%;color:var(--dim)}
 .field{border-left:5px solid var(--c);background:var(--raise);border-radius:0 6px 6px 0;padding:9px 12px 11px 16px;margin-bottom:8px}
 .field.y{--c:var(--y)}.field.p{--c:var(--p)}.field.b{--c:var(--b)}
 .field.none{border-left-color:var(--seam);background:none;border-top:1.5px solid var(--seam);border-right:1.5px solid var(--seam);border-bottom:1.5px solid var(--seam)}
@@ -148,7 +151,7 @@ mark.on{outline:2px solid var(--ink);outline-offset:2px}
 .plain li p{color:var(--dim);font-size:.92rem}
 .plain.o{--c:var(--o)}.plain button{font-family:var(--said);font-size:1.07rem;line-height:1.36}
 .plain button:hover{text-decoration:underline;text-underline-offset:3px}
-.finish{position:sticky;bottom:0;margin-top:auto;background:var(--felt);padding:12px 0 16px;border-top:1.5px solid var(--seam)}
+.finish{background:var(--felt);padding:12px 6px 0 2px;border-top:1.5px solid var(--seam)}
 .finish .tools{gap:8px}
 .finish p{font-size:.95rem;margin-bottom:10px;color:var(--dim)}
 .finish p b{color:var(--chalk)}
@@ -266,17 +269,18 @@ dialog::backdrop{background:#031612c9}
 /* A tall enough desktop window works like an app: the call and its results scroll on their own. */
 @media(min-width:1081px) and (min-height:620px){
   .callPage{height:calc(100dvh - var(--top))}
-  .sheet,.panel{height:100%}
+  .board{grid-template-rows:minmax(0,1fr)}
+  .sheet,.panel{height:100%;min-height:0}
   .board{padding-bottom:18px}
-  .finish{padding-bottom:0}
 }
 @media(max-width:1380px){.mark small{display:none}}
 @media(max-width:1280px){#lock{font-size:0;gap:0;padding:8px}#lock:before{width:12px;height:12px}}
 @media(max-width:1080px){
   .board{grid-template-columns:minmax(0,1fr);row-gap:26px;padding-bottom:0}
   #threads{display:none}
-  .panel{order:-1;overflow:visible;padding:0}
-  .finish{z-index:4}
+  .panel{order:-1}.results{overflow:visible;padding:0}
+  .finish{position:sticky;bottom:0;z-index:4;padding:12px 0 16px}
+  html{scroll-padding:calc(var(--top) + 12px) 0 150px}
   .sheet{margin-bottom:40px}
   .split{grid-template-columns:minmax(0,1fr)}
   .proof section{grid-template-columns:minmax(0,1fr)}
@@ -293,7 +297,7 @@ dialog::backdrop{background:#031612c9}
   .callHead .tools,.head .tools{width:100%}
   .ask{flex-direction:column}
   .who label{margin-left:0}
-  .panel>h2:first-child span{display:none}
+  .results>h2:first-child span{display:none}
   .finish .tools{flex-wrap:nowrap;gap:6px}.finish .btn{padding:8px 11px;font-size:.9rem}
   .finish.done{position:static}.finish.done .tools{flex-wrap:wrap}
   .bars{grid-template-columns:minmax(0,1fr) 44px;gap:4px 10px}
