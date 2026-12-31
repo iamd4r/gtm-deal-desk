@@ -6,7 +6,10 @@ tools answer from the made-up sample.
 import os
 from datetime import date
 
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as Server  # mcp 2
+except ImportError:
+    from mcp.server.fastmcp import FastMCP as Server  # mcp 1
 
 from . import calls
 from .brief import brief
@@ -14,7 +17,7 @@ from .integrations import Sandbox
 from .pipeline import opportunity, report, report_file
 from .playbook import ask
 
-server = FastMCP("Deal Desk")
+server = Server("Deal Desk")
 
 
 @server.tool()

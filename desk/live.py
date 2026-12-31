@@ -20,6 +20,14 @@ CALL = DATA / "samples/bayline.txt"
 CALL_DATE = "2026-12-18"
 
 
+def tool_answer(result):
+    """The tool's answer as data. The two major versions of the MCP package name the fields differently."""
+    if getattr(result, "is_error", False) or getattr(result, "isError", False):
+        raise RuntimeError(result.content[0].text)
+    data = getattr(result, "structured_content", None) or getattr(result, "structuredContent", None)
+    return data or json.loads(result.content[0].text)
+
+
 async def _mcp_exchange():
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
@@ -29,9 +37,9 @@ async def _mcp_exchange():
         async with stdio_client(params, errlog=quiet) as (read, write), ClientSession(read, write) as session:
             hello = await session.initialize()
             tools = [t.name for t in (await session.list_tools()).tools]
-            result = await session.call_tool("review_call", arguments)
-            answer = result.structuredContent or json.loads(result.content[0].text)
-            return hello.serverInfo.name, tools, answer
+            answer = tool_answer(await session.call_tool("review_call", arguments))
+            about = getattr(hello, "server_info", None) or hello.serverInfo
+            return about.name, tools, answer
 
 
 def one_per_line(answer):

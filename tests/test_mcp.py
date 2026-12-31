@@ -5,6 +5,7 @@ import sys
 import unittest
 
 from desk import DATA, ROOT
+from desk.live import tool_answer
 
 
 @unittest.skipUnless(importlib.util.find_spec("mcp"), "Install requirements-mcp.txt for the MCP test")
@@ -29,18 +30,16 @@ class Protocol(unittest.IsolatedAsyncioTestCase):
                 ("get_opportunity", {"deal_id": "D-101"}, lambda d: d["origin"] == "synthetic"),
                 ("ask_playbook", {"question": "Core pricing?"}, lambda d: d["source"] == "P01"),
             ]:
-                result = await session.call_tool(tool, arguments)
-                self.assertFalse(result.isError, tool)
-                self.assertTrue(check(result.structuredContent or json.loads(result.content[0].text)), tool)
+                self.assertTrue(check(tool_answer(await session.call_tool(tool, arguments))), tool)
             for tool, arguments in [("get_opportunity", {"deal_id": "sandbox"}), ("review_call", {"transcript": ""}),
                                     ("review_call", {"transcript": call, "call_date": "Friday"})]:
-                self.assertTrue((await session.call_tool(tool, arguments)).isError, arguments)
+                with self.assertRaises(RuntimeError, msg=arguments):
+                    tool_answer(await session.call_tool(tool, arguments))
         await self.talk(steps, ENABLE_SF_READ="0")
 
     async def test_your_own_export(self):
         async def steps(session):
-            result = await session.call_tool("list_deal_risks", {"days": 14})
-            data = result.structuredContent or json.loads(result.content[0].text)
+            data = tool_answer(await session.call_tool("list_deal_risks", {"days": 14}))
             self.assertEqual((data["origin"], data["open"]), ("your export", 5))
         await self.talk(steps, DEAL_DESK_CSV=str(DATA / "samples/salesforce_export.csv"))
 
